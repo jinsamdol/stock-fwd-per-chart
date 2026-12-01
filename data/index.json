@@ -10,6 +10,294 @@
     "withForwardPer": 135,
     "withPbrBand": 168
   },
+  "sectorCycleStats": {
+    "ALL": {
+      "PER": {
+        "overToUnder": {
+          "count": 196,
+          "avgDays": 286
+        },
+        "underToOver": {
+          "count": 180,
+          "avgDays": 279
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 184,
+          "avgDays": 289
+        },
+        "underToOver": {
+          "count": 212,
+          "avgDays": 317
+        }
+      }
+    },
+    "Basic Materials": {
+      "PER": {
+        "overToUnder": {
+          "count": 9,
+          "avgDays": 305
+        },
+        "underToOver": {
+          "count": 7,
+          "avgDays": 228
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 14,
+          "avgDays": 242
+        },
+        "underToOver": {
+          "count": 9,
+          "avgDays": 255
+        }
+      }
+    },
+    "Communication Services": {
+      "PER": {
+        "overToUnder": {
+          "count": 19,
+          "avgDays": 351
+        },
+        "underToOver": {
+          "count": 10,
+          "avgDays": 240
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 20,
+          "avgDays": 312
+        },
+        "underToOver": {
+          "count": 16,
+          "avgDays": 186
+        }
+      }
+    },
+    "Consumer Cyclical": {
+      "PER": {
+        "overToUnder": {
+          "count": 13,
+          "avgDays": 325
+        },
+        "underToOver": {
+          "count": 16,
+          "avgDays": 314
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 12,
+          "avgDays": 377
+        },
+        "underToOver": {
+          "count": 8,
+          "avgDays": 356
+        }
+      }
+    },
+    "Consumer Defensive": {
+      "PER": {
+        "overToUnder": {
+          "count": 7,
+          "avgDays": 301
+        },
+        "underToOver": {
+          "count": 7,
+          "avgDays": 311
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 5,
+          "avgDays": 551
+        },
+        "underToOver": {
+          "count": 5,
+          "avgDays": 360
+        }
+      }
+    },
+    "Energy": {
+      "PER": {
+        "overToUnder": {
+          "count": 1,
+          "avgDays": 997
+        },
+        "underToOver": {
+          "count": 1,
+          "avgDays": 487
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 1,
+          "avgDays": 49
+        },
+        "underToOver": {
+          "count": 3,
+          "avgDays": 286
+        }
+      }
+    },
+    "Financial Services": {
+      "PER": {
+        "overToUnder": {
+          "count": 12,
+          "avgDays": 324
+        },
+        "underToOver": {
+          "count": 16,
+          "avgDays": 463
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 6,
+          "avgDays": 345
+        },
+        "underToOver": {
+          "count": 17,
+          "avgDays": 518
+        }
+      }
+    },
+    "Healthcare": {
+      "PER": {
+        "overToUnder": {
+          "count": 14,
+          "avgDays": 527
+        },
+        "underToOver": {
+          "count": 12,
+          "avgDays": 238
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 21,
+          "avgDays": 372
+        },
+        "underToOver": {
+          "count": 22,
+          "avgDays": 314
+        }
+      }
+    },
+    "Industrials": {
+      "PER": {
+        "overToUnder": {
+          "count": 25,
+          "avgDays": 246
+        },
+        "underToOver": {
+          "count": 22,
+          "avgDays": 295
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 28,
+          "avgDays": 288
+        },
+        "underToOver": {
+          "count": 35,
+          "avgDays": 367
+        }
+      }
+    },
+    "Real Estate": {
+      "PER": {
+        "overToUnder": {
+          "count": 0,
+          "avgDays": null
+        },
+        "underToOver": {
+          "count": 1,
+          "avgDays": 530
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 0,
+          "avgDays": null
+        },
+        "underToOver": {
+          "count": 1,
+          "avgDays": 529
+        }
+      }
+    },
+    "Technology": {
+      "PER": {
+        "overToUnder": {
+          "count": 71,
+          "avgDays": 223
+        },
+        "underToOver": {
+          "count": 65,
+          "avgDays": 238
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 52,
+          "avgDays": 259
+        },
+        "underToOver": {
+          "count": 65,
+          "avgDays": 294
+        }
+      }
+    },
+    "Utilities": {
+      "PER": {
+        "overToUnder": {
+          "count": 3,
+          "avgDays": 170
+        },
+        "underToOver": {
+          "count": 2,
+          "avgDays": 72
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 1,
+          "avgDays": 543
+        },
+        "underToOver": {
+          "count": 1,
+          "avgDays": 513
+        }
+      }
+    },
+    "기타": {
+      "PER": {
+        "overToUnder": {
+          "count": 22,
+          "avgDays": 254
+        },
+        "underToOver": {
+          "count": 21,
+          "avgDays": 266
+        }
+      },
+      "PBR": {
+        "overToUnder": {
+          "count": 24,
+          "avgDays": 176
+        },
+        "underToOver": {
+          "count": 30,
+          "avgDays": 259
+        }
+      }
+    }
+  },
   "stocks": [
     {
       "code": "005930",
@@ -50,7 +338,37 @@
       "pbrDisparityPct": 63.35,
       "pbrPercentile": 71.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 300,
+            "minDays": 255,
+            "maxDays": 346
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 354,
+            "minDays": 354,
+            "maxDays": 354
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 408,
+            "minDays": 408,
+            "maxDays": 408
+          }
+        }
+      }
     },
     {
       "code": "000660",
@@ -91,7 +409,37 @@
       "pbrDisparityPct": 32.67,
       "pbrPercentile": 64.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 163,
+            "minDays": 86,
+            "maxDays": 238
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 168,
+            "minDays": 34,
+            "maxDays": 301
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 48,
+            "minDays": 48,
+            "maxDays": 48
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 304,
+            "minDays": 200,
+            "maxDays": 409
+          }
+        }
+      }
     },
     {
       "code": "402340",
@@ -132,7 +480,37 @@
       "pbrDisparityPct": 93.75,
       "pbrPercentile": 70.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 157,
+            "minDays": 91,
+            "maxDays": 227
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 188,
+            "minDays": 30,
+            "maxDays": 347
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 564,
+            "minDays": 564,
+            "maxDays": 564
+          }
+        }
+      }
     },
     {
       "code": "373220",
@@ -173,7 +551,37 @@
       "pbrDisparityPct": -6.29,
       "pbrPercentile": 32.6,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 370,
+            "minDays": 252,
+            "maxDays": 489
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 150,
+            "minDays": 104,
+            "maxDays": 197
+          }
+        }
+      }
     },
     {
       "code": "009150",
@@ -214,7 +622,37 @@
       "pbrDisparityPct": 393.83,
       "pbrPercentile": 83.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 235,
+            "minDays": 235,
+            "maxDays": 235
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 452,
+            "minDays": 452,
+            "maxDays": 452
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 383,
+            "minDays": 383,
+            "maxDays": 383
+          }
+        }
+      }
     },
     {
       "code": "207940",
@@ -255,7 +693,37 @@
       "pbrDisparityPct": 7.89,
       "pbrPercentile": 61.3,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 531,
+            "minDays": 531,
+            "maxDays": 531
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 693,
+            "minDays": 693,
+            "maxDays": 693
+          }
+        }
+      }
     },
     {
       "code": "005380",
@@ -296,7 +764,37 @@
       "pbrDisparityPct": -5.02,
       "pbrPercentile": 43.6,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 126,
+            "minDays": 126,
+            "maxDays": 126
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 280,
+            "minDays": 209,
+            "maxDays": 350
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 258,
+            "minDays": 162,
+            "maxDays": 354
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 286,
+            "minDays": 173,
+            "maxDays": 399
+          }
+        }
+      }
     },
     {
       "code": "032830",
@@ -337,7 +835,37 @@
       "pbrDisparityPct": -13.69,
       "pbrPercentile": 18.7,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 591,
+            "minDays": 591,
+            "maxDays": 591
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 280,
+            "minDays": 140,
+            "maxDays": 419
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 206,
+            "minDays": 58,
+            "maxDays": 353
+          }
+        }
+      }
     },
     {
       "code": "105560",
@@ -378,7 +906,37 @@
       "pbrDisparityPct": 27.26,
       "pbrPercentile": 72.9,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 712,
+            "minDays": 712,
+            "maxDays": 712
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 585,
+            "minDays": 585,
+            "maxDays": 585
+          }
+        }
+      }
     },
     {
       "code": "068270",
@@ -419,7 +977,37 @@
       "pbrDisparityPct": 30.16,
       "pbrPercentile": 98.6,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 650,
+            "minDays": 650,
+            "maxDays": 650
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 27,
+            "minDays": 27,
+            "maxDays": 27
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 315,
+            "minDays": 315,
+            "maxDays": 315
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 419,
+            "minDays": 419,
+            "maxDays": 419
+          }
+        }
+      }
     },
     {
       "code": "028260",
@@ -460,7 +1048,37 @@
       "pbrDisparityPct": -25.54,
       "pbrPercentile": 2.6,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 654,
+            "minDays": 654,
+            "maxDays": 654
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 305,
+            "minDays": 270,
+            "maxDays": 340
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 172,
+            "minDays": 80,
+            "maxDays": 265
+          }
+        }
+      }
     },
     {
       "code": "055550",
@@ -501,7 +1119,37 @@
       "pbrDisparityPct": 27.48,
       "pbrPercentile": 71.4,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 704,
+            "minDays": 704,
+            "maxDays": 704
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 585,
+            "minDays": 585,
+            "maxDays": 585
+          }
+        }
+      }
     },
     {
       "code": "034730",
@@ -542,7 +1190,37 @@
       "pbrDisparityPct": 60.73,
       "pbrPercentile": 83.9,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 174,
+            "minDays": 174,
+            "maxDays": 174
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 110,
+            "minDays": 110,
+            "maxDays": 110
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 531,
+            "minDays": 531,
+            "maxDays": 531
+          }
+        }
+      }
     },
     {
       "code": "006400",
@@ -583,7 +1261,37 @@
       "pbrDisparityPct": 26.62,
       "pbrPercentile": 81.7,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 416,
+            "minDays": 416,
+            "maxDays": 416
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 248,
+            "minDays": 248,
+            "maxDays": 248
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 568,
+            "minDays": 568,
+            "maxDays": 568
+          }
+        }
+      }
     },
     {
       "code": "000270",
@@ -624,7 +1332,37 @@
       "pbrDisparityPct": -18.64,
       "pbrPercentile": 6.7,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 691,
+            "minDays": 691,
+            "maxDays": 691
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 333,
+            "minDays": 289,
+            "maxDays": 377
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 336,
+            "minDays": 336,
+            "maxDays": 336
+          }
+        }
+      }
     },
     {
       "code": "012450",
@@ -665,7 +1403,37 @@
       "pbrDisparityPct": -32.45,
       "pbrPercentile": 27.2,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 563,
+            "minDays": 563,
+            "maxDays": 563
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 511,
+            "minDays": 511,
+            "maxDays": 511
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 445,
+            "minDays": 445,
+            "maxDays": 445
+          }
+        }
+      }
     },
     {
       "code": "086790",
@@ -706,7 +1474,37 @@
       "pbrDisparityPct": 47.65,
       "pbrPercentile": 81.2,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 577,
+            "minDays": 577,
+            "maxDays": 577
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 577,
+            "minDays": 577,
+            "maxDays": 577
+          }
+        }
+      }
     },
     {
       "code": "034020",
@@ -747,7 +1545,37 @@
       "pbrDisparityPct": 15.0,
       "pbrPercentile": 52.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 364,
+            "minDays": 364,
+            "maxDays": 364
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 70,
+            "minDays": 70,
+            "maxDays": 70
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 557,
+            "minDays": 557,
+            "maxDays": 557
+          }
+        }
+      }
     },
     {
       "code": "012330",
@@ -788,7 +1616,37 @@
       "pbrDisparityPct": 17.56,
       "pbrPercentile": 71.4,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 595,
+            "minDays": 595,
+            "maxDays": 595
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 687,
+            "minDays": 687,
+            "maxDays": 687
+          }
+        }
+      }
     },
     {
       "code": "329180",
@@ -829,7 +1687,37 @@
       "pbrDisparityPct": -43.5,
       "pbrPercentile": 22.0,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 176,
+            "minDays": 91,
+            "maxDays": 328
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 134,
+            "minDays": 56,
+            "maxDays": 211
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 603,
+            "minDays": 603,
+            "maxDays": 603
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 439,
+            "minDays": 439,
+            "maxDays": 439
+          }
+        }
+      }
     },
     {
       "code": "035420",
@@ -870,7 +1758,37 @@
       "pbrDisparityPct": -23.44,
       "pbrPercentile": 1.0,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 285,
+            "minDays": 283,
+            "maxDays": 287
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 283,
+            "minDays": 283,
+            "maxDays": 283
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 240,
+            "minDays": 37,
+            "maxDays": 468
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 116,
+            "minDays": 12,
+            "maxDays": 219
+          }
+        }
+      }
     },
     {
       "code": "000810",
@@ -911,7 +1829,37 @@
       "pbrDisparityPct": -25.76,
       "pbrPercentile": 6.9,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 585,
+            "minDays": 585,
+            "maxDays": 585
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 480,
+            "minDays": 480,
+            "maxDays": 480
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 367,
+            "minDays": 367,
+            "maxDays": 367
+          }
+        }
+      }
     },
     {
       "code": "066570",
@@ -952,7 +1900,37 @@
       "pbrDisparityPct": 48.46,
       "pbrPercentile": 84.9,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 322,
+            "minDays": 9,
+            "maxDays": 634
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 279,
+            "minDays": 279,
+            "maxDays": 279
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 251,
+            "minDays": 251,
+            "maxDays": 251
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 386,
+            "minDays": 386,
+            "maxDays": 386
+          }
+        }
+      }
     },
     {
       "code": "316140",
@@ -993,7 +1971,37 @@
       "pbrDisparityPct": 37.55,
       "pbrPercentile": 78.4,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 584,
+            "minDays": 584,
+            "maxDays": 584
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 584,
+            "minDays": 584,
+            "maxDays": 584
+          }
+        }
+      }
     },
     {
       "code": "138040",
@@ -1034,7 +2042,37 @@
       "pbrDisparityPct": 3.99,
       "pbrPercentile": 63.5,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 453,
+            "minDays": 453,
+            "maxDays": 453
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 441,
+            "minDays": 441,
+            "maxDays": 441
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 468,
+            "minDays": 468,
+            "maxDays": 468
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 441,
+            "minDays": 441,
+            "maxDays": 441
+          }
+        }
+      }
     },
     {
       "code": "011200",
@@ -1075,7 +2113,37 @@
       "pbrDisparityPct": 21.08,
       "pbrPercentile": 90.5,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 280,
+            "minDays": 221,
+            "maxDays": 340
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 511,
+            "minDays": 511,
+            "maxDays": 511
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 532,
+            "minDays": 532,
+            "maxDays": 532
+          }
+        }
+      }
     },
     {
       "code": "010120",
@@ -1116,7 +2184,37 @@
       "pbrDisparityPct": 91.86,
       "pbrPercentile": 74.4,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 20,
+            "minDays": 20,
+            "maxDays": 20
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 276,
+            "minDays": 105,
+            "maxDays": 446
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 571,
+            "minDays": 571,
+            "maxDays": 571
+          }
+        }
+      }
     },
     {
       "code": "069500",
@@ -1157,7 +2255,37 @@
       "pbrDisparityPct": null,
       "pbrPercentile": null,
       "pbrStatus": "n/a",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "005490",
@@ -1198,7 +2326,37 @@
       "pbrDisparityPct": -20.15,
       "pbrPercentile": 7.2,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 624,
+            "minDays": 624,
+            "maxDays": 624
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 241,
+            "minDays": 241,
+            "maxDays": 241
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 319,
+            "minDays": 268,
+            "maxDays": 370
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 419,
+            "minDays": 419,
+            "maxDays": 419
+          }
+        }
+      }
     },
     {
       "code": "360750",
@@ -1239,7 +2397,37 @@
       "pbrDisparityPct": null,
       "pbrPercentile": null,
       "pbrStatus": "n/a",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "298040",
@@ -1280,7 +2468,37 @@
       "pbrDisparityPct": 123.21,
       "pbrPercentile": 65.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 34,
+            "minDays": 34,
+            "maxDays": 34
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 280,
+            "minDays": 179,
+            "maxDays": 380
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 563,
+            "minDays": 563,
+            "maxDays": 563
+          }
+        }
+      }
     },
     {
       "code": "180640",
@@ -1321,7 +2539,37 @@
       "pbrDisparityPct": 158.45,
       "pbrPercentile": 100.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 530,
+            "minDays": 530,
+            "maxDays": 530
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 529,
+            "minDays": 529,
+            "maxDays": 529
+          }
+        }
+      }
     },
     {
       "code": "033780",
@@ -1362,7 +2610,37 @@
       "pbrDisparityPct": 34.47,
       "pbrPercentile": 85.6,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 448,
+            "minDays": 448,
+            "maxDays": 448
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 616,
+            "minDays": 616,
+            "maxDays": 616
+          }
+        }
+      }
     },
     {
       "code": "267260",
@@ -1403,7 +2681,37 @@
       "pbrDisparityPct": -22.91,
       "pbrPercentile": 19.4,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 227,
+            "minDays": 56,
+            "maxDays": 398
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 298,
+            "minDays": 222,
+            "maxDays": 373
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 477,
+            "minDays": 477,
+            "maxDays": 477
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 572,
+            "minDays": 572,
+            "maxDays": 572
+          }
+        }
+      }
     },
     {
       "code": "010130",
@@ -1444,7 +2752,37 @@
       "pbrDisparityPct": -19.62,
       "pbrPercentile": 27.9,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 290,
+            "minDays": 233,
+            "maxDays": 348
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 168,
+            "minDays": 49,
+            "maxDays": 286
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 286,
+            "minDays": 165,
+            "maxDays": 406
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 243,
+            "minDays": 158,
+            "maxDays": 328
+          }
+        }
+      }
     },
     {
       "code": "015760",
@@ -1485,7 +2823,37 @@
       "pbrDisparityPct": -13.31,
       "pbrPercentile": 20.2,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 170,
+            "minDays": 109,
+            "maxDays": 230
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 72,
+            "minDays": 44,
+            "maxDays": 100
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 543,
+            "minDays": 543,
+            "maxDays": 543
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 513,
+            "minDays": 513,
+            "maxDays": 513
+          }
+        }
+      }
     },
     {
       "code": "009540",
@@ -1526,7 +2894,37 @@
       "pbrDisparityPct": -24.08,
       "pbrPercentile": 23.4,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 343,
+            "minDays": 238,
+            "maxDays": 448
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 115,
+            "minDays": 115,
+            "maxDays": 115
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 525,
+            "minDays": 525,
+            "maxDays": 525
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 524,
+            "minDays": 524,
+            "maxDays": 524
+          }
+        }
+      }
     },
     {
       "code": "042700",
@@ -1567,7 +2965,37 @@
       "pbrDisparityPct": 8.91,
       "pbrPercentile": 56.4,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 72,
+            "minDays": 69,
+            "maxDays": 76
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 180,
+            "minDays": 156,
+            "maxDays": 205
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 132,
+            "minDays": 37,
+            "maxDays": 228
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 142,
+            "minDays": 72,
+            "maxDays": 236
+          }
+        }
+      }
     },
     {
       "code": "096770",
@@ -1608,7 +3036,37 @@
       "pbrDisparityPct": -5.04,
       "pbrPercentile": 41.0,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 997,
+            "minDays": 997,
+            "maxDays": 997
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 49,
+            "minDays": 49,
+            "maxDays": 49
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 264,
+            "minDays": 83,
+            "maxDays": 446
+          }
+        }
+      }
     },
     {
       "code": "018260",
@@ -1649,7 +3107,37 @@
       "pbrDisparityPct": 18.86,
       "pbrPercentile": 89.4,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 323,
+            "minDays": 323,
+            "maxDays": 323
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 333,
+            "minDays": 333,
+            "maxDays": 333
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 227,
+            "minDays": 227,
+            "maxDays": 227
+          }
+        }
+      }
     },
     {
       "code": "003670",
@@ -1690,7 +3178,37 @@
       "pbrDisparityPct": -8.56,
       "pbrPercentile": 41.1,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 320,
+            "minDays": 242,
+            "maxDays": 398
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 295,
+            "minDays": 295,
+            "maxDays": 295
+          }
+        }
+      }
     },
     {
       "code": "051910",
@@ -1731,7 +3249,37 @@
       "pbrDisparityPct": -16.86,
       "pbrPercentile": 18.6,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 150,
+            "minDays": 150,
+            "maxDays": 150
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 317,
+            "minDays": 260,
+            "maxDays": 374
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 317,
+            "minDays": 317,
+            "maxDays": 317
+          }
+        }
+      }
     },
     {
       "code": "086280",
@@ -1772,7 +3320,37 @@
       "pbrDisparityPct": 29.34,
       "pbrPercentile": 84.6,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 466,
+            "minDays": 466,
+            "maxDays": 466
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 307,
+            "minDays": 307,
+            "maxDays": 307
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 615,
+            "minDays": 615,
+            "maxDays": 615
+          }
+        }
+      }
     },
     {
       "code": "024110",
@@ -1813,7 +3391,37 @@
       "pbrDisparityPct": 5.71,
       "pbrPercentile": 54.6,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 572,
+            "minDays": 572,
+            "maxDays": 572
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 585,
+            "minDays": 585,
+            "maxDays": 585
+          }
+        }
+      }
     },
     {
       "code": "042660",
@@ -1854,7 +3462,37 @@
       "pbrDisparityPct": -47.27,
       "pbrPercentile": 11.7,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 346,
+            "minDays": 223,
+            "maxDays": 469
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 194,
+            "minDays": 194,
+            "maxDays": 194
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 532,
+            "minDays": 532,
+            "maxDays": 532
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 439,
+            "minDays": 439,
+            "maxDays": 439
+          }
+        }
+      }
     },
     {
       "code": "017670",
@@ -1895,7 +3533,37 @@
       "pbrDisparityPct": -8.26,
       "pbrPercentile": 10.6,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 577,
+            "minDays": 577,
+            "maxDays": 577
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "010140",
@@ -1936,7 +3604,37 @@
       "pbrDisparityPct": -6.79,
       "pbrPercentile": 42.8,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 538,
+            "minDays": 538,
+            "maxDays": 538
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 559,
+            "minDays": 559,
+            "maxDays": 559
+          }
+        }
+      }
     },
     {
       "code": "003550",
@@ -1977,7 +3675,37 @@
       "pbrDisparityPct": 9.37,
       "pbrPercentile": 77.4,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 254,
+            "minDays": 13,
+            "maxDays": 495
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 208,
+            "minDays": 60,
+            "maxDays": 355
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 375,
+            "minDays": 375,
+            "maxDays": 375
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 380,
+            "minDays": 380,
+            "maxDays": 380
+          }
+        }
+      }
     },
     {
       "code": "006800",
@@ -2018,7 +3746,37 @@
       "pbrDisparityPct": 51.93,
       "pbrPercentile": 71.7,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 308,
+            "minDays": 237,
+            "maxDays": 380
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 321,
+            "minDays": 321,
+            "maxDays": 321
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 570,
+            "minDays": 570,
+            "maxDays": 570
+          }
+        }
+      }
     },
     {
       "code": "035720",
@@ -2059,7 +3817,37 @@
       "pbrDisparityPct": -32.86,
       "pbrPercentile": 2.8,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 441,
+            "minDays": 441,
+            "maxDays": 441
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 334,
+            "minDays": 280,
+            "maxDays": 387
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 89,
+            "minDays": 89,
+            "maxDays": 89
+          }
+        }
+      }
     },
     {
       "code": "196170",
@@ -2100,7 +3888,37 @@
       "pbrDisparityPct": -35.76,
       "pbrPercentile": 4.8,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 1022,
+            "minDays": 1022,
+            "maxDays": 1022
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 435,
+            "minDays": 37,
+            "maxDays": 833
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 75,
+            "minDays": 63,
+            "maxDays": 87
+          }
+        }
+      }
     },
     {
       "code": "277810",
@@ -2141,7 +3959,37 @@
       "pbrDisparityPct": 208.0,
       "pbrPercentile": 100.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 339,
+            "minDays": 339,
+            "maxDays": 339
+          }
+        }
+      }
     },
     {
       "code": "086520",
@@ -2182,7 +4030,37 @@
       "pbrDisparityPct": -27.54,
       "pbrPercentile": 21.6,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 490,
+            "minDays": 31,
+            "maxDays": 950
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 90,
+            "minDays": 90,
+            "maxDays": 90
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 298,
+            "minDays": 247,
+            "maxDays": 350
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 347,
+            "minDays": 347,
+            "maxDays": 347
+          }
+        }
+      }
     },
     {
       "code": "247540",
@@ -2223,7 +4101,37 @@
       "pbrDisparityPct": -36.73,
       "pbrPercentile": 9.1,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 274,
+            "minDays": 199,
+            "maxDays": 350
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 389,
+            "minDays": 389,
+            "maxDays": 389
+          }
+        }
+      }
     },
     {
       "code": "036930",
@@ -2264,7 +4172,37 @@
       "pbrDisparityPct": 332.69,
       "pbrPercentile": 85.6,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 234,
+            "minDays": 234,
+            "maxDays": 234
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 427,
+            "minDays": 427,
+            "maxDays": 427
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 113,
+            "minDays": 22,
+            "maxDays": 237
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 152,
+            "minDays": 88,
+            "maxDays": 238
+          }
+        }
+      }
     },
     {
       "code": "222800",
@@ -2305,7 +4243,37 @@
       "pbrDisparityPct": 173.25,
       "pbrPercentile": 87.6,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 42,
+            "minDays": 20,
+            "maxDays": 63
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 66,
+            "minDays": 66,
+            "maxDays": 66
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 56,
+            "minDays": 56,
+            "maxDays": 56
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 575,
+            "minDays": 575,
+            "maxDays": 575
+          }
+        }
+      }
     },
     {
       "code": "000250",
@@ -2346,7 +4314,37 @@
       "pbrDisparityPct": 5.32,
       "pbrPercentile": 56.9,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 4,
+            "avgDays": 140,
+            "minDays": 43,
+            "maxDays": 364
+          },
+          "underToOver": {
+            "count": 4,
+            "avgDays": 131,
+            "minDays": 76,
+            "maxDays": 215
+          }
+        }
+      }
     },
     {
       "code": "108490",
@@ -2387,7 +4385,37 @@
       "pbrDisparityPct": 68.62,
       "pbrPercentile": 84.3,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 551,
+            "minDays": 551,
+            "maxDays": 551
+          }
+        }
+      }
     },
     {
       "code": "058470",
@@ -2428,7 +4456,37 @@
       "pbrDisparityPct": -11.61,
       "pbrPercentile": 27.5,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 145,
+            "minDays": 42,
+            "maxDays": 245
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 266,
+            "minDays": 55,
+            "maxDays": 478
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 242,
+            "minDays": 140,
+            "maxDays": 345
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 480,
+            "minDays": 480,
+            "maxDays": 480
+          }
+        }
+      }
     },
     {
       "code": "039030",
@@ -2469,7 +4527,37 @@
       "pbrDisparityPct": 27.1,
       "pbrPercentile": 71.7,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 159,
+            "minDays": 25,
+            "maxDays": 254
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 193,
+            "minDays": 45,
+            "maxDays": 456
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 117,
+            "minDays": 117,
+            "maxDays": 117
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 294,
+            "minDays": 125,
+            "maxDays": 462
+          }
+        }
+      }
     },
     {
       "code": "028300",
@@ -2510,7 +4598,37 @@
       "pbrDisparityPct": -20.25,
       "pbrPercentile": 12.1,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 5,
+            "avgDays": 95,
+            "minDays": 31,
+            "maxDays": 168
+          },
+          "underToOver": {
+            "count": 5,
+            "avgDays": 119,
+            "minDays": 45,
+            "maxDays": 311
+          }
+        }
+      }
     },
     {
       "code": "240810",
@@ -2551,7 +4669,37 @@
       "pbrDisparityPct": 63.1,
       "pbrPercentile": 69.2,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 4,
+            "avgDays": 143,
+            "minDays": 26,
+            "maxDays": 308
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 102,
+            "minDays": 11,
+            "maxDays": 218
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 126,
+            "minDays": 126,
+            "maxDays": 126
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 232,
+            "minDays": 62,
+            "maxDays": 401
+          }
+        }
+      }
     },
     {
       "code": "403870",
@@ -2592,7 +4740,37 @@
       "pbrDisparityPct": 8.04,
       "pbrPercentile": 56.5,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 221,
+            "minDays": 204,
+            "maxDays": 238
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 275,
+            "minDays": 21,
+            "maxDays": 529
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 170,
+            "minDays": 79,
+            "maxDays": 248
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 281,
+            "minDays": 21,
+            "maxDays": 541
+          }
+        }
+      }
     },
     {
       "code": "031980",
@@ -2633,7 +4811,37 @@
       "pbrDisparityPct": 130.73,
       "pbrPercentile": 93.7,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 196,
+            "minDays": 196,
+            "maxDays": 196
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 508,
+            "minDays": 508,
+            "maxDays": 508
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 75,
+            "minDays": 25,
+            "maxDays": 164
+          },
+          "underToOver": {
+            "count": 4,
+            "avgDays": 140,
+            "minDays": 41,
+            "maxDays": 333
+          }
+        }
+      }
     },
     {
       "code": "095340",
@@ -2674,7 +4882,37 @@
       "pbrDisparityPct": 55.18,
       "pbrPercentile": 74.8,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 219,
+            "minDays": 209,
+            "maxDays": 229
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 273,
+            "minDays": 12,
+            "maxDays": 534
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 203,
+            "minDays": 203,
+            "maxDays": 203
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 522,
+            "minDays": 522,
+            "maxDays": 522
+          }
+        }
+      }
     },
     {
       "code": "214450",
@@ -2715,7 +4953,37 @@
       "pbrDisparityPct": -19.83,
       "pbrPercentile": 29.6,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 271,
+            "minDays": 37,
+            "maxDays": 505
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 247,
+            "minDays": 175,
+            "maxDays": 319
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 278,
+            "minDays": 76,
+            "maxDays": 479
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 246,
+            "minDays": 51,
+            "maxDays": 441
+          }
+        }
+      }
     },
     {
       "code": "298380",
@@ -2756,7 +5024,37 @@
       "pbrDisparityPct": 29.69,
       "pbrPercentile": 58.8,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 446,
+            "minDays": 446,
+            "maxDays": 446
+          }
+        }
+      }
     },
     {
       "code": "310210",
@@ -2797,7 +5095,37 @@
       "pbrDisparityPct": 51.02,
       "pbrPercentile": 85.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 459,
+            "minDays": 459,
+            "maxDays": 459
+          }
+        }
+      }
     },
     {
       "code": "030530",
@@ -2838,7 +5166,37 @@
       "pbrDisparityPct": 477.18,
       "pbrPercentile": 90.2,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 254,
+            "minDays": 254,
+            "maxDays": 254
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 598,
+            "minDays": 598,
+            "maxDays": 598
+          }
+        }
+      }
     },
     {
       "code": "319660",
@@ -2879,7 +5237,37 @@
       "pbrDisparityPct": 113.67,
       "pbrPercentile": 78.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 165,
+            "minDays": 165,
+            "maxDays": 165
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 267,
+            "minDays": 111,
+            "maxDays": 423
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 159,
+            "minDays": 159,
+            "maxDays": 159
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 274,
+            "minDays": 119,
+            "maxDays": 428
+          }
+        }
+      }
     },
     {
       "code": "226950",
@@ -2920,7 +5308,37 @@
       "pbrDisparityPct": -3.2,
       "pbrPercentile": 47.2,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 188,
+            "minDays": 122,
+            "maxDays": 320
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 133,
+            "minDays": 18,
+            "maxDays": 297
+          }
+        }
+      }
     },
     {
       "code": "145020",
@@ -2961,7 +5379,37 @@
       "pbrDisparityPct": -27.63,
       "pbrPercentile": 6.3,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 512,
+            "minDays": 512,
+            "maxDays": 512
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 124,
+            "minDays": 124,
+            "maxDays": 124
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 504,
+            "minDays": 504,
+            "maxDays": 504
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 203,
+            "minDays": 203,
+            "maxDays": 203
+          }
+        }
+      }
     },
     {
       "code": "141080",
@@ -3002,7 +5450,37 @@
       "pbrDisparityPct": -59.95,
       "pbrPercentile": 4.4,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 197,
+            "minDays": 31,
+            "maxDays": 383
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 189,
+            "minDays": 147,
+            "maxDays": 231
+          }
+        }
+      }
     },
     {
       "code": "178320",
@@ -3043,7 +5521,37 @@
       "pbrDisparityPct": 46.51,
       "pbrPercentile": 82.4,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 183,
+            "minDays": 183,
+            "maxDays": 183
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 161,
+            "minDays": 161,
+            "maxDays": 161
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 74,
+            "minDays": 74,
+            "maxDays": 74
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 308,
+            "minDays": 174,
+            "maxDays": 441
+          }
+        }
+      }
     },
     {
       "code": "087010",
@@ -3084,7 +5592,37 @@
       "pbrDisparityPct": -5.78,
       "pbrPercentile": 47.0,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 549,
+            "minDays": 549,
+            "maxDays": 549
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 483,
+            "minDays": 483,
+            "maxDays": 483
+          }
+        }
+      }
     },
     {
       "code": "058610",
@@ -3125,7 +5663,37 @@
       "pbrDisparityPct": 211.97,
       "pbrPercentile": 85.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 132,
+            "minDays": 50,
+            "maxDays": 215
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 192,
+            "minDays": 168,
+            "maxDays": 217
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 206,
+            "minDays": 206,
+            "maxDays": 206
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 513,
+            "minDays": 513,
+            "maxDays": 513
+          }
+        }
+      }
     },
     {
       "code": "437730",
@@ -3166,7 +5734,37 @@
       "pbrDisparityPct": 336.85,
       "pbrPercentile": 100.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 92,
+            "minDays": 92,
+            "maxDays": 92
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 320,
+            "minDays": 320,
+            "maxDays": 320
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 70,
+            "minDays": 70,
+            "maxDays": 70
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 467,
+            "minDays": 467,
+            "maxDays": 467
+          }
+        }
+      }
     },
     {
       "code": "041510",
@@ -3207,7 +5805,37 @@
       "pbrDisparityPct": -11.3,
       "pbrPercentile": 31.5,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 581,
+            "minDays": 581,
+            "maxDays": 581
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 304,
+            "minDays": 222,
+            "maxDays": 386
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 190,
+            "minDays": 190,
+            "maxDays": 190
+          }
+        }
+      }
     },
     {
       "code": "010170",
@@ -3248,7 +5876,37 @@
       "pbrDisparityPct": 1057.07,
       "pbrPercentile": 90.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 23,
+            "minDays": 23,
+            "maxDays": 23
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 278,
+            "minDays": 124,
+            "maxDays": 431
+          }
+        }
+      }
     },
     {
       "code": "319400",
@@ -3289,7 +5947,37 @@
       "pbrDisparityPct": 354.54,
       "pbrPercentile": 75.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 181,
+            "minDays": 181,
+            "maxDays": 181
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 435,
+            "minDays": 435,
+            "maxDays": 435
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 571,
+            "minDays": 571,
+            "maxDays": 571
+          }
+        }
+      }
     },
     {
       "code": "357780",
@@ -3330,7 +6018,37 @@
       "pbrDisparityPct": -9.65,
       "pbrPercentile": 39.1,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 138,
+            "minDays": 26,
+            "maxDays": 319
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 234,
+            "minDays": 64,
+            "maxDays": 403
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 170,
+            "minDays": 44,
+            "maxDays": 279
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 280,
+            "minDays": 57,
+            "maxDays": 503
+          }
+        }
+      }
     },
     {
       "code": "043260",
@@ -3371,7 +6089,37 @@
       "pbrDisparityPct": 429.91,
       "pbrPercentile": 83.4,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 455,
+            "minDays": 455,
+            "maxDays": 455
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 283,
+            "minDays": 63,
+            "maxDays": 503
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 133,
+            "minDays": 133,
+            "maxDays": 133
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 483,
+            "minDays": 483,
+            "maxDays": 483
+          }
+        }
+      }
     },
     {
       "code": "053800",
@@ -3412,7 +6160,37 @@
       "pbrDisparityPct": 157.68,
       "pbrPercentile": 100.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 626,
+            "minDays": 626,
+            "maxDays": 626
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 395,
+            "minDays": 395,
+            "maxDays": 395
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 920,
+            "minDays": 920,
+            "maxDays": 920
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 120,
+            "minDays": 120,
+            "maxDays": 120
+          }
+        }
+      }
     },
     {
       "code": "064760",
@@ -3453,7 +6231,37 @@
       "pbrDisparityPct": 24.46,
       "pbrPercentile": 71.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 267,
+            "minDays": 119,
+            "maxDays": 415
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 231,
+            "minDays": 51,
+            "maxDays": 411
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 109,
+            "minDays": 109,
+            "maxDays": 109
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 237,
+            "minDays": 62,
+            "maxDays": 412
+          }
+        }
+      }
     },
     {
       "code": "080220",
@@ -3494,7 +6302,37 @@
       "pbrDisparityPct": 10.23,
       "pbrPercentile": 54.3,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 4,
+            "avgDays": 185,
+            "minDays": 20,
+            "maxDays": 364
+          },
+          "underToOver": {
+            "count": 4,
+            "avgDays": 46,
+            "minDays": 7,
+            "maxDays": 85
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 211,
+            "minDays": 211,
+            "maxDays": 211
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 274,
+            "minDays": 34,
+            "maxDays": 515
+          }
+        }
+      }
     },
     {
       "code": "140410",
@@ -3535,7 +6373,37 @@
       "pbrDisparityPct": 99.48,
       "pbrPercentile": 83.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 149,
+            "minDays": 149,
+            "maxDays": 149
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 168,
+            "minDays": 93,
+            "maxDays": 242
+          }
+        }
+      }
     },
     {
       "code": "347850",
@@ -3576,7 +6444,37 @@
       "pbrDisparityPct": 0.35,
       "pbrPercentile": 50.2,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 485,
+            "minDays": 485,
+            "maxDays": 485
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 411,
+            "minDays": 411,
+            "maxDays": 411
+          }
+        }
+      }
     },
     {
       "code": "131290",
@@ -3617,7 +6515,37 @@
       "pbrDisparityPct": 114.63,
       "pbrPercentile": 80.3,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 283,
+            "minDays": 283,
+            "maxDays": 283
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 549,
+            "minDays": 549,
+            "maxDays": 549
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 163,
+            "minDays": 163,
+            "maxDays": 163
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 545,
+            "minDays": 545,
+            "maxDays": 545
+          }
+        }
+      }
     },
     {
       "code": "257720",
@@ -3658,7 +6586,37 @@
       "pbrDisparityPct": -50.62,
       "pbrPercentile": 3.7,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 189,
+            "minDays": 54,
+            "maxDays": 300
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 78,
+            "minDays": 25,
+            "maxDays": 139
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 318,
+            "minDays": 309,
+            "maxDays": 326
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 94,
+            "minDays": 29,
+            "maxDays": 160
+          }
+        }
+      }
     },
     {
       "code": "263750",
@@ -3699,7 +6657,37 @@
       "pbrDisparityPct": -29.02,
       "pbrPercentile": 4.7,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 350,
+            "minDays": 325,
+            "maxDays": 374
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 133,
+            "minDays": 133,
+            "maxDays": 133
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 4,
+            "avgDays": 125,
+            "minDays": 56,
+            "maxDays": 211
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 140,
+            "minDays": 70,
+            "maxDays": 187
+          }
+        }
+      }
     },
     {
       "code": "218410",
@@ -3740,7 +6728,37 @@
       "pbrDisparityPct": 183.83,
       "pbrPercentile": 90.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 551,
+            "minDays": 551,
+            "maxDays": 551
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 573,
+            "minDays": 573,
+            "maxDays": 573
+          }
+        }
+      }
     },
     {
       "code": "068760",
@@ -3781,7 +6799,37 @@
       "pbrDisparityPct": -28.87,
       "pbrPercentile": 14.0,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 843,
+            "minDays": 843,
+            "maxDays": 843
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 340,
+            "minDays": 187,
+            "maxDays": 493
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 220,
+            "minDays": 220,
+            "maxDays": 220
+          }
+        }
+      }
     },
     {
       "code": "084370",
@@ -3822,7 +6870,37 @@
       "pbrDisparityPct": 13.88,
       "pbrPercentile": 60.7,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 197,
+            "minDays": 47,
+            "maxDays": 309
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 235,
+            "minDays": 43,
+            "maxDays": 427
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 98,
+            "minDays": 98,
+            "maxDays": 98
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 246,
+            "minDays": 84,
+            "maxDays": 409
+          }
+        }
+      }
     },
     {
       "code": "005290",
@@ -3863,7 +6941,37 @@
       "pbrDisparityPct": -14.89,
       "pbrPercentile": 26.5,
       "pbrStatus": "fair",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 274,
+            "minDays": 248,
+            "maxDays": 299
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 403,
+            "minDays": 403,
+            "maxDays": 403
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 4,
+            "avgDays": 138,
+            "minDays": 35,
+            "maxDays": 280
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 172,
+            "minDays": 65,
+            "maxDays": 383
+          }
+        }
+      }
     },
     {
       "code": "095610",
@@ -3904,7 +7012,37 @@
       "pbrDisparityPct": 163.88,
       "pbrPercentile": 80.7,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 248,
+            "minDays": 248,
+            "maxDays": 248
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 519,
+            "minDays": 519,
+            "maxDays": 519
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 101,
+            "minDays": 101,
+            "maxDays": 101
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 271,
+            "minDays": 130,
+            "maxDays": 412
+          }
+        }
+      }
     },
     {
       "code": "440110",
@@ -3945,7 +7083,37 @@
       "pbrDisparityPct": 238.55,
       "pbrPercentile": 77.2,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 160,
+            "minDays": 160,
+            "maxDays": 160
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 208,
+            "minDays": 89,
+            "maxDays": 328
+          }
+        }
+      }
     },
     {
       "code": "237690",
@@ -3986,7 +7154,37 @@
       "pbrDisparityPct": -17.49,
       "pbrPercentile": 11.3,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 316,
+            "minDays": 179,
+            "maxDays": 454
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 336,
+            "minDays": 336,
+            "maxDays": 336
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 295,
+            "minDays": 243,
+            "maxDays": 347
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 187,
+            "minDays": 101,
+            "maxDays": 273
+          }
+        }
+      }
     },
     {
       "code": "035900",
@@ -4027,7 +7225,37 @@
       "pbrDisparityPct": -36.53,
       "pbrPercentile": 13.9,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 322,
+            "minDays": 280,
+            "maxDays": 364
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 74,
+            "minDays": 74,
+            "maxDays": 74
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 322,
+            "minDays": 278,
+            "maxDays": 365
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 82,
+            "minDays": 82,
+            "maxDays": 82
+          }
+        }
+      }
     },
     {
       "code": "098460",
@@ -4068,7 +7296,37 @@
       "pbrDisparityPct": 31.32,
       "pbrPercentile": 69.7,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 4,
+            "avgDays": 133,
+            "minDays": 43,
+            "maxDays": 299
+          },
+          "underToOver": {
+            "count": 4,
+            "avgDays": 134,
+            "minDays": 14,
+            "maxDays": 280
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 83,
+            "minDays": 40,
+            "maxDays": 126
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 180,
+            "minDays": 55,
+            "maxDays": 259
+          }
+        }
+      }
     },
     {
       "code": "323280",
@@ -4109,7 +7367,37 @@
       "pbrDisparityPct": 32.23,
       "pbrPercentile": 70.8,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-11-30"
+      "lastDate": "2026-11-30",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 41,
+            "minDays": 33,
+            "maxDays": 49
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 36,
+            "minDays": 35,
+            "maxDays": 38
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 226,
+            "minDays": 217,
+            "maxDays": 236
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 177,
+            "minDays": 34,
+            "maxDays": 257
+          }
+        }
+      }
     },
     {
       "code": "AAPL",
@@ -4151,7 +7439,37 @@
       "pbrDisparityPct": -1.31,
       "pbrPercentile": 46.6,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 109,
+            "minDays": 109,
+            "maxDays": 109
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 436,
+            "minDays": 287,
+            "maxDays": 586
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 301,
+            "minDays": 301,
+            "maxDays": 301
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "NVDA",
@@ -4193,7 +7511,37 @@
       "pbrDisparityPct": -61.33,
       "pbrPercentile": 0.9,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 415,
+            "minDays": 415,
+            "maxDays": 415
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 266,
+            "minDays": 149,
+            "maxDays": 382
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 106,
+            "minDays": 83,
+            "maxDays": 128
+          }
+        }
+      }
     },
     {
       "code": "GOOGL",
@@ -4234,7 +7582,37 @@
       "pbrDisparityPct": -15.73,
       "pbrPercentile": 7.2,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 284,
+            "minDays": 150,
+            "maxDays": 418
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 223,
+            "minDays": 223,
+            "maxDays": 223
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 339,
+            "minDays": 266,
+            "maxDays": 412
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 144,
+            "minDays": 121,
+            "maxDays": 168
+          }
+        }
+      }
     },
     {
       "code": "MSFT",
@@ -4276,7 +7654,37 @@
       "pbrDisparityPct": -27.52,
       "pbrPercentile": 14.8,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 272,
+            "minDays": 272,
+            "maxDays": 272
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 468,
+            "minDays": 468,
+            "maxDays": 468
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "AMZN",
@@ -4318,7 +7726,37 @@
       "pbrDisparityPct": -34.08,
       "pbrPercentile": 4.3,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 490,
+            "minDays": 490,
+            "maxDays": 490
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 477,
+            "minDays": 477,
+            "maxDays": 477
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "SPCX",
@@ -4359,7 +7797,37 @@
       "pbrDisparityPct": -10.25,
       "pbrPercentile": 16.0,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 49,
+            "minDays": 49,
+            "maxDays": 49
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "TSLA",
@@ -4400,7 +7868,37 @@
       "pbrDisparityPct": 27.83,
       "pbrPercentile": 86.6,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 167,
+            "minDays": 167,
+            "maxDays": 167
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 83,
+            "minDays": 83,
+            "maxDays": 83
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 286,
+            "minDays": 200,
+            "maxDays": 371
+          }
+        }
+      }
     },
     {
       "code": "META",
@@ -4441,7 +7939,37 @@
       "pbrDisparityPct": -20.76,
       "pbrPercentile": 16.1,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 351,
+            "minDays": 275,
+            "maxDays": 427
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 70,
+            "minDays": 58,
+            "maxDays": 81
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 462,
+            "minDays": 462,
+            "maxDays": 462
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 376,
+            "minDays": 376,
+            "maxDays": 376
+          }
+        }
+      }
     },
     {
       "code": "AVGO",
@@ -4482,7 +8010,37 @@
       "pbrDisparityPct": 2.37,
       "pbrPercentile": 53.5,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 270,
+            "minDays": 245,
+            "maxDays": 294
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 128,
+            "minDays": 62,
+            "maxDays": 195
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 589,
+            "minDays": 589,
+            "maxDays": 589
+          }
+        }
+      }
     },
     {
       "code": "MU",
@@ -4523,7 +8081,37 @@
       "pbrDisparityPct": 104.14,
       "pbrPercentile": 74.3,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 173,
+            "minDays": 81,
+            "maxDays": 273
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 108,
+            "minDays": 46,
+            "maxDays": 171
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 53,
+            "minDays": 53,
+            "maxDays": 53
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 302,
+            "minDays": 192,
+            "maxDays": 412
+          }
+        }
+      }
     },
     {
       "code": "AMD",
@@ -4564,7 +8152,37 @@
       "pbrDisparityPct": 131.77,
       "pbrPercentile": 83.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 278,
+            "minDays": 92,
+            "maxDays": 465
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 162,
+            "minDays": 113,
+            "maxDays": 212
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 147,
+            "minDays": 147,
+            "maxDays": 147
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 264,
+            "minDays": 90,
+            "maxDays": 439
+          }
+        }
+      }
     },
     {
       "code": "ASML",
@@ -4605,7 +8223,37 @@
       "pbrDisparityPct": 5145.71,
       "pbrPercentile": 100.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 263,
+            "minDays": 223,
+            "maxDays": 303
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 272,
+            "minDays": 97,
+            "maxDays": 447
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 221,
+            "minDays": 221,
+            "maxDays": 221
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 493,
+            "minDays": 493,
+            "maxDays": 493
+          }
+        }
+      }
     },
     {
       "code": "COST",
@@ -4646,7 +8294,37 @@
       "pbrDisparityPct": -4.42,
       "pbrPercentile": 30.3,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 582,
+            "minDays": 582,
+            "maxDays": 582
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 431,
+            "minDays": 431,
+            "maxDays": 431
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 752,
+            "minDays": 752,
+            "maxDays": 752
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 199,
+            "minDays": 199,
+            "maxDays": 199
+          }
+        }
+      }
     },
     {
       "code": "PLTR",
@@ -4687,7 +8365,37 @@
       "pbrDisparityPct": 8.72,
       "pbrPercentile": 61.3,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 934,
+            "minDays": 934,
+            "maxDays": 934
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 503,
+            "minDays": 503,
+            "maxDays": 503
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 242,
+            "minDays": 52,
+            "maxDays": 431
+          }
+        }
+      }
     },
     {
       "code": "CSCO",
@@ -4729,7 +8437,37 @@
       "pbrDisparityPct": 39.09,
       "pbrPercentile": 83.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 801,
+            "minDays": 801,
+            "maxDays": 801
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 713,
+            "minDays": 713,
+            "maxDays": 713
+          }
+        }
+      }
     },
     {
       "code": "PANW",
@@ -4770,7 +8508,37 @@
       "pbrDisparityPct": -35.21,
       "pbrPercentile": 24.7,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 82,
+            "minDays": 82,
+            "maxDays": 82
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 363,
+            "minDays": 363,
+            "maxDays": 363
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 490,
+            "minDays": 490,
+            "maxDays": 490
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "TXN",
@@ -4811,7 +8579,37 @@
       "pbrDisparityPct": 32.12,
       "pbrPercentile": 89.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 136,
+            "minDays": 125,
+            "maxDays": 147
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 201,
+            "minDays": 89,
+            "maxDays": 343
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 794,
+            "minDays": 794,
+            "maxDays": 794
+          }
+        }
+      }
     },
     {
       "code": "AMAT",
@@ -4852,7 +8650,37 @@
       "pbrDisparityPct": 12.49,
       "pbrPercentile": 66.2,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 81,
+            "minDays": 81,
+            "maxDays": 81
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 325,
+            "minDays": 199,
+            "maxDays": 451
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 88,
+            "minDays": 88,
+            "maxDays": 88
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 339,
+            "minDays": 192,
+            "maxDays": 486
+          }
+        }
+      }
     },
     {
       "code": "AMGN",
@@ -4894,7 +8722,37 @@
       "pbrDisparityPct": -15.47,
       "pbrPercentile": 27.0,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 716,
+            "minDays": 716,
+            "maxDays": 716
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 161,
+            "minDays": 161,
+            "maxDays": 161
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 570,
+            "minDays": 570,
+            "maxDays": 570
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "LRCX",
@@ -4935,7 +8793,37 @@
       "pbrDisparityPct": 26.02,
       "pbrPercentile": 64.5,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 51,
+            "minDays": 51,
+            "maxDays": 51
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 327,
+            "minDays": 194,
+            "maxDays": 460
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 45,
+            "minDays": 45,
+            "maxDays": 45
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 312,
+            "minDays": 200,
+            "maxDays": 425
+          }
+        }
+      }
     },
     {
       "code": "NFLX",
@@ -4976,7 +8864,37 @@
       "pbrDisparityPct": -32.78,
       "pbrPercentile": 1.2,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 417,
+            "minDays": 417,
+            "maxDays": 417
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 579,
+            "minDays": 579,
+            "maxDays": 579
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 349,
+            "minDays": 349,
+            "maxDays": 349
+          }
+        }
+      }
     },
     {
       "code": "LIN",
@@ -5017,7 +8935,37 @@
       "pbrDisparityPct": 7.85,
       "pbrPercentile": 94.4,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "CRWD",
@@ -5058,7 +9006,37 @@
       "pbrDisparityPct": 35.42,
       "pbrPercentile": 90.4,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 130,
+            "minDays": 41,
+            "maxDays": 218
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 214,
+            "minDays": 110,
+            "maxDays": 339
+          }
+        }
+      }
     },
     {
       "code": "GILD",
@@ -5099,7 +9077,37 @@
       "pbrDisparityPct": 152.16,
       "pbrPercentile": 99.3,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 405,
+            "minDays": 405,
+            "maxDays": 405
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 199,
+            "minDays": 162,
+            "maxDays": 236
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 788,
+            "minDays": 788,
+            "maxDays": 788
+          }
+        }
+      }
     },
     {
       "code": "KLAC",
@@ -5140,7 +9148,37 @@
       "pbrDisparityPct": 4.28,
       "pbrPercentile": 59.0,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 133,
+            "minDays": 133,
+            "maxDays": 133
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 316,
+            "minDays": 193,
+            "maxDays": 440
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 126,
+            "minDays": 126,
+            "maxDays": 126
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 320,
+            "minDays": 194,
+            "maxDays": 447
+          }
+        }
+      }
     },
     {
       "code": "PEP",
@@ -5181,7 +9219,37 @@
       "pbrDisparityPct": -18.68,
       "pbrPercentile": 10.2,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 250,
+            "minDays": 115,
+            "maxDays": 385
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 268,
+            "minDays": 268,
+            "maxDays": 268
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 913,
+            "minDays": 913,
+            "maxDays": 913
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "QCOM",
@@ -5222,7 +9290,37 @@
       "pbrDisparityPct": -18.08,
       "pbrPercentile": 9.7,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 154,
+            "minDays": 74,
+            "maxDays": 280
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 164,
+            "minDays": 52,
+            "maxDays": 276
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 182,
+            "minDays": 81,
+            "maxDays": 326
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 130,
+            "minDays": 92,
+            "maxDays": 167
+          }
+        }
+      }
     },
     {
       "code": "TMUS",
@@ -5263,7 +9361,37 @@
       "pbrDisparityPct": -14.83,
       "pbrPercentile": 22.2,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 570,
+            "minDays": 570,
+            "maxDays": 570
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 693,
+            "minDays": 693,
+            "maxDays": 693
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 328,
+            "minDays": 328,
+            "maxDays": 328
+          }
+        }
+      }
     },
     {
       "code": "ADI",
@@ -5304,7 +9432,37 @@
       "pbrDisparityPct": 56.34,
       "pbrPercentile": 80.2,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 132,
+            "minDays": 68,
+            "maxDays": 197
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 348,
+            "minDays": 293,
+            "maxDays": 404
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 728,
+            "minDays": 728,
+            "maxDays": 728
+          }
+        }
+      }
     },
     {
       "code": "ISRG",
@@ -5345,7 +9503,37 @@
       "pbrDisparityPct": -9.25,
       "pbrPercentile": 19.7,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 378,
+            "minDays": 378,
+            "maxDays": 378
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 570,
+            "minDays": 570,
+            "maxDays": 570
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 322,
+            "minDays": 322,
+            "maxDays": 322
+          }
+        }
+      }
     },
     {
       "code": "APP",
@@ -5386,7 +9574,37 @@
       "pbrDisparityPct": 62.44,
       "pbrPercentile": 76.5,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 198,
+            "minDays": 42,
+            "maxDays": 505
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 172,
+            "minDays": 62,
+            "maxDays": 282
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 286,
+            "minDays": 286,
+            "maxDays": 286
+          }
+        }
+      }
     },
     {
       "code": "MRVL",
@@ -5427,7 +9645,37 @@
       "pbrDisparityPct": 48.72,
       "pbrPercentile": 76.9,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 145,
+            "minDays": 121,
+            "maxDays": 169
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 259,
+            "minDays": 259,
+            "maxDays": 259
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 142,
+            "minDays": 142,
+            "maxDays": 142
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 268,
+            "minDays": 194,
+            "maxDays": 341
+          }
+        }
+      }
     },
     {
       "code": "VRTX",
@@ -5468,7 +9716,37 @@
       "pbrDisparityPct": 0.1,
       "pbrPercentile": 50.4,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 652,
+            "minDays": 652,
+            "maxDays": 652
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 111,
+            "minDays": 111,
+            "maxDays": 111
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 693,
+            "minDays": 693,
+            "maxDays": 693
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 221,
+            "minDays": 221,
+            "maxDays": 221
+          }
+        }
+      }
     },
     {
       "code": "PDD",
@@ -5509,7 +9787,37 @@
       "pbrDisparityPct": -4.9,
       "pbrPercentile": 44.4,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 193,
+            "minDays": 57,
+            "maxDays": 271
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 160,
+            "minDays": 29,
+            "maxDays": 299
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 496,
+            "minDays": 496,
+            "maxDays": 496
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "ADP",
@@ -5550,7 +9858,37 @@
       "pbrDisparityPct": 15.48,
       "pbrPercentile": 96.3,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 449,
+            "minDays": 449,
+            "maxDays": 449
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 674,
+            "minDays": 674,
+            "maxDays": 674
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 396,
+            "minDays": 396,
+            "maxDays": 396
+          }
+        }
+      }
     },
     {
       "code": "BKNG",
@@ -5591,7 +9929,37 @@
       "pbrDisparityPct": null,
       "pbrPercentile": null,
       "pbrStatus": "n/a",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 440,
+            "minDays": 440,
+            "maxDays": 440
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 126,
+            "minDays": 126,
+            "maxDays": 126
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "MAR",
@@ -5632,7 +10000,37 @@
       "pbrDisparityPct": null,
       "pbrPercentile": null,
       "pbrStatus": "n/a",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 57,
+            "minDays": 57,
+            "maxDays": 57
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 370,
+            "minDays": 308,
+            "maxDays": 433
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "ABNB",
@@ -5673,7 +10071,37 @@
       "pbrDisparityPct": 13.51,
       "pbrPercentile": 85.9,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 586,
+            "minDays": 586,
+            "maxDays": 586
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 441,
+            "minDays": 441,
+            "maxDays": 441
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 142,
+            "minDays": 48,
+            "maxDays": 237
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 341,
+            "minDays": 191,
+            "maxDays": 491
+          }
+        }
+      }
     },
     {
       "code": "FTNT",
@@ -5714,7 +10142,37 @@
       "pbrDisparityPct": -14.36,
       "pbrPercentile": 8.2,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 181,
+            "minDays": 181,
+            "maxDays": 181
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 283,
+            "minDays": 280,
+            "maxDays": 286
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 945,
+            "minDays": 945,
+            "maxDays": 945
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "REGN",
@@ -5755,7 +10213,37 @@
       "pbrDisparityPct": 14.41,
       "pbrPercentile": 67.2,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 489,
+            "minDays": 489,
+            "maxDays": 489
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 578,
+            "minDays": 578,
+            "maxDays": 578
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 490,
+            "minDays": 490,
+            "maxDays": 490
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 578,
+            "minDays": 578,
+            "maxDays": 578
+          }
+        }
+      }
     },
     {
       "code": "CSX",
@@ -5796,7 +10284,37 @@
       "pbrDisparityPct": 25.84,
       "pbrPercentile": 99.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 268,
+            "minDays": 268,
+            "maxDays": 268
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 383,
+            "minDays": 383,
+            "maxDays": 383
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 408,
+            "minDays": 408,
+            "maxDays": 408
+          }
+        }
+      }
     },
     {
       "code": "CTAS",
@@ -5837,7 +10355,37 @@
       "pbrDisparityPct": 4.24,
       "pbrPercentile": 64.1,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 567,
+            "minDays": 567,
+            "maxDays": 567
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 528,
+            "minDays": 528,
+            "maxDays": 528
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 318,
+            "minDays": 318,
+            "maxDays": 318
+          }
+        }
+      }
     },
     {
       "code": "ADBE",
@@ -5878,7 +10426,37 @@
       "pbrDisparityPct": -42.84,
       "pbrPercentile": 2.3,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 615,
+            "minDays": 615,
+            "maxDays": 615
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 775,
+            "minDays": 775,
+            "maxDays": 775
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "CDNS",
@@ -5919,7 +10497,37 @@
       "pbrDisparityPct": -26.65,
       "pbrPercentile": 6.0,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 189,
+            "minDays": 189,
+            "maxDays": 189
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 148,
+            "minDays": 148,
+            "maxDays": 148
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 318,
+            "minDays": 184,
+            "maxDays": 452
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 154,
+            "minDays": 154,
+            "maxDays": 154
+          }
+        }
+      }
     },
     {
       "code": "SNPS",
@@ -5960,7 +10568,37 @@
       "pbrDisparityPct": -33.9,
       "pbrPercentile": 12.9,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 92,
+            "minDays": 43,
+            "maxDays": 140
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 276,
+            "minDays": 86,
+            "maxDays": 466
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 649,
+            "minDays": 649,
+            "maxDays": 649
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "MELI",
@@ -6001,7 +10639,37 @@
       "pbrDisparityPct": -53.82,
       "pbrPercentile": 2.4,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 338,
+            "minDays": 292,
+            "maxDays": 383
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 142,
+            "minDays": 142,
+            "maxDays": 142
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 675,
+            "minDays": 675,
+            "maxDays": 675
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "ORLY",
@@ -6042,7 +10710,37 @@
       "pbrDisparityPct": null,
       "pbrPercentile": null,
       "pbrStatus": "n/a",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 476,
+            "minDays": 476,
+            "maxDays": 476
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "HON",
@@ -6084,7 +10782,37 @@
       "pbrDisparityPct": -16.13,
       "pbrPercentile": 9.3,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 296,
+            "minDays": 296,
+            "maxDays": 296
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 248,
+            "minDays": 248,
+            "maxDays": 248
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 252,
+            "minDays": 252,
+            "maxDays": 252
+          }
+        }
+      }
     },
     {
       "code": "INTU",
@@ -6125,7 +10853,37 @@
       "pbrDisparityPct": -58.19,
       "pbrPercentile": 2.8,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 774,
+            "minDays": 774,
+            "maxDays": 774
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 238,
+            "minDays": 238,
+            "maxDays": 238
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 49,
+            "minDays": 49,
+            "maxDays": 49
+          }
+        }
+      }
     },
     {
       "code": "NXPI",
@@ -6166,7 +10924,37 @@
       "pbrDisparityPct": -5.77,
       "pbrPercentile": 30.3,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 210,
+            "minDays": 93,
+            "maxDays": 316
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 114,
+            "minDays": 33,
+            "maxDays": 173
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 281,
+            "minDays": 86,
+            "maxDays": 476
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 398,
+            "minDays": 398,
+            "maxDays": 398
+          }
+        }
+      }
     },
     {
       "code": "PYPL",
@@ -6207,7 +10995,37 @@
       "pbrDisparityPct": -18.25,
       "pbrPercentile": 26.3,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 553,
+            "minDays": 553,
+            "maxDays": 553
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 489,
+            "minDays": 489,
+            "maxDays": 489
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "WMT",
@@ -6248,7 +11066,37 @@
       "pbrDisparityPct": 18.82,
       "pbrPercentile": 89.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 794,
+            "minDays": 794,
+            "maxDays": 794
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 794,
+            "minDays": 794,
+            "maxDays": 794
+          }
+        }
+      }
     },
     {
       "code": "JPM",
@@ -6289,7 +11137,37 @@
       "pbrDisparityPct": 8.87,
       "pbrPercentile": 77.3,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 651,
+            "minDays": 651,
+            "maxDays": 651
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 754,
+            "minDays": 754,
+            "maxDays": 754
+          }
+        }
+      }
     },
     {
       "code": "V",
@@ -6330,7 +11208,37 @@
       "pbrDisparityPct": 30.25,
       "pbrPercentile": 98.8,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 407,
+            "minDays": 407,
+            "maxDays": 407
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 944,
+            "minDays": 944,
+            "maxDays": 944
+          }
+        }
+      }
     },
     {
       "code": "JNJ",
@@ -6371,7 +11279,37 @@
       "pbrDisparityPct": 44.16,
       "pbrPercentile": 96.3,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 360,
+            "minDays": 360,
+            "maxDays": 360
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 215,
+            "minDays": 215,
+            "maxDays": 215
+          }
+        }
+      }
     },
     {
       "code": "CVX",
@@ -6412,7 +11350,37 @@
       "pbrDisparityPct": 21.13,
       "pbrPercentile": 95.1,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 487,
+            "minDays": 487,
+            "maxDays": 487
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 329,
+            "minDays": 329,
+            "maxDays": 329
+          }
+        }
+      }
     },
     {
       "code": "KO",
@@ -6453,7 +11421,37 @@
       "pbrDisparityPct": 6.34,
       "pbrPercentile": 75.5,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "PG",
@@ -6494,7 +11492,37 @@
       "pbrDisparityPct": 0.34,
       "pbrPercentile": 50.9,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 460,
+            "minDays": 460,
+            "maxDays": 460
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 454,
+            "minDays": 454,
+            "maxDays": 454
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "HD",
@@ -6535,7 +11563,37 @@
       "pbrDisparityPct": -31.61,
       "pbrPercentile": 14.8,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 665,
+            "minDays": 665,
+            "maxDays": 665
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 360,
+            "minDays": 360,
+            "maxDays": 360
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 839,
+            "minDays": 839,
+            "maxDays": 839
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "MRK",
@@ -6576,7 +11634,37 @@
       "pbrDisparityPct": 25.7,
       "pbrPercentile": 80.7,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 333,
+            "minDays": 333,
+            "maxDays": 333
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 510,
+            "minDays": 510,
+            "maxDays": 510
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 387,
+            "minDays": 387,
+            "maxDays": 387
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 524,
+            "minDays": 524,
+            "maxDays": 524
+          }
+        }
+      }
     },
     {
       "code": "UNH",
@@ -6617,7 +11705,37 @@
       "pbrDisparityPct": -17.13,
       "pbrPercentile": 24.5,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 303,
+            "minDays": 303,
+            "maxDays": 303
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 97,
+            "minDays": 97,
+            "maxDays": 97
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 529,
+            "minDays": 529,
+            "maxDays": 529
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "CAT",
@@ -6658,7 +11776,37 @@
       "pbrDisparityPct": 30.95,
       "pbrPercentile": 66.9,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 600,
+            "minDays": 600,
+            "maxDays": 600
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 671,
+            "minDays": 671,
+            "maxDays": 671
+          }
+        }
+      }
     },
     {
       "code": "GS",
@@ -6699,7 +11847,37 @@
       "pbrDisparityPct": 26.61,
       "pbrPercentile": 70.6,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 295,
+            "minDays": 295,
+            "maxDays": 295
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 275,
+            "minDays": 275,
+            "maxDays": 275
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 648,
+            "minDays": 648,
+            "maxDays": 648
+          }
+        }
+      }
     },
     {
       "code": "IBM",
@@ -6740,7 +11918,37 @@
       "pbrDisparityPct": -12.72,
       "pbrPercentile": 19.5,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 530,
+            "minDays": 530,
+            "maxDays": 530
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 285,
+            "minDays": 285,
+            "maxDays": 285
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 252,
+            "minDays": 43,
+            "maxDays": 461
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 150,
+            "minDays": 26,
+            "maxDays": 275
+          }
+        }
+      }
     },
     {
       "code": "DIS",
@@ -6781,7 +11989,37 @@
       "pbrDisparityPct": 15.45,
       "pbrPercentile": 93.0,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 490,
+            "minDays": 490,
+            "maxDays": 490
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 344,
+            "minDays": 273,
+            "maxDays": 415
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 166,
+            "minDays": 84,
+            "maxDays": 249
+          }
+        }
+      }
     },
     {
       "code": "AXP",
@@ -6822,7 +12060,37 @@
       "pbrDisparityPct": -6.99,
       "pbrPercentile": 27.8,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 72,
+            "minDays": 72,
+            "maxDays": 72
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 292,
+            "minDays": 167,
+            "maxDays": 418
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 73,
+            "minDays": 73,
+            "maxDays": 73
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 308,
+            "minDays": 199,
+            "maxDays": 417
+          }
+        }
+      }
     },
     {
       "code": "VZ",
@@ -6863,7 +12131,37 @@
       "pbrDisparityPct": 1.82,
       "pbrPercentile": 68.0,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 395,
+            "minDays": 395,
+            "maxDays": 395
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 623,
+            "minDays": 623,
+            "maxDays": 623
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "MCD",
@@ -6904,7 +12202,37 @@
       "pbrDisparityPct": null,
       "pbrPercentile": null,
       "pbrStatus": "n/a",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "CRM",
@@ -6945,7 +12273,37 @@
       "pbrDisparityPct": -1.15,
       "pbrPercentile": 45.5,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 619,
+            "minDays": 619,
+            "maxDays": 619
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 236,
+            "minDays": 94,
+            "maxDays": 379
+          },
+          "underToOver": {
+            "count": 2,
+            "avgDays": 220,
+            "minDays": 160,
+            "maxDays": 280
+          }
+        }
+      }
     },
     {
       "code": "BA",
@@ -6986,7 +12344,37 @@
       "pbrDisparityPct": -25.25,
       "pbrPercentile": 6.2,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 233,
+            "minDays": 233,
+            "maxDays": 233
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 306,
+            "minDays": 306,
+            "maxDays": 306
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "MMM",
@@ -7027,7 +12415,37 @@
       "pbrDisparityPct": 29.87,
       "pbrPercentile": 87.5,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 107,
+            "minDays": 107,
+            "maxDays": 107
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 433,
+            "minDays": 433,
+            "maxDays": 433
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 426,
+            "minDays": 426,
+            "maxDays": 426
+          }
+        }
+      }
     },
     {
       "code": "SHW",
@@ -7068,7 +12486,37 @@
       "pbrDisparityPct": 5.56,
       "pbrPercentile": 75.7,
       "pbrStatus": "fair",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 581,
+            "minDays": 581,
+            "maxDays": 581
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 476,
+            "minDays": 476,
+            "maxDays": 476
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "TRV",
@@ -7109,7 +12557,37 @@
       "pbrDisparityPct": 44.43,
       "pbrPercentile": 98.8,
       "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 843,
+            "minDays": 843,
+            "maxDays": 843
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     },
     {
       "code": "NKE",
@@ -7150,7 +12628,37 @@
       "pbrDisparityPct": -54.73,
       "pbrPercentile": 2.0,
       "pbrStatus": "undervalued",
-      "lastDate": "2026-12-01"
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 306,
+            "minDays": 210,
+            "maxDays": 401
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 241,
+            "minDays": 241,
+            "maxDays": 241
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 489,
+            "minDays": 489,
+            "maxDays": 489
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      }
     }
   ]
 }

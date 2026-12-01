@@ -9,10 +9,18 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <h1>Global Valuation Radar</h1>
-      <span class="badge-mvp">MVP</span>
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Global Valuation Radar</h1>
+        <span class="badge-mvp">MVP</span>
+      </div>
+      <nav class="view-nav" aria-label="화면 전환">
+        <button id="navStocksBtn" class="nav-pill active" type="button" data-view="stocks">종목 밸류에이션</button>
+        <button id="navSentimentBtn" class="nav-pill" type="button" data-view="sentiment">
+          시장 심리 · VIX <span id="navSentimentPill" class="nav-mini-score">-</span>
+        </button>
+      </nav>
     </div>
     <div class="topbar-meta">
       <span id="summaryStats">데이터 로딩 중...</span>
@@ -24,9 +32,15 @@
     </div>
   </header>
 
-  <main class="layout">
-    <!-- Left Screener Panel -->
-    <aside class="sidebar">
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+  <main id="stocksView" class="layout">
+    <!-- Left Screener Panel (Slide-over drawer on mobile) -->
+    <aside id="sidebarDrawer" class="sidebar" aria-label="종목 및 필터 패널">
+      <div class="drawer-header-mobile">
+        <span class="drawer-title">종목 · 섹터 스크리너</span>
+        <button id="closeDrawerBtn" class="drawer-close-btn" type="button" aria-label="닫기">&times;</button>
+      </div>
       <div class="controls-box">
         <div class="market-tabs" role="tablist">
           <button class="tab-btn active" data-market="ALL">전체</button>
@@ -43,6 +57,10 @@
           placeholder="종목명 또는 티커 검색 (예: 삼성전자, SpaceX, NVDA)"
           autocomplete="off"
         />
+
+        <select id="sectorSelect" class="sort-select" aria-label="섹터 필터">
+          <option value="ALL">전체 섹터</option>
+        </select>
 
         <div class="sort-row">
           <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
@@ -66,6 +84,13 @@
 
     <!-- Right Analysis & Chart Panel -->
     <section class="workspace">
+      <div class="mobile-bar">
+        <button id="openDrawerBtn" class="mobile-drawer-btn" type="button">
+          <span class="hamburger-icon" aria-hidden="true">&#9776;</span>
+          <span>종목 · 섹터 선택</span>
+        </button>
+        <span id="mobileFilterSummary" class="mobile-filter-summary">전체 · 전체 섹터</span>
+      </div>
       <div class="stock-header">
         <div>
           <div class="stock-title-row">
@@ -173,10 +198,190 @@
         <div id="subChart" class="chart-canvas sub-canvas"></div>
       </div>
 
+      <!-- Bottom Analytics: Valuation Cycle Stats + Overvaluation Exit Signals -->
+      <div class="analytics-grid">
+        <!-- Valuation Mean-Reversion Cycle Panel -->
+        <div class="analytics-card">
+          <div class="analytics-header">
+            <div>
+              <h3 id="cyclePanelTitle" class="analytics-title">밸류에이션 전환 소요 기간 (최근 3년 · PER 기준)</h3>
+              <p class="analytics-sub">고평가(+15%↑)와 저평가(-15%↓) 구간 사이를 오가는 데 걸린 평균 기간</p>
+            </div>
+          </div>
+          <div class="cycle-table-wrap">
+            <table class="cycle-table">
+              <thead>
+                <tr>
+                  <th>전환 방향</th>
+                  <th id="cycleStockCol">이 종목</th>
+                  <th id="cycleSectorCol">동일 섹터 평균</th>
+                  <th>전체 평균</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="dir-badge dir-down">고평가 → 저평가</span></td>
+                  <td id="cyStockO2U">-</td>
+                  <td id="cySectorO2U">-</td>
+                  <td id="cyAllO2U">-</td>
+                </tr>
+                <tr>
+                  <td><span class="dir-badge dir-up">저평가 → 고평가</span></td>
+                  <td id="cyStockU2O">-</td>
+                  <td id="cySectorU2O">-</td>
+                  <td id="cyAllU2O">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="cycleExtraNote" class="cycle-note">-</div>
+        </div>
+
+        <!-- Overvaluation Exit / Take-Profit Reference Signals -->
+        <div class="analytics-card">
+          <div class="analytics-header">
+            <div>
+              <h3 class="analytics-title">고평가 매도·익절 판단 참고 지표</h3>
+              <p class="analytics-sub">밸류에이션·모멘텀 과열 여부를 종합 점검하는 객관적 통계 신호</p>
+            </div>
+            <span id="heatBadge" class="heat-badge">-</span>
+          </div>
+
+          <div class="signal-metrics">
+            <div class="sig-box">
+              <div class="sig-label">RSI (14일 모멘텀)</div>
+              <div id="sigRsi" class="sig-val">-</div>
+              <div id="sigRsiSub" class="sig-sub">-</div>
+            </div>
+            <div class="sig-box">
+              <div class="sig-label">200일 이평선 이격도</div>
+              <div id="sigMa200" class="sig-val">-</div>
+              <div id="sigMa200Sub" class="sig-sub">-</div>
+            </div>
+            <div class="sig-box">
+              <div class="sig-label">52주 고점 대비 위치</div>
+              <div id="sigHigh52" class="sig-val">-</div>
+              <div id="sigHigh52Sub" class="sig-sub">-</div>
+            </div>
+            <div class="sig-box">
+              <div class="sig-label">고평가 체류 · 과거 6M 낙폭</div>
+              <div id="sigStreak" class="sig-val">-</div>
+              <div id="sigMddSub" class="sig-sub">-</div>
+            </div>
+          </div>
+
+          <div id="exitChecklist" class="exit-checklist"></div>
+        </div>
+      </div>
+
       <footer class="disclaimer">
         본 대시보드는 공개 시장 데이터(일봉 주가, 실적 EPS/BPS 및 12M Forward EPS 추정치)를 기반으로 역사적 PER·PBR 밴드와 통계적 이격도를 시각화한 정보 제공 도구입니다. 특정 종목의 매수·매도 추천이나 투자 자문이 아니며, 모든 투자 판단의 책임은 본인에게 있습니다.
       </footer>
     </section>
+  </main>
+
+  <!-- Dedicated Market Sentiment & VIX View -->
+  <main id="sentimentView" class="sentiment-view" hidden>
+    <div class="sent-header">
+      <div>
+        <div class="stock-title-row">
+          <h2>시장 심리 지수 &amp; VIX 변동성</h2>
+          <span id="sentStatusPill" class="status-pill">-</span>
+        </div>
+        <p class="sub-meta">공개 시장 가격 데이터 4종(S&amp;P 500 모멘텀 · VIX 변동성 · HYG/TLT 위험선호 · 174종목 밸류에이션 폭)으로 자체 산출한 0~100 심리 지표</p>
+      </div>
+      <a
+        href="https://edition.cnn.com/markets/fear-and-greed"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="external-link-btn"
+      >
+        CNN 공식 페이지 비교 &#8599;
+      </a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card primary-card">
+        <div class="kpi-head">
+          <span class="kpi-label">종합 시장 심리 지수 (0~100)</span>
+          <span class="kpi-tag tag-fair"><i class="swatch swatch-sent-comp"></i>주황 굵은선</span>
+        </div>
+        <div id="sentCompVal" class="kpi-value">-</div>
+        <div id="sentCompSub" class="kpi-sub">-</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">VIX 변동성 지수</span>
+          <span class="kpi-tag tag-sent-vix"><i class="swatch swatch-sent-vix"></i>보라선 (역수 환산)</span>
+        </div>
+        <div id="sentVixVal" class="kpi-value">-</div>
+        <div id="sentVixSub" class="kpi-sub">-</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">S&amp;P 500 모멘텀 (125일선)</span>
+          <span class="kpi-tag tag-fwd"><i class="swatch swatch-sent-mom"></i>하늘선</span>
+        </div>
+        <div id="sentMomVal" class="kpi-value">-</div>
+        <div id="sentMomSub" class="kpi-sub">-</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">위험자산 선호 (HYG / TLT)</span>
+          <span class="kpi-tag tag-sent-risk"><i class="swatch swatch-sent-risk"></i>초록선</span>
+        </div>
+        <div id="sentRiskVal" class="kpi-value">-</div>
+        <div id="sentRiskSub" class="kpi-sub">-</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">174종목 밸류에이션 폭</span>
+          <span class="kpi-tag tag-sent-breadth"><i class="swatch swatch-sent-breadth"></i>빨강선</span>
+        </div>
+        <div id="sentBreadthVal" class="kpi-value">-</div>
+        <div id="sentBreadthSub" class="kpi-sub">-</div>
+      </div>
+    </div>
+
+    <div class="chart-toolbar">
+      <div class="range-group">
+        <button class="sent-range-btn range-btn" data-range="6M">6M</button>
+        <button class="sent-range-btn range-btn" data-range="1Y">1Y</button>
+        <button class="sent-range-btn range-btn active" data-range="3Y">3Y</button>
+        <button class="sent-range-btn range-btn" data-range="ALL">ALL</button>
+      </div>
+      <div class="overlay-toggles">
+        <label class="toggle-chip"><input id="togSentComp" type="checkbox" checked /> <i class="swatch swatch-sent-comp"></i>종합 심리</label>
+        <label class="toggle-chip"><input id="togSentMom" type="checkbox" checked /> <i class="swatch swatch-sent-mom"></i>S&amp;P 500 모멘텀</label>
+        <label class="toggle-chip"><input id="togSentVix" type="checkbox" checked /> <i class="swatch swatch-sent-vix"></i>VIX 안정 점수</label>
+        <label class="toggle-chip"><input id="togSentRisk" type="checkbox" checked /> <i class="swatch swatch-sent-risk"></i>HYG/TLT 위험선호</label>
+        <label class="toggle-chip"><input id="togSentBreadth" type="checkbox" checked /> <i class="swatch swatch-sent-breadth"></i>밸류에이션 폭</label>
+      </div>
+    </div>
+
+    <div class="chart-panel">
+      <div class="chart-panel-header">
+        <span class="panel-title">시장 심리 지수 &amp; 4대 구성 지표 오버레이 (0: 극단적 공포 · 50: 중립 · 100: 극단적 탐욕)</span>
+        <div id="sentMainLegend" class="chart-legend">차트에 마우스를 올리면 5개 지표의 상세 점수가 표시됩니다.</div>
+      </div>
+      <div id="sentimentMainChart" class="chart-canvas main-canvas"></div>
+    </div>
+
+    <div class="chart-panel">
+      <div class="chart-panel-header">
+        <span class="panel-title">실제 VIX 변동성 지수 시계열 (20 이상: 경계 · 30 이상: 공포 구간)</span>
+        <div id="sentVixLegend" class="chart-legend">-</div>
+      </div>
+      <div id="sentimentVixChart" class="chart-canvas sub-canvas"></div>
+    </div>
+
+    <footer class="disclaimer">
+      본 시장 심리 지수는 공개 시장 가격 데이터(^GSPC, ^VIX, HYG, TLT 및 본 대시보드 174종목 밸류에이션 비율)를 활용해 자체 산출한 참고 지표이며, CNN Fear &amp; Greed Index와는 독립적인 모델입니다.
+    </footer>
   </main>
 
   <!-- Help Modal -->

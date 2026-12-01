@@ -627,61 +627,345 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
         return None
 
 
+def compute_cycle_stats(bands: list[dict[str, Any]], threshold: float = 15.0) -> dict[str, Any]:
+    """
+    Compute valuation mean-reversion cycle durations (calendar days):
+      - overToUnder: Overvalued (>= +threshold%) -> Undervalued (<= -threshold%)
+      - underToOver: Undervalued (<= -threshold%) -> Overvalued (>= +threshold%)
+    """
+    over_to_under: list[int] = []
+    under_to_over: list[int] = []
+    over_start: datetime | None = None
+    under_start: datetime | None = None
+
+    for row in bands:
+        disp = row.get("disparity")
+        t_str = row.get("time")
+        if disp is None or not t_str:
+            continue
+        dt = datetime.strptime(t_str, "%Y-%m-%d")
+
+        if disp >= threshold:
+            if over_start is None:
+                over_start = dt
+            if under_start is not None:
+                days = (dt - under_start).days
+                if days > 0:
+                    under_to_over.append(days)
+                under_start = None
+        elif disp <= -threshold:
+            if under_start is None:
+                under_start = dt
+            if over_start is not None:
+                days = (dt - over_start).days
+                if days > 0:
+                    over_to_under.append(days)
+                over_start = None
+
+    def _summarize(vals: list[int]) -> dict[str, Any]:
+        if not vals:
+            return {"count": 0, "avgDays": None, "minDays": None, "maxDays": None}
+        return {
+            "count": len(vals),
+            "avgDays": int(round(sum(vals) / len(vals))),
+            "minDays": min(vals),
+            "maxDays": max(vals),
+        }
+
+    return {
+        "overToUnder": _summarize(over_to_under),
+        "underToOver": _summarize(under_to_over),
+        "_rawOverToUnder": over_to_under,
+        "_rawUnderToOver": under_to_over,
+    }
+
+
+def aggregate_sector_cycle_stats(
+    per_by_sector: dict[str, dict[str, list[int]]],
+    pbr_by_sector: dict[str, dict[str, list[int]]],
+) -> dict[str, Any]:
+    """Aggregate valuation transition durations per sector and overall ('ALL')."""
+    all_sectors = sorted(set(per_by_sector.keys()) | set(pbr_by_sector.keys()))
+    result: dict[str, Any] = {}
+
+    def _pack(bucket: dict[str, list[int]] | None) -> dict[str, Any]:
+        b = bucket or {"overToUnder": [], "underToOver": []}
+        o2u = b["overToUnder"]
+        u2o = b["underToOver"]
+        return {
+            "overToUnder": {
+                "count": len(o2u),
+                "avgDays": int(round(sum(o2u) / len(o2u))) if o2u else None,
+            },
+            "underToOver": {
+                "count": len(u2o),
+                "avgDays": int(round(sum(u2o) / len(u2o))) if u2o else None,
+            },
+        }
+
+    for sec in all_sectors:
+        result[sec] = {
+            "PER": _pack(per_by_sector.get(sec)),
+            "PBR": _pack(pbr_by_sector.get(sec)),
+        }
+    return result
+
+
+def _clamp_score(val: float, low: float, high: float) -> float:
+    """Linearly map val from [low, high] to [0, 100] and clamp."""
+    if high == low:
+        return 50.0
+    score = ((val - low) / (high - low)) * 100.0
+    return round(max(0.0, min(100.0, score)), 1)
+
+
+def classify_sentiment(score: float) -> str:
+    if score < 25:
+        return "극단적 공포"
+    if score < 45:
+        return "공포"
+    if score <= 55:
+        return "중립"
+    if score <= 75:
+        return "탐욕"
+    return "극단적 탐욕"
+
+
+def build_sentiment_dataset(period: str = "3y") -> dict[str, Any] | None:
+    """
+    Build a 3-year daily Market Sentiment Index (0-100) from public market data:
+      1) S&P 500 125-day momentum (^GSPC)
+      2) Market volatility inverse (^VIX)
+      3) Risk appetite (HYG / TLT 125-day relative strength)
+      4) Internal valuation breadth (overvalued vs undervalued ratio across saved stocks)
+    """
+    try:
+        print("[Sentiment] Downloading ^GSPC, ^VIX, HYG, TLT daily closes...")
+        syms = ["^GSPC", "^VIX", "HYG", "TLT"]
+        closes: dict[str, pd.Series] = {}
+        for sym in syms:
+            h = yf.Ticker(sym).history(period="4y", interval="1d", auto_adjust=False)
+            if h is None or h.empty:
+                continue
+            h.index = pd.to_datetime(h.index).tz_localize(None)
+            closes[sym] = h["Close"].dropna()
+
+        if "^GSPC" not in closes or "^VIX" not in closes:
+            print("  [WARN] Missing ^GSPC or ^VIX history; skipping sentiment.json.", file=sys.stderr)
+            return None
+
+        df = pd.DataFrame(closes).sort_index().ffill()
+
+        # 1. S&P 500 125-day momentum disparity (%)
+        sp_ma125 = df["^GSPC"].rolling(125).mean()
+        df["sp_disp"] = ((df["^GSPC"] - sp_ma125) / sp_ma125) * 100.0
+
+        # 2. HYG / TLT 125-day relative strength (%)
+        if "HYG" in df.columns and "TLT" in df.columns:
+            ratio = df["HYG"] / df["TLT"]
+            r_ma125 = ratio.rolling(125).mean()
+            df["risk_disp"] = ((ratio - r_ma125) / r_ma125) * 100.0
+        else:
+            df["risk_disp"] = 0.0
+
+        # 3. Internal valuation breadth across saved stocks
+        over_cnt: dict[str, int] = {}
+        under_cnt: dict[str, int] = {}
+        tot_cnt: dict[str, int] = {}
+        for p in STOCKS_DIR.glob("*.json"):
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                for b in d.get("bands", []):
+                    t = b.get("time")
+                    disp = b.get("disparity")
+                    if not t or disp is None:
+                        continue
+                    tot_cnt[t] = tot_cnt.get(t, 0) + 1
+                    if disp >= 15.0:
+                        over_cnt[t] = over_cnt.get(t, 0) + 1
+                    elif disp <= -15.0:
+                        under_cnt[t] = under_cnt.get(t, 0) + 1
+            except Exception:
+                continue
+
+        # Trim to roughly last 3 years (~760 trading days) where 125-day MAs are valid
+        df = df.dropna(subset=["^GSPC", "^VIX", "sp_disp"]).tail(760)
+        if df.empty:
+            return None
+
+        series: list[dict[str, Any]] = []
+        last_breadth_score = 50.0
+        last_over_pct = 0.0
+        last_under_pct = 0.0
+
+        for dt, row in df.iterrows():
+            t_str = dt.strftime("%Y-%m-%d")
+            sp_disp = float(row["sp_disp"])
+            vix_val = float(row["^VIX"])
+            risk_disp = float(row["risk_disp"]) if not math.isnan(row["risk_disp"]) else 0.0
+
+            mom_score = _clamp_score(sp_disp, -12.0, 12.0)
+            # Lower VIX => calmer / greedier; higher VIX => fearful
+            vix_score = _clamp_score(35.0 - vix_val, 0.0, 24.0)
+            risk_score = _clamp_score(risk_disp, -10.0, 10.0)
+
+            tot = tot_cnt.get(t_str, 0)
+            if tot >= 20:
+                ov = over_cnt.get(t_str, 0)
+                un = under_cnt.get(t_str, 0)
+                net = (ov - un) / tot
+                last_breadth_score = _clamp_score(net, -0.5, 0.5)
+                last_over_pct = round((ov / tot) * 100.0, 1)
+                last_under_pct = round((un / tot) * 100.0, 1)
+
+            composite = round((mom_score + vix_score + risk_score + last_breadth_score) / 4.0, 1)
+            series.append(
+                {
+                    "time": t_str,
+                    "composite": composite,
+                    "momentum": mom_score,
+                    "vixScore": vix_score,
+                    "riskAppetite": risk_score,
+                    "breadth": last_breadth_score,
+                    "vix": round(vix_val, 2),
+                    "sp500Disp": round(sp_disp, 2),
+                    "riskDisp": round(risk_disp, 2),
+                    "overPct": last_over_pct,
+                    "underPct": last_under_pct,
+                }
+            )
+
+        latest = series[-1]
+        prev = series[-2] if len(series) >= 2 else latest
+        payload = {
+            "updatedAt": datetime.now(timezone.utc).isoformat(),
+            "latest": {
+                **latest,
+                "label": classify_sentiment(latest["composite"]),
+                "compositeChange": round(latest["composite"] - prev["composite"], 1),
+                "vixChange": round(latest["vix"] - prev["vix"], 2),
+            },
+            "series": series,
+        }
+        (DATA_DIR / "sentiment.json").write_text(
+            json.dumps(payload, ensure_ascii=False), encoding="utf-8"
+        )
+        print(
+            f"[Sentiment] Saved {len(series)} days. Latest: {latest['composite']} "
+            f"({payload['latest']['label']}), VIX={latest['vix']}."
+        )
+        return payload
+    except Exception as exc:
+        print(f"  [WARN] Failed to build sentiment dataset: {exc}", file=sys.stderr)
+        return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch KOSPI/KOSDAQ/NASDAQ/DOW valuation data.")
     parser.add_argument("--limit", type=int, default=50, help="Top N stocks for KOSPI/KOSDAQ/NASDAQ (default: 50)")
     parser.add_argument("--period", type=str, default="3y", help="History period for yfinance (default: 3y)")
     parser.add_argument("--workers", type=int, default=8, help="Concurrent download workers (default: 8)")
+    parser.add_argument(
+        "--recompute-only",
+        action="store_true",
+        help="Recompute cycle & sector statistics from existing data/stocks/*.json without downloading",
+    )
     args = parser.parse_args()
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     STOCKS_DIR.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
-    print(f"[1/3] Building universe: KOSPI {args.limit}, KOSDAQ {args.limit}, NASDAQ {args.limit}, DOW 30...")
-    kospi = fetch_kr_top_market_cap("KOSPI", limit=args.limit)
-    kosdaq = fetch_kr_top_market_cap("KOSDAQ", limit=args.limit)
-    us_stocks = build_us_universe(nasdaq_limit=args.limit)
-    universe = kospi + kosdaq + us_stocks
-    print(
-        f"      Universe: {len(kospi)} KOSPI + {len(kosdaq)} KOSDAQ + "
-        f"{len(us_stocks)} unique US (NASDAQ/DOW) = {len(universe)} stocks."
-    )
-
-    if not universe:
-        print("[ERROR] Failed to build stock universe.", file=sys.stderr)
-        return 1
-
-    print(f"[2/3] Downloading {args.period} price history & computing PER/PBR bands (workers={args.workers})...")
     summaries: list[dict[str, Any]] = []
-    completed = 0
+    per_by_sector: dict[str, dict[str, list[int]]] = {"ALL": {"overToUnder": [], "underToOver": []}}
+    pbr_by_sector: dict[str, dict[str, list[int]]] = {"ALL": {"overToUnder": [], "underToOver": []}}
 
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(process_stock, s, args.period): s for s in universe}
-        for fut in as_completed(futures):
-            completed += 1
-            res = fut.result()
-            if res is not None:
-                meta = res["meta"]
-                summaries.append(meta)
-                out_path = STOCKS_DIR / f"{meta['code']}.json"
-                out_path.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
-            if completed % 20 == 0 or completed == len(universe):
-                print(f"      Progress: {completed}/{len(universe)} (saved: {len(summaries)})")
+    def _record_cycles(detail: dict[str, Any]) -> None:
+        meta = detail["meta"]
+        sec = meta.get("sector") or "기타"
+        per_c = compute_cycle_stats(detail.get("bands", []))
+        pbr_c = compute_cycle_stats(detail.get("pbrBands", []))
 
-    # Re-rank US stocks by actual market cap within NASDAQ and DOW
-    for mkt in ("NASDAQ", "DOW"):
-        mkt_list = [s for s in summaries if mkt in s["markets"]]
-        mkt_list.sort(key=lambda x: x["marketCap"] or 0, reverse=True)
-        for i, s in enumerate(mkt_list, start=1):
-            if s["market"] == mkt:
-                s["rank"] = i
+        meta["cycleStats"] = {
+            "PER": {
+                "overToUnder": per_c["overToUnder"],
+                "underToOver": per_c["underToOver"],
+            },
+            "PBR": {
+                "overToUnder": pbr_c["overToUnder"],
+                "underToOver": pbr_c["underToOver"],
+            },
+        }
+
+        for target_sec in ("ALL", sec):
+            per_by_sector.setdefault(target_sec, {"overToUnder": [], "underToOver": []})
+            per_by_sector[target_sec]["overToUnder"].extend(per_c["_rawOverToUnder"])
+            per_by_sector[target_sec]["underToOver"].extend(per_c["_rawUnderToOver"])
+            pbr_by_sector.setdefault(target_sec, {"overToUnder": [], "underToOver": []})
+            pbr_by_sector[target_sec]["overToUnder"].extend(pbr_c["_rawOverToUnder"])
+            pbr_by_sector[target_sec]["underToOver"].extend(pbr_c["_rawUnderToOver"])
+
+    if args.recompute_only:
+        print("[1/2] Recomputing cycle & sector statistics from existing data/stocks/*.json...")
+        existing_idx = json.loads((DATA_DIR / "index.json").read_text(encoding="utf-8"))
+        for st in existing_idx.get("stocks", []):
+            p = STOCKS_DIR / f"{st['code']}.json"
+            if not p.exists():
+                continue
+            detail = json.loads(p.read_text(encoding="utf-8"))
+            detail["meta"]["rank"] = st.get("rank", detail["meta"].get("rank", 1))
+            detail["meta"]["markets"] = st.get("markets", detail["meta"].get("markets", [st["market"]]))
+            _record_cycles(detail)
+            p.write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
+            summaries.append(detail["meta"])
+        updated_at = existing_idx.get("updatedAt", datetime.now(timezone.utc).isoformat())
+    else:
+        print(f"[1/3] Building universe: KOSPI {args.limit}, KOSDAQ {args.limit}, NASDAQ {args.limit}, DOW 30...")
+        kospi = fetch_kr_top_market_cap("KOSPI", limit=args.limit)
+        kosdaq = fetch_kr_top_market_cap("KOSDAQ", limit=args.limit)
+        us_stocks = build_us_universe(nasdaq_limit=args.limit)
+        universe = kospi + kosdaq + us_stocks
+        print(
+            f"      Universe: {len(kospi)} KOSPI + {len(kosdaq)} KOSDAQ + "
+            f"{len(us_stocks)} unique US (NASDAQ/DOW) = {len(universe)} stocks."
+        )
+
+        if not universe:
+            print("[ERROR] Failed to build stock universe.", file=sys.stderr)
+            return 1
+
+        print(f"[2/3] Downloading {args.period} price history & computing PER/PBR bands (workers={args.workers})...")
+        completed = 0
+
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = {pool.submit(process_stock, s, args.period): s for s in universe}
+            for fut in as_completed(futures):
+                completed += 1
+                res = fut.result()
+                if res is not None:
+                    _record_cycles(res)
+                    meta = res["meta"]
+                    summaries.append(meta)
+                    out_path = STOCKS_DIR / f"{meta['code']}.json"
+                    out_path.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+                if completed % 20 == 0 or completed == len(universe):
+                    print(f"      Progress: {completed}/{len(universe)} (saved: {len(summaries)})")
+
+        # Re-rank US stocks by actual market cap within NASDAQ and DOW
+        for mkt in ("NASDAQ", "DOW"):
+            mkt_list = [s for s in summaries if mkt in s["markets"]]
+            mkt_list.sort(key=lambda x: x["marketCap"] or 0, reverse=True)
+            for i, s in enumerate(mkt_list, start=1):
+                if s["market"] == mkt:
+                    s["rank"] = i
+        updated_at = datetime.now(timezone.utc).isoformat()
 
     market_order = {"KOSPI": 0, "KOSDAQ": 1, "NASDAQ": 2, "DOW": 3}
     summaries.sort(key=lambda x: (market_order.get(x["market"], 9), x["rank"]))
+    sector_cycle_stats = aggregate_sector_cycle_stats(per_by_sector, pbr_by_sector)
 
     index_payload = {
-        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "updatedAt": updated_at,
         "period": args.period,
         "counts": {
             "total": len(summaries),
@@ -692,16 +976,21 @@ def main() -> int:
             "withForwardPer": sum(1 for s in summaries if s["fwdDisparityPct"] is not None),
             "withPbrBand": sum(1 for s in summaries if s["pbrDisparityPct"] is not None),
         },
+        "sectorCycleStats": sector_cycle_stats,
         "stocks": summaries,
     }
     (DATA_DIR / "index.json").write_text(
         json.dumps(index_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
+    build_sentiment_dataset(period=args.period)
+
     elapsed = time.time() - t0
     print(
-        f"[3/3] Done in {elapsed:.1f}s. Saved {len(summaries)} stocks "
-        f"(Fwd PER: {index_payload['counts']['withForwardPer']}, PBR Band: {index_payload['counts']['withPbrBand']})."
+        f"[Done] {elapsed:.1f}s. Saved {len(summaries)} stocks "
+        f"(Fwd PER: {index_payload['counts']['withForwardPer']}, "
+        f"PBR Band: {index_payload['counts']['withPbrBand']}, "
+        f"Sectors: {len(sector_cycle_stats) - 1})."
     )
     return 0
 
