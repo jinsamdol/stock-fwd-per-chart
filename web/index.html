@@ -24,9 +24,15 @@
     </div>
   </header>
 
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
   <main class="layout">
-    <!-- Left Screener Panel -->
-    <aside class="sidebar">
+    <!-- Left Screener Panel (Slide-over drawer on mobile) -->
+    <aside id="sidebarDrawer" class="sidebar" aria-label="종목 및 필터 패널">
+      <div class="drawer-header-mobile">
+        <span class="drawer-title">종목 · 섹터 스크리너</span>
+        <button id="closeDrawerBtn" class="drawer-close-btn" type="button" aria-label="닫기">&times;</button>
+      </div>
       <div class="controls-box">
         <div class="market-tabs" role="tablist">
           <button class="tab-btn active" data-market="ALL">전체</button>
@@ -43,6 +49,10 @@
           placeholder="종목명 또는 티커 검색 (예: 삼성전자, SpaceX, NVDA)"
           autocomplete="off"
         />
+
+        <select id="sectorSelect" class="sort-select" aria-label="섹터 필터">
+          <option value="ALL">전체 섹터</option>
+        </select>
 
         <div class="sort-row">
           <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
@@ -66,6 +76,13 @@
 
     <!-- Right Analysis & Chart Panel -->
     <section class="workspace">
+      <div class="mobile-bar">
+        <button id="openDrawerBtn" class="mobile-drawer-btn" type="button">
+          <span class="hamburger-icon" aria-hidden="true">&#9776;</span>
+          <span>종목 · 섹터 선택</span>
+        </button>
+        <span id="mobileFilterSummary" class="mobile-filter-summary">전체 · 전체 섹터</span>
+      </div>
       <div class="stock-header">
         <div>
           <div class="stock-title-row">

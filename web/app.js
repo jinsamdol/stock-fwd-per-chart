@@ -1,10 +1,30 @@
 (() => {
   "use strict";
 
+  const SECTOR_KO = {
+    Technology: "기술",
+    Healthcare: "헬스케어",
+    "Financial Services": "금융",
+    Industrials: "산업재",
+    "Consumer Cyclical": "경기소비재",
+    "Consumer Defensive": "필수소비재",
+    "Communication Services": "통신·미디어",
+    "Basic Materials": "소재",
+    Energy: "에너지",
+    Utilities: "유틸리티",
+    "Real Estate": "부동산",
+  };
+
+  function formatSectorLabel(sector) {
+    if (!sector || sector === "ALL") return "전체 섹터";
+    return SECTOR_KO[sector] ? `${sector} (${SECTOR_KO[sector]})` : sector;
+  }
+
   const state = {
     index: null,
     stocks: [],
     market: "ALL",
+    sector: "ALL",
     query: "",
     sort: "disparity_asc",
     fwdOnly: false,
@@ -187,12 +207,19 @@
     });
 
     const resizeCharts = () => {
+      const isNarrow = window.innerWidth <= 640;
+      const mh = isNarrow ? 300 : 390;
+      const sh = isNarrow ? 155 : 185;
       const mw = $("mainChart").clientWidth;
       const sw = $("subChart").clientWidth;
-      if (mw > 0) mainChart.applyOptions({ width: mw, height: 390 });
-      if (sw > 0) subChart.applyOptions({ width: sw, height: 185 });
+      if (mw > 0) mainChart.applyOptions({ width: mw, height: mh });
+      if (sw > 0) subChart.applyOptions({ width: sw, height: sh });
     };
     window.addEventListener("resize", resizeCharts);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(resizeCharts);
+      ro.observe($("mainChart"));
+    }
     resizeCharts();
   }
 
@@ -252,11 +279,44 @@
     subChart.timeScale().setVisibleRange({ from: fromStr, to: toStr });
   }
 
+  function populateSectorOptions() {
+    const counts = new Map();
+    for (const s of state.stocks) {
+      const mkts = s.markets || [s.market];
+      if (state.market !== "ALL" && !mkts.includes(state.market)) continue;
+      const sec = s.sector || "기타";
+      counts.set(sec, (counts.get(sec) || 0) + 1);
+    }
+
+    if (state.sector !== "ALL" && !counts.has(state.sector)) {
+      state.sector = "ALL";
+    }
+
+    const total = Array.from(counts.values()).reduce((a, b) => a + b, 0);
+    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+    const select = $("sectorSelect");
+    const opts = [`<option value="ALL">전체 섹터 (${total})</option>`].concat(
+      sorted.map(([sec, cnt]) => `<option value="${sec}">${formatSectorLabel(sec)} (${cnt})</option>`)
+    );
+    select.innerHTML = opts.join("");
+    select.value = state.sector;
+  }
+
+  function updateMobileFilterSummary(filteredCount) {
+    const el = $("mobileFilterSummary");
+    if (!el) return;
+    const mktText = state.market === "ALL" ? "전체" : state.market;
+    const secText = state.sector === "ALL" ? "전체 섹터" : SECTOR_KO[state.sector] || state.sector;
+    el.textContent = `${mktText} · ${secText} (${filteredCount}종목)`;
+  }
+
   function getFilteredStocks() {
     const q = state.query.trim().toLowerCase();
     let list = state.stocks.filter((s) => {
       const mkts = s.markets || [s.market];
       if (state.market !== "ALL" && !mkts.includes(state.market)) return false;
+      if (state.sector !== "ALL" && (s.sector || "기타") !== state.sector) return false;
       if (state.fwdOnly && s.fwdDisparityPct == null) return false;
       if (
         q &&
@@ -294,6 +354,7 @@
 
   function renderStockList() {
     const list = getFilteredStocks();
+    updateMobileFilterSummary(list.length);
     const container = $("stockList");
     if (!list.length) {
       container.innerHTML = `<div class="empty-state">조건에 맞는 종목이 없습니다.</div>`;
@@ -465,9 +526,22 @@
     }
   }
 
+  function openDrawer() {
+    $("sidebarDrawer").classList.add("open");
+    $("drawerBackdrop").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    $("sidebarDrawer").classList.remove("open");
+    $("drawerBackdrop").hidden = true;
+    document.body.style.overflow = "";
+  }
+
   async function selectStock(code) {
     state.selectedCode = code;
     renderStockList();
+    if (window.innerWidth <= 900) closeDrawer();
 
     let detail = state.cache.get(code);
     if (!detail) {
@@ -489,9 +563,19 @@
       btn.addEventListener("click", () => {
         state.market = btn.dataset.market;
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        populateSectorOptions();
         renderStockList();
       });
     });
+
+    $("sectorSelect").addEventListener("change", (e) => {
+      state.sector = e.target.value;
+      renderStockList();
+    });
+
+    $("openDrawerBtn").addEventListener("click", openDrawer);
+    $("closeDrawerBtn").addEventListener("click", closeDrawer);
+    $("drawerBackdrop").addEventListener("click", closeDrawer);
 
     $("searchInput").addEventListener("input", (e) => {
       state.query = e.target.value;
@@ -533,7 +617,10 @@
       if (e.target === modal) closeModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.hidden) closeModal();
+      if (e.key === "Escape") {
+        if (!modal.hidden) closeModal();
+        if ($("sidebarDrawer").classList.contains("open")) closeDrawer();
+      }
     });
   }
 
@@ -553,6 +640,7 @@
         `KOSPI ${c.KOSPI} · KOSDAQ ${c.KOSDAQ} · NASDAQ ${c.NASDAQ || 0} · DOW ${c.DOW || 0} (총 ${c.total}종목)`;
       $("updatedAt").textContent = `업데이트: ${new Date(index.updatedAt).toLocaleString("ko-KR")}`;
 
+      populateSectorOptions();
       renderStockList();
       const first = getFilteredStocks()[0];
       if (first) await selectStock(first.code);
