@@ -1,0 +1,12 @@
+name: stock-fwd-per
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - git
+  - requests
+  - beautifulsoup4
+  - lxml
+  - pandas
+  - numpy
+  - yfinance
