@@ -369,40 +369,49 @@
 
     $("kpiFwdPer").textContent = meta.forwardPer ? `${fmtNum(meta.forwardPer, "x")}` : "미제공";
     $("kpiFwdFair").textContent = meta.fwdFairPrice
-      ? `적정가 ${fmtPrice(meta.fwdFairPrice, cur)} (${fmtSignedPct(meta.fwdDisparityPct)})`
+      ? `예상 기준가 ${fmtPrice(meta.fwdFairPrice, cur)} (${fmtSignedPct(meta.fwdDisparityPct)})`
       : "12M Forward 추정치 없음";
 
     $("kpiTtmPer").textContent = meta.trailingPer ? `${fmtNum(meta.trailingPer, "x")}` : "-";
     $("kpiTtmFair").textContent = meta.fairPrice
-      ? `적정가 ${fmtPrice(meta.fairPrice, cur)} (${fmtSignedPct(meta.disparityPct)})`
+      ? `과거실적 기준가 ${fmtPrice(meta.fairPrice, cur)} (${fmtSignedPct(meta.disparityPct)})`
       : "-";
 
     if (isPbr) {
-      $("kpiBandLabel").textContent = "3년 PBR 밴드 (하단 · 중앙 · 상단)";
+      $("kpiBandLabel").textContent = "3년 PBR 밴드 (하단·중앙·상단)";
       $("kpiBand").textContent = meta.avgPbr
         ? `${fmtNum(meta.lowPbr, "x", 2)} · ${fmtNum(meta.avgPbr, "x", 2)} · ${fmtNum(meta.highPbr, "x", 2)}`
         : "-";
       $("kpiPercentile").textContent =
         meta.pbrPercentile != null ? `역사적 PBR 하위 ${meta.pbrPercentile.toFixed(0)}% 위치` : "백분위 산출 불가";
+      $("tagTtm").className = "kpi-tag tag-muted";
+      $("tagTtm").textContent = "PER 모드 시 차트 반영";
+      $("tagPbr").className = "kpi-tag tag-fair";
+      $("tagPbr").innerHTML = `<i class="swatch swatch-fair"></i>차트 주황 실선`;
     } else {
-      $("kpiBandLabel").textContent = "3년 PER 밴드 (하단 · 중앙 · 상단)";
+      $("kpiBandLabel").textContent = "3년 PER 밴드 (하단·중앙·상단)";
       $("kpiBand").textContent = meta.avgPer
         ? `${fmtNum(meta.lowPer, "x")} · ${fmtNum(meta.avgPer, "x")} · ${fmtNum(meta.highPer, "x")}`
         : "-";
       $("kpiPercentile").textContent =
         meta.perPercentile != null ? `역사적 PER 하위 ${meta.perPercentile.toFixed(0)}% 위치` : "백분위 산출 불가";
+      $("tagTtm").className = "kpi-tag tag-fair";
+      $("tagTtm").innerHTML = `<i class="swatch swatch-fair"></i>차트 주황 실선`;
+      $("tagPbr").className = "kpi-tag tag-muted";
+      $("tagPbr").textContent = "PBR 모드 시 차트 반영";
     }
 
     $("kpiPbrRoe").textContent = `${fmtNum(meta.pbr, "x", 2)} / ROE ${fmtNum(meta.roe, "%", 1)}`;
     $("kpiPbrFair").textContent = meta.pbrFairPrice
-      ? `PBR 적정가 ${fmtPrice(meta.pbrFairPrice, cur)} (${fmtSignedPct(meta.pbrDisparityPct)})`
+      ? `순자산 기준가 ${fmtPrice(meta.pbrFairPrice, cur)} (${fmtSignedPct(meta.pbrDisparityPct)})`
       : `BPS ${fmtPrice(meta.bps, cur)}`;
   }
 
   function renderChartSeries() {
     if (!state.currentDetail) return;
     const detail = state.currentDetail;
-    const cur = detail.meta.currency || "KRW";
+    const meta = detail.meta;
+    const cur = meta.currency || "KRW";
     const isPbr = state.bandMode === "PBR";
     const activeBands = isPbr ? detail.pbrBands || [] : detail.bands || [];
 
@@ -415,6 +424,14 @@
     $("mainChartTitle").textContent = isPbr
       ? "주가 캔들 & PBR 밸류에이션 밴드"
       : "주가 캔들 & PER 밸류에이션 밴드";
+    $("mainChartFormula").textContent = isPbr
+      ? meta.avgPbr
+        ? `주황 실선 = 일별 BPS × 3년 중앙 PBR (${fmtNum(meta.avgPbr, "x", 2)})`
+        : ""
+      : meta.avgPer
+      ? `주황 실선 = 일별 TTM EPS × 3년 중앙 PER (${fmtNum(meta.avgPer, "x", 1)})`
+      : "";
+    $("toggleFairText").textContent = isPbr ? "순자산 기준선(주황)" : "과거실적 기준선(주황)";
     $("subChartTitle").textContent = isPbr
       ? "PBR 가치 이격도 시계열 (%) — 0% 미만: 역사적 평균 PBR 대비 저평가 구간"
       : "PER 가치 이격도 시계열 (%) — 0% 미만: 역사적 평균 PER 대비 저평가 구간";
@@ -500,6 +517,23 @@
 
     ["toggleCandle", "toggleFair", "toggleBands", "toggleFwdLine"].forEach((id) => {
       $(id).addEventListener("change", applyVisibility);
+    });
+
+    // Help modal open/close
+    const modal = $("helpModal");
+    const openModal = () => {
+      modal.hidden = false;
+    };
+    const closeModal = () => {
+      modal.hidden = true;
+    };
+    $("openHelpBtn").addEventListener("click", openModal);
+    $("closeHelpBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
     });
   }
 

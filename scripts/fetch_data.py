@@ -72,8 +72,9 @@ DOW_30: list[tuple[str, str]] = [
     ("WMT", "Walmart"),
 ]
 
-# Top 50 NASDAQ-100 mega/large-cap leaders
+# Top NASDAQ-100 / mega-cap leaders (including SpaceX IPO)
 NASDAQ_50: list[tuple[str, str]] = [
+    ("SPCX", "SpaceX"),
     ("NVDA", "NVIDIA"),
     ("AAPL", "Apple"),
     ("MSFT", "Microsoft"),
@@ -455,8 +456,12 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
                     trailing_per = latest_close / trailing_eps
 
         daily_eps, daily_per, avg_per, low_per, high_per = compute_multiple_bands(
-            hist["Close"], eps_points, 1.0, 150.0, trailing_per
+            hist["Close"], eps_points, 1.0, 150.0, trailing_per or forward_per
         )
+        if avg_per is None and forward_per and 1.0 < forward_per < 150.0:
+            avg_per = float(forward_per)
+            low_per = avg_per * 0.8
+            high_per = avg_per * 1.2
 
         per_percentile = None
         valid_per = daily_per.dropna()

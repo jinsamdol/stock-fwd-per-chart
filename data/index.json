@@ -2,13 +2,13 @@
   "updatedAt": "2026-12-01T17:16:38.008497+00:00",
   "period": "3y",
   "counts": {
-    "total": 173,
+    "total": 174,
     "KOSPI": 50,
     "KOSDAQ": 50,
-    "NASDAQ": 50,
+    "NASDAQ": 51,
     "DOW": 30,
-    "withForwardPer": 134,
-    "withPbrBand": 167
+    "withForwardPer": 135,
+    "withPbrBand": 168
   },
   "stocks": [
     {
@@ -4321,6 +4321,47 @@
       "lastDate": "2026-12-01"
     },
     {
+      "code": "SPCX",
+      "ticker": "SPCX",
+      "name": "SpaceX",
+      "market": "NASDAQ",
+      "markets": [
+        "NASDAQ"
+      ],
+      "currency": "USD",
+      "rank": 6,
+      "sector": "Industrials",
+      "price": 138.48,
+      "changePct": 0.41,
+      "marketCap": 1880162566144,
+      "trailingPer": 576.83,
+      "forwardPer": 47.5,
+      "trailingEps": 0.24,
+      "forwardEps": 2.91,
+      "pbr": 10.63,
+      "bps": 13.02,
+      "roe": null,
+      "avgPer": 47.5,
+      "lowPer": 38.0,
+      "highPer": 57.0,
+      "fairPrice": 11.4,
+      "fwdFairPrice": 138.44,
+      "disparityPct": 1114.74,
+      "fwdDisparityPct": 0.03,
+      "primaryDisparityPct": 0.03,
+      "metricBasis": "12M Forward PER",
+      "perPercentile": null,
+      "status": "fair",
+      "avgPbr": 11.85,
+      "lowPbr": 10.81,
+      "highPbr": 13.07,
+      "pbrFairPrice": 154.3,
+      "pbrDisparityPct": -10.25,
+      "pbrPercentile": 16.0,
+      "pbrStatus": "fair",
+      "lastDate": "2026-12-01"
+    },
+    {
       "code": "TSLA",
       "ticker": "TSLA",
       "name": "Tesla",
@@ -4329,7 +4370,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 6,
+      "rank": 7,
       "sector": "Consumer Cyclical",
       "price": 422.97,
       "changePct": 2.23,
@@ -4370,7 +4411,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 7,
+      "rank": 8,
       "sector": "Communication Services",
       "price": 648.49,
       "changePct": 2.37,
@@ -4411,7 +4452,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 8,
+      "rank": 9,
       "sector": "Technology",
       "price": 342.58,
       "changePct": 5.64,
@@ -4452,7 +4493,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 9,
+      "rank": 10,
       "sector": "Technology",
       "price": 717.59,
       "changePct": 3.93,
@@ -4493,7 +4534,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 10,
+      "rank": 11,
       "sector": "Technology",
       "price": 459.35,
       "changePct": 7.38,
@@ -4534,7 +4575,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 11,
+      "rank": 12,
       "sector": "Technology",
       "price": 1324.02,
       "changePct": 0.6,
@@ -4575,7 +4616,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 12,
+      "rank": 13,
       "sector": "Consumer Defensive",
       "price": 1073.88,
       "changePct": -0.54,
@@ -4616,7 +4657,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 13,
+      "rank": 14,
       "sector": "Technology",
       "price": 179.37,
       "changePct": 6.52,
@@ -4658,7 +4699,7 @@
         "DOW"
       ],
       "currency": "USD",
-      "rank": 14,
+      "rank": 15,
       "sector": "Technology",
       "price": 100.91,
       "changePct": 2.83,
@@ -4699,7 +4740,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 15,
+      "rank": 16,
       "sector": "Technology",
       "price": 393.57,
       "changePct": -2.57,
@@ -4740,7 +4781,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 16,
+      "rank": 17,
       "sector": "Technology",
       "price": 292.79,
       "changePct": 2.93,
@@ -4781,7 +4822,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 17,
+      "rank": 18,
       "sector": "Technology",
       "price": 335.6,
       "changePct": 1.2,
@@ -4823,7 +4864,7 @@
         "DOW"
       ],
       "currency": "USD",
-      "rank": 18,
+      "rank": 19,
       "sector": "Healthcare",
       "price": 471.92,
       "changePct": 1.16,
@@ -4864,7 +4905,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 19,
+      "rank": 20,
       "sector": "Technology",
       "price": 203.34,
       "changePct": 2.66,
@@ -4905,7 +4946,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 20,
+      "rank": 21,
       "sector": "Communication Services",
       "price": 61.42,
       "changePct": -0.27,
@@ -4946,7 +4987,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 21,
+      "rank": 22,
       "sector": "Basic Materials",
       "price": 522.44,
       "changePct": -1.49,
@@ -4987,7 +5028,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 22,
+      "rank": 23,
       "sector": "Technology",
       "price": 231.4,
       "changePct": -1.63,
@@ -5028,7 +5069,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 23,
+      "rank": 24,
       "sector": "Healthcare",
       "price": 174.67,
       "changePct": -0.22,
@@ -5069,7 +5110,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 24,
+      "rank": 25,
       "sector": "Technology",
       "price": 149.48,
       "changePct": 2.4,
@@ -5110,7 +5151,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 25,
+      "rank": 26,
       "sector": "Consumer Defensive",
       "price": 140.84,
       "changePct": -0.95,
@@ -5151,7 +5192,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 26,
+      "rank": 27,
       "sector": "Technology",
       "price": 167.99,
       "changePct": -1.6,
@@ -5192,7 +5233,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 27,
+      "rank": 28,
       "sector": "Communication Services",
       "price": 168.5,
       "changePct": -0.35,
@@ -5233,7 +5274,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 28,
+      "rank": 29,
       "sector": "Technology",
       "price": 363.25,
       "changePct": 3.53,
@@ -5274,7 +5315,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 29,
+      "rank": 30,
       "sector": "Healthcare",
       "price": 420.96,
       "changePct": -1.84,
@@ -5315,7 +5356,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 30,
+      "rank": 31,
       "sector": "Communication Services",
       "price": 429.3,
       "changePct": 4.99,
@@ -5356,7 +5397,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 31,
+      "rank": 32,
       "sector": "Technology",
       "price": 151.93,
       "changePct": 4.83,
@@ -5397,7 +5438,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 32,
+      "rank": 33,
       "sector": "Healthcare",
       "price": 525.72,
       "changePct": 1.54,
@@ -5438,7 +5479,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 33,
+      "rank": 34,
       "sector": "Consumer Cyclical",
       "price": 87.55,
       "changePct": -0.69,
@@ -5479,7 +5520,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 34,
+      "rank": 35,
       "sector": "Technology",
       "price": 313.18,
       "changePct": -0.63,
@@ -5520,7 +5561,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 35,
+      "rank": 36,
       "sector": "Consumer Cyclical",
       "price": 149.1,
       "changePct": -0.53,
@@ -5561,7 +5602,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 36,
+      "rank": 37,
       "sector": "Consumer Cyclical",
       "price": 425.96,
       "changePct": 1.19,
@@ -5602,7 +5643,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 37,
+      "rank": 38,
       "sector": "Consumer Cyclical",
       "price": 181.99,
       "changePct": 2.18,
@@ -5643,7 +5684,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 38,
+      "rank": 39,
       "sector": "Technology",
       "price": 143.71,
       "changePct": -0.49,
@@ -5684,7 +5725,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 39,
+      "rank": 40,
       "sector": "Healthcare",
       "price": 979.05,
       "changePct": 0.97,
@@ -5725,7 +5766,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 40,
+      "rank": 41,
       "sector": "Industrials",
       "price": 52.21,
       "changePct": 1.85,
@@ -5766,7 +5807,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 41,
+      "rank": 42,
       "sector": "Industrials",
       "price": 225.68,
       "changePct": -0.06,
@@ -5807,7 +5848,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 42,
+      "rank": 43,
       "sector": "Technology",
       "price": 222.19,
       "changePct": -1.87,
@@ -5848,7 +5889,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 43,
+      "rank": 44,
       "sector": "Technology",
       "price": 311.64,
       "changePct": 1.54,
@@ -5889,7 +5930,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 44,
+      "rank": 45,
       "sector": "Technology",
       "price": 429.7,
       "changePct": 0.54,
@@ -5930,7 +5971,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 45,
+      "rank": 46,
       "sector": "Consumer Cyclical",
       "price": 1549.3,
       "changePct": 0.47,
@@ -5971,7 +6012,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 46,
+      "rank": 47,
       "sector": "Consumer Cyclical",
       "price": 93.68,
       "changePct": -0.97,
@@ -6013,7 +6054,7 @@
         "DOW"
       ],
       "currency": "USD",
-      "rank": 47,
+      "rank": 48,
       "sector": "Industrials",
       "price": 233.2,
       "changePct": 2.2,
@@ -6054,7 +6095,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 48,
+      "rank": 49,
       "sector": "Technology",
       "price": 268.14,
       "changePct": -0.89,
@@ -6095,7 +6136,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 49,
+      "rank": 50,
       "sector": "Technology",
       "price": 265.01,
       "changePct": 2.81,
@@ -6136,7 +6177,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 50,
+      "rank": 51,
       "sector": "Financial Services",
       "price": 59.4,
       "changePct": 0.41,

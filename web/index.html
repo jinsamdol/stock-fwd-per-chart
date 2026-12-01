@@ -18,6 +18,9 @@
       <span id="summaryStats">데이터 로딩 중...</span>
       <span class="sep">|</span>
       <span id="updatedAt">-</span>
+      <button id="openHelpBtn" class="help-btn" type="button" title="각 지표의 의미와 데이터 출처 보기">
+        <span class="help-q">?</span> 지표 도움말
+      </button>
     </div>
   </header>
 
@@ -37,7 +40,7 @@
           id="searchInput"
           type="search"
           class="search-input"
-          placeholder="종목명 또는 티커 검색 (예: 삼성전자, NVDA, AAPL)"
+          placeholder="종목명 또는 티커 검색 (예: 삼성전자, SpaceX, NVDA)"
           autocomplete="off"
         />
 
@@ -81,28 +84,47 @@
 
       <!-- Insight KPI Cards -->
       <div class="kpi-grid">
-        <div class="kpi-card highlight">
-          <div class="kpi-label">가치 이격도 (<span id="kpiBasis">-</span>)</div>
+        <div class="kpi-card primary-card">
+          <div class="kpi-head">
+            <span class="kpi-label">가치 이격도 (<span id="kpiBasis">-</span>)</span>
+            <span class="kpi-tag tag-primary" title="좌측 리스트의 정렬과 저평가/고평가 배지 판정에 쓰이는 대표 지표입니다.">대표·정렬 기준</span>
+          </div>
           <div id="kpiDisparity" class="kpi-value">-</div>
           <div id="kpiDisparitySub" class="kpi-sub">-</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">12M Forward PER / 적정주가</div>
+
+        <div id="cardFwd" class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">12M 예상실적 (Forward PER)</span>
+            <span class="kpi-tag tag-fwd"><i class="swatch swatch-fwd"></i>차트 하늘 점선</span>
+          </div>
           <div id="kpiFwdPer" class="kpi-value">-</div>
           <div id="kpiFwdFair" class="kpi-sub">-</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Trailing PER / TTM 적정주가</div>
+
+        <div id="cardTtm" class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">과거 확정실적 (Trailing PER)</span>
+            <span id="tagTtm" class="kpi-tag tag-fair"><i class="swatch swatch-fair"></i>차트 주황 실선</span>
+          </div>
           <div id="kpiTtmPer" class="kpi-value">-</div>
           <div id="kpiTtmFair" class="kpi-sub">-</div>
         </div>
+
         <div class="kpi-card">
-          <div id="kpiBandLabel" class="kpi-label">3년 PER 밴드 (하단 · 중앙 · 상단)</div>
+          <div class="kpi-head">
+            <span id="kpiBandLabel" class="kpi-label">3년 PER 밴드 (하단·중앙·상단)</span>
+            <span class="kpi-tag tag-band"><i class="swatch swatch-band"></i>20%·50%·80%</span>
+          </div>
           <div id="kpiBand" class="kpi-value">-</div>
           <div id="kpiPercentile" class="kpi-sub">-</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">PBR / PBR 적정주가 · ROE</div>
+
+        <div id="cardPbr" class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">순자산 가치 (PBR · ROE)</span>
+            <span id="tagPbr" class="kpi-tag tag-muted">PBR 모드 시 차트 반영</span>
+          </div>
           <div id="kpiPbrRoe" class="kpi-value">-</div>
           <div id="kpiPbrFair" class="kpi-sub">-</div>
         </div>
@@ -124,16 +146,19 @@
         </div>
         <div class="overlay-toggles">
           <label class="toggle-chip"><input id="toggleCandle" type="checkbox" checked /> 캔들차트</label>
-          <label class="toggle-chip"><input id="toggleFair" type="checkbox" checked /> 적정주가(중앙)</label>
-          <label class="toggle-chip"><input id="toggleBands" type="checkbox" checked /> 상·하단 밴드(20~80%)</label>
-          <label id="fwdToggleWrap" class="toggle-chip"><input id="toggleFwdLine" type="checkbox" checked /> 12M Fwd 적정가선</label>
+          <label class="toggle-chip"><input id="toggleFair" type="checkbox" checked /> <i class="swatch swatch-fair"></i><span id="toggleFairText">과거실적 기준선(주황)</span></label>
+          <label class="toggle-chip"><input id="toggleBands" type="checkbox" checked /> <i class="swatch swatch-band"></i>상·하단 밴드</label>
+          <label id="fwdToggleWrap" class="toggle-chip"><input id="toggleFwdLine" type="checkbox" checked /> <i class="swatch swatch-fwd"></i>12M 예상 기준선(하늘)</label>
         </div>
       </div>
 
       <!-- Main Candlestick + Valuation Band Chart -->
       <div class="chart-panel">
         <div class="chart-panel-header">
-          <span id="mainChartTitle" class="panel-title">주가 캔들 &amp; PER 밸류에이션 밴드</span>
+          <div>
+            <span id="mainChartTitle" class="panel-title">주가 캔들 &amp; PER 밸류에이션 밴드</span>
+            <span id="mainChartFormula" class="panel-formula"></span>
+          </div>
           <div id="mainLegend" class="chart-legend">차트에 마우스를 올리면 상세 수치가 표시됩니다.</div>
         </div>
         <div id="mainChart" class="chart-canvas main-canvas"></div>
@@ -153,6 +178,89 @@
       </footer>
     </section>
   </main>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="helpModalTitle">지표 및 차트 가이드 (데이터 출처 · 계산 방식)</h3>
+        <button id="closeHelpBtn" class="modal-close" type="button" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <section class="help-section">
+          <h4>1. 차트의 선들은 각각 무엇을 의미하나요?</h4>
+          <ul class="help-list">
+            <li>
+              <span class="help-badge tag-fair"><i class="swatch swatch-fair"></i> 주황 실선 (역사적 중앙값 기준선)</span>
+              <p>차트 중앙을 지나는 선입니다. <strong>PER 모드</strong>에서는 <code>일별 TTM EPS × 최근 3년 중앙 PER</code>로, <strong>PBR 모드</strong>에서는 <code>일별 BPS × 최근 3년 중앙 PBR</code>로 계산됩니다. 주가가 이 선보다 아래에 있으면 과거 평균 밸류에이션 대비 저평가 상태입니다.</p>
+            </li>
+            <li>
+              <span class="help-badge tag-fwd"><i class="swatch swatch-fwd"></i> 하늘 수평 점선 (12M 예상실적 기준가)</span>
+              <p><strong>PER 모드</strong>에서만 표시됩니다. 애널리스트 컨센서스(향후 12개월 예상 EPS)에 최근 3년 중앙 PER을 곱한 값(<code>12M Forward EPS × 3년 중앙 PER</code>)입니다. 이익이 급성장하는 종목은 과거 실적 기준선(주황 실선)보다 하늘 점선이 훨씬 높게 나타납니다.</p>
+            </li>
+            <li>
+              <span class="help-badge tag-band"><i class="swatch swatch-band"></i> 빨강 · 초록 점선 (상·하단 밴드)</span>
+              <p>최근 3년 PER(또는 PBR) 분포에서 <strong>상위 20%(80분위, 빨강)</strong>와 <strong>하위 20%(20분위, 초록)</strong> 배수를 적용한 밴드입니다. 주가가 초록 점선 아래로 내려오면 역사적 저평가 구간에 진입했음을 뜻합니다.</p>
+            </li>
+            <li>
+              <span class="help-badge tag-primary">하단 이격도 차트 (%)</span>
+              <p>주가가 주황 실선(역사적 중앙값 기준선)에서 몇 % 떨어져 있는지를 시계열로 보여줍니다. <code>(주가 − 기준선) ÷ 기준선 × 100</code>. <strong>0% 미만(초록 음영)</strong>은 저평가 구간, <strong>0% 초과(빨강 음영)</strong>는 고평가 구간입니다.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="help-section">
+          <h4>2. 상단 5개 카드의 차이 (왜 기준가가 여러 개인가요?)</h4>
+          <table class="help-table">
+            <thead>
+              <tr>
+                <th>카드</th>
+                <th>의미 및 차이</th>
+                <th>차트 반영 위치</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>가치 이격도</strong><br/><span class="muted-small">(대표·정렬 기준)</span></td>
+                <td>현재 주가가 대표 기준가 대비 몇 % 싸거나 비싼지 나타냅니다. <strong>좌측 종목 정렬과 저평가/고평가 배지의 기준</strong>이기 때문에 파란 테두리로 강조 표시됩니다. (PER 모드에서는 12M Forward 기준을 최우선 사용하며, 추정치가 없으면 TTM 기준을 사용합니다.)</td>
+                <td>좌측 리스트 배지 · 상단 상태 배지</td>
+              </tr>
+              <tr>
+                <td><strong>12M 예상실적<br/>(Forward PER)</strong></td>
+                <td><strong>향후 12개월 예상 순이익(Forward EPS)</strong> 기준입니다. 미래 성장 기대가 반영된 기준가(<code>12M Fwd EPS × 3년 중앙 PER</code>)를 보여줍니다.</td>
+                <td>차트 <strong>하늘 수평 점선</strong> (PER 모드)</td>
+              </tr>
+              <tr>
+                <td><strong>과거 확정실적<br/>(Trailing PER)</strong></td>
+                <td>이미 공시된 <strong>최근 4분기 합산 실적(TTM EPS)</strong> 기준입니다. 과거 3년간 매일의 기준가(<code>TTM EPS × 3년 중앙 PER</code>)를 연결해 그립니다.</td>
+                <td>차트 <strong>주황 실선</strong> (PER 모드)</td>
+              </tr>
+              <tr>
+                <td><strong>3년 PER/PBR 밴드</strong></td>
+                <td>최근 3년 일별 PER(또는 PBR)의 <strong>하위 20% · 중앙값(50%) · 상위 20%</strong> 배수입니다. 이상치 왜곡을 줄이기 위해 단순 평균 대신 <strong>중앙값(Median)</strong>을 사용합니다.</td>
+                <td>주황 실선(중앙) · 빨강/초록 점선(상·하단)</td>
+              </tr>
+              <tr>
+                <td><strong>순자산 가치<br/>(PBR · ROE)</strong></td>
+                <td>주당순자산(BPS) 기준 가치입니다. 적자 기업이나 반도체·금융 등 이익 변동이 큰 종목은 <strong>PBR 밴드</strong>로 전환해 자산가치 대비 이격도를 볼 수 있습니다.</td>
+                <td><strong>PBR 모드</strong> 전환 시 차트 주황 실선</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="help-section">
+          <h4>3. 데이터는 어디에서 가져오나요?</h4>
+          <ul class="help-bullets">
+            <li><strong>일봉 주가(OHLCV), 분기·연간 재무제표(EPS·BPS), 12M Forward EPS 추정치</strong>: Yahoo Finance (<code>yfinance</code>) 공개 데이터</li>
+            <li><strong>KOSPI / KOSDAQ 시총 상위 50 리스트</strong>: 네이버 증권 시가총액 순위 API</li>
+            <li><strong>NASDAQ 50 / DOW 30</strong>: 주요 대형주 및 다우존스 30 구성종목(SpaceX <code>SPCX</code> 포함) 기준</li>
+            <li><strong>이상치 필터</strong>: 일시적 적자나 이익 급감으로 인한 밴드 왜곡을 막기 위해 PER 1~150배, PBR 0.1~60배 범위의 데이터로 3년 중앙값을 산출합니다.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
 
   <script src="./vendor/lightweight-charts.standalone.production.js"></script>
   <script src="./app.js"></script>
