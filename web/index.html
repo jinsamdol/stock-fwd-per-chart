@@ -190,6 +190,82 @@
         <div id="subChart" class="chart-canvas sub-canvas"></div>
       </div>
 
+      <!-- Bottom Analytics: Valuation Cycle Stats + Overvaluation Exit Signals -->
+      <div class="analytics-grid">
+        <!-- Valuation Mean-Reversion Cycle Panel -->
+        <div class="analytics-card">
+          <div class="analytics-header">
+            <div>
+              <h3 id="cyclePanelTitle" class="analytics-title">밸류에이션 전환 소요 기간 (최근 3년 · PER 기준)</h3>
+              <p class="analytics-sub">고평가(+15%↑)와 저평가(-15%↓) 구간 사이를 오가는 데 걸린 평균 기간</p>
+            </div>
+          </div>
+          <div class="cycle-table-wrap">
+            <table class="cycle-table">
+              <thead>
+                <tr>
+                  <th>전환 방향</th>
+                  <th id="cycleStockCol">이 종목</th>
+                  <th id="cycleSectorCol">동일 섹터 평균</th>
+                  <th>전체 평균</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="dir-badge dir-down">고평가 → 저평가</span></td>
+                  <td id="cyStockO2U">-</td>
+                  <td id="cySectorO2U">-</td>
+                  <td id="cyAllO2U">-</td>
+                </tr>
+                <tr>
+                  <td><span class="dir-badge dir-up">저평가 → 고평가</span></td>
+                  <td id="cyStockU2O">-</td>
+                  <td id="cySectorU2O">-</td>
+                  <td id="cyAllU2O">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="cycleExtraNote" class="cycle-note">-</div>
+        </div>
+
+        <!-- Overvaluation Exit / Take-Profit Reference Signals -->
+        <div class="analytics-card">
+          <div class="analytics-header">
+            <div>
+              <h3 class="analytics-title">고평가 매도·익절 판단 참고 지표</h3>
+              <p class="analytics-sub">밸류에이션·모멘텀 과열 여부를 종합 점검하는 객관적 통계 신호</p>
+            </div>
+            <span id="heatBadge" class="heat-badge">-</span>
+          </div>
+
+          <div class="signal-metrics">
+            <div class="sig-box">
+              <div class="sig-label">RSI (14일 모멘텀)</div>
+              <div id="sigRsi" class="sig-val">-</div>
+              <div id="sigRsiSub" class="sig-sub">-</div>
+            </div>
+            <div class="sig-box">
+              <div class="sig-label">200일 이평선 이격도</div>
+              <div id="sigMa200" class="sig-val">-</div>
+              <div id="sigMa200Sub" class="sig-sub">-</div>
+            </div>
+            <div class="sig-box">
+              <div class="sig-label">52주 고점 대비 위치</div>
+              <div id="sigHigh52" class="sig-val">-</div>
+              <div id="sigHigh52Sub" class="sig-sub">-</div>
+            </div>
+            <div class="sig-box">
+              <div class="sig-label">고평가 체류 · 과거 6M 낙폭</div>
+              <div id="sigStreak" class="sig-val">-</div>
+              <div id="sigMddSub" class="sig-sub">-</div>
+            </div>
+          </div>
+
+          <div id="exitChecklist" class="exit-checklist"></div>
+        </div>
+      </div>
+
       <footer class="disclaimer">
         본 대시보드는 공개 시장 데이터(일봉 주가, 실적 EPS/BPS 및 12M Forward EPS 추정치)를 기반으로 역사적 PER·PBR 밴드와 통계적 이격도를 시각화한 정보 제공 도구입니다. 특정 종목의 매수·매도 추천이나 투자 자문이 아니며, 모든 투자 판단의 책임은 본인에게 있습니다.
       </footer>

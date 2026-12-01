@@ -513,6 +513,193 @@
       lastBand && lastBand.disparity != null
         ? `최근(${lastBand.time}) ${isPbr ? "PBR" : "TTM PER"} 이격도: ${fmtSignedPct(lastBand.disparity)}`
         : `${isPbr ? "PBR" : "PER"} 이격도 시계열 데이터 없음`;
+
+    renderCycleStats(detail);
+    renderExitSignals(detail, activeBands);
+  }
+
+  function fmtCycleCell(stat, showRange = false) {
+    if (!stat || !stat.count || stat.avgDays == null) {
+      return `<span class="cycle-sub">전환 사례 없음</span>`;
+    }
+    const months = (stat.avgDays / 30).toFixed(1);
+    const extra =
+      showRange && stat.minDays != null && stat.maxDays != null && stat.count > 1
+        ? `${stat.count}회 · ${stat.minDays}~${stat.maxDays}일`
+        : `${stat.count}건 평균`;
+    return `<span class="cycle-main">${stat.avgDays}일 <small>(${months}개월)</small></span><span class="cycle-sub">${extra}</span>`;
+  }
+
+  function renderCycleStats(detail) {
+    const meta = detail.meta;
+    const mode = state.bandMode; // "PER" | "PBR"
+    const sec = meta.sector || "기타";
+    const secLabel = formatSectorLabel(sec);
+
+    $("cyclePanelTitle").textContent = `밸류에이션 전환 소요 기간 (최근 3년 · ${mode} 기준)`;
+    $("cycleStockCol").textContent = meta.name;
+    $("cycleSectorCol").textContent = `${SECTOR_KO[sec] || sec} 섹터`;
+
+    const stockCy = meta.cycleStats && meta.cycleStats[mode];
+    const allSectorStats = (state.index && state.index.sectorCycleStats) || {};
+    const sectorCy = allSectorStats[sec] && allSectorStats[sec][mode];
+    const allCy = allSectorStats.ALL && allSectorStats.ALL[mode];
+
+    $("cyStockO2U").innerHTML = fmtCycleCell(stockCy && stockCy.overToUnder, true);
+    $("cySectorO2U").innerHTML = fmtCycleCell(sectorCy && sectorCy.overToUnder, false);
+    $("cyAllO2U").innerHTML = fmtCycleCell(allCy && allCy.overToUnder, false);
+
+    $("cyStockU2O").innerHTML = fmtCycleCell(stockCy && stockCy.underToOver, true);
+    $("cySectorU2O").innerHTML = fmtCycleCell(sectorCy && sectorCy.underToOver, false);
+    $("cyAllU2O").innerHTML = fmtCycleCell(allCy && allCy.underToOver, false);
+
+    const sO2U = sectorCy && sectorCy.overToUnder && sectorCy.overToUnder.avgDays;
+    const sU2O = sectorCy && sectorCy.underToOver && sectorCy.underToOver.avgDays;
+    if (sO2U || sU2O) {
+      $("cycleExtraNote").textContent =
+        `${secLabel} 섹터는 최근 3년간 고평가→저평가 하락 전환에 평균 ${sO2U ? `${sO2U}일` : "-"}, ` +
+        `저평가→고평가 상승 전환에 평균 ${sU2O ? `${sU2O}일` : "-"} 소요되었습니다.`;
+    } else {
+      $("cycleExtraNote").textContent = "최근 3년 내 고평가(+15%) ↔ 저평가(-15%) 구간 전환 사례가 충분하지 않습니다.";
+    }
+  }
+
+  function computeRsi14(closes) {
+    if (closes.length < 15) return null;
+    let avgGain = 0;
+    let avgLoss = 0;
+    for (let i = 1; i <= 14; i++) {
+      const diff = closes[i] - closes[i - 1];
+      if (diff > 0) avgGain += diff;
+      else avgLoss -= diff;
+    }
+    avgGain /= 14;
+    avgLoss /= 14;
+    for (let i = 15; i < closes.length; i++) {
+      const diff = closes[i] - closes[i - 1];
+      const gain = diff > 0 ? diff : 0;
+      const loss = diff < 0 ? -diff : 0;
+      avgGain = (avgGain * 13 + gain) / 14;
+      avgLoss = (avgLoss * 13 + loss) / 14;
+    }
+    if (avgLoss === 0) return 100;
+    const rs = avgGain / avgLoss;
+    return 100 - 100 / (1 + rs);
+  }
+
+  function renderExitSignals(detail, activeBands) {
+    const meta = detail.meta;
+    const candles = detail.candles || [];
+    const closes = candles.map((c) => c.close);
+    const lastClose = closes.length ? closes[closes.length - 1] : null;
+    const cur = meta.currency || "KRW";
+
+    // 1. RSI (14)
+    const rsi = computeRsi14(closes);
+    $("sigRsi").textContent = rsi != null ? rsi.toFixed(1) : "-";
+    $("sigRsi").style.color =
+      rsi != null ? (rsi >= 70 ? "var(--over)" : rsi <= 30 ? "var(--under)" : "var(--text)") : "var(--text)";
+    $("sigRsiSub").textContent =
+      rsi == null ? "데이터 부족" : rsi >= 70 ? "단기 과매수 구간 (70↑)" : rsi <= 30 ? "단기 과매도 구간 (30↓)" : "중립 구간 (30~70)";
+
+    // 2. 200-day SMA Disparity
+    let ma200Disp = null;
+    if (closes.length >= 200 && lastClose != null) {
+      const slice = closes.slice(-200);
+      const sma200 = slice.reduce((a, b) => a + b, 0) / 200;
+      if (sma200 > 0) ma200Disp = ((lastClose - sma200) / sma200) * 100;
+    }
+    $("sigMa200").textContent = ma200Disp != null ? fmtSignedPct(ma200Disp) : "-";
+    $("sigMa200").style.color =
+      ma200Disp != null ? (ma200Disp >= 20 ? "var(--over)" : ma200Disp <= -15 ? "var(--under)" : "var(--text)") : "var(--text)";
+    $("sigMa200Sub").textContent =
+      ma200Disp == null
+        ? "상장 200거래일 미만"
+        : ma200Disp >= 20
+        ? "장기 추세 대비 과열 (+20%↑)"
+        : ma200Disp >= 0
+        ? "200일선 상회 (상승 추세)"
+        : "200일선 하회 (약세/조정)";
+
+    // 3. 52-week High position
+    const recent252 = candles.slice(-252);
+    const high52 = recent252.length ? Math.max(...recent252.map((c) => c.high)) : null;
+    const highRatio = high52 && lastClose ? (lastClose / high52) * 100 : null;
+    $("sigHigh52").textContent = highRatio != null ? `${highRatio.toFixed(1)}%` : "-";
+    $("sigHigh52Sub").textContent = high52 ? `52주 최고가 ${fmtPrice(high52, cur)}` : "-";
+
+    // 4. Overvalued streak & post-overvaluation 6-month avg max drawdown
+    let curStreak = 0;
+    let maxStreak = 0;
+    let run = 0;
+    const closeByTime = new Map(candles.map((c, idx) => [c.time, idx]));
+    const postOverMdd = [];
+    let inOver = false;
+
+    for (const b of activeBands) {
+      const isOver = b.disparity != null && b.disparity >= 15.0;
+      if (isOver) {
+        run += 1;
+        if (run > maxStreak) maxStreak = run;
+        if (!inOver) {
+          inOver = true;
+          const startIdx = closeByTime.get(b.time);
+          if (startIdx != null && startIdx + 20 < candles.length) {
+            const entryPrice = candles[startIdx].close;
+            const endIdx = Math.min(candles.length - 1, startIdx + 126);
+            let minClose = entryPrice;
+            for (let k = startIdx + 1; k <= endIdx; k++) {
+              if (candles[k].close < minClose) minClose = candles[k].close;
+            }
+            const dd = ((minClose - entryPrice) / entryPrice) * 100;
+            postOverMdd.push(dd);
+          }
+        }
+      } else {
+        run = 0;
+        inOver = false;
+      }
+    }
+    curStreak = run;
+
+    const avgMdd = postOverMdd.length ? postOverMdd.reduce((a, b) => a + b, 0) / postOverMdd.length : null;
+    $("sigStreak").textContent = curStreak > 0 ? `현재 ${curStreak}거래일 연속` : `고평가 아님 (최장 ${maxStreak}일)`;
+    $("sigMddSub").textContent =
+      avgMdd != null
+        ? `과거 고평가 진입 후 6M 평균 낙폭 ${avgMdd.toFixed(1)}% (${postOverMdd.length}회)`
+        : "과거 고평가(+15%) 진입 이력 없음";
+
+    // 5. 4-item Overheating / Take-Profit Checklist
+    const isPbr = state.bandMode === "PBR";
+    const activeDisp = isPbr ? meta.pbrDisparityPct : meta.primaryDisparityPct;
+    const activePct = isPbr ? meta.pbrPercentile : meta.perPercentile;
+
+    const checks = [
+      { label: "밸류에이션 고평가 (+15%↑)", hit: activeDisp != null && activeDisp >= 15.0 },
+      { label: `역사적 상위 20% ${isPbr ? "PBR" : "PER"}`, hit: activePct != null && activePct >= 80.0 },
+      { label: "단기 과매수 (RSI 70↑)", hit: rsi != null && rsi >= 70.0 },
+      { label: "200일선 과열 (+20%↑)", hit: ma200Disp != null && ma200Disp >= 20.0 },
+    ];
+    const hitCount = checks.filter((c) => c.hit).length;
+
+    const badge = $("heatBadge");
+    if (hitCount >= 3) {
+      badge.className = "heat-badge heat-hot";
+      badge.textContent = `경계 신호 ${hitCount}/4 · 과열 경계`;
+    } else if (hitCount === 2) {
+      badge.className = "heat-badge heat-warn";
+      badge.textContent = `경계 신호 ${hitCount}/4 · 분할 익절 검토`;
+    } else {
+      badge.className = "heat-badge heat-calm";
+      badge.textContent = `경계 신호 ${hitCount}/4 · 안정`;
+    }
+
+    $("exitChecklist").innerHTML = checks
+      .map(
+        (c) =>
+          `<span class="chk-pill ${c.hit ? "triggered" : ""}">${c.hit ? "●" : "○"} ${c.label}</span>`
+      )
+      .join("");
   }
 
   function setBandMode(mode) {
