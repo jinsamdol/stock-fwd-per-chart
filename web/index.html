@@ -9,10 +9,18 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <h1>Global Valuation Radar</h1>
-      <span class="badge-mvp">MVP</span>
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Global Valuation Radar</h1>
+        <span class="badge-mvp">MVP</span>
+      </div>
+      <nav class="view-nav" aria-label="화면 전환">
+        <button id="navStocksBtn" class="nav-pill active" type="button" data-view="stocks">종목 밸류에이션</button>
+        <button id="navSentimentBtn" class="nav-pill" type="button" data-view="sentiment">
+          시장 심리 · VIX <span id="navSentimentPill" class="nav-mini-score">-</span>
+        </button>
+      </nav>
     </div>
     <div class="topbar-meta">
       <span id="summaryStats">데이터 로딩 중...</span>
@@ -26,7 +34,7 @@
 
   <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
 
-  <main class="layout">
+  <main id="stocksView" class="layout">
     <!-- Left Screener Panel (Slide-over drawer on mobile) -->
     <aside id="sidebarDrawer" class="sidebar" aria-label="종목 및 필터 패널">
       <div class="drawer-header-mobile">
@@ -270,6 +278,110 @@
         본 대시보드는 공개 시장 데이터(일봉 주가, 실적 EPS/BPS 및 12M Forward EPS 추정치)를 기반으로 역사적 PER·PBR 밴드와 통계적 이격도를 시각화한 정보 제공 도구입니다. 특정 종목의 매수·매도 추천이나 투자 자문이 아니며, 모든 투자 판단의 책임은 본인에게 있습니다.
       </footer>
     </section>
+  </main>
+
+  <!-- Dedicated Market Sentiment & VIX View -->
+  <main id="sentimentView" class="sentiment-view" hidden>
+    <div class="sent-header">
+      <div>
+        <div class="stock-title-row">
+          <h2>시장 심리 지수 &amp; VIX 변동성</h2>
+          <span id="sentStatusPill" class="status-pill">-</span>
+        </div>
+        <p class="sub-meta">공개 시장 가격 데이터 4종(S&amp;P 500 모멘텀 · VIX 변동성 · HYG/TLT 위험선호 · 174종목 밸류에이션 폭)으로 자체 산출한 0~100 심리 지표</p>
+      </div>
+      <a
+        href="https://edition.cnn.com/markets/fear-and-greed"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="external-link-btn"
+      >
+        CNN 공식 페이지 비교 &#8599;
+      </a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card primary-card">
+        <div class="kpi-head">
+          <span class="kpi-label">종합 시장 심리 지수 (0~100)</span>
+          <span class="kpi-tag tag-fair"><i class="swatch swatch-sent-comp"></i>주황 굵은선</span>
+        </div>
+        <div id="sentCompVal" class="kpi-value">-</div>
+        <div id="sentCompSub" class="kpi-sub">-</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">VIX 변동성 지수</span>
+          <span class="kpi-tag tag-sent-vix"><i class="swatch swatch-sent-vix"></i>보라선 (역수 환산)</span>
+        </div>
+        <div id="sentVixVal" class="kpi-value">-</div>
+        <div id="sentVixSub" class="kpi-sub">-</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">S&amp;P 500 모멘텀 (125일선)</span>
+          <span class="kpi-tag tag-fwd"><i class="swatch swatch-sent-mom"></i>하늘선</span>
+        </div>
+        <div id="sentMomVal" class="kpi-value">-</div>
+        <div id="sentMomSub" class="kpi-sub">-</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">위험자산 선호 (HYG / TLT)</span>
+          <span class="kpi-tag tag-sent-risk"><i class="swatch swatch-sent-risk"></i>초록선</span>
+        </div>
+        <div id="sentRiskVal" class="kpi-value">-</div>
+        <div id="sentRiskSub" class="kpi-sub">-</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">174종목 밸류에이션 폭</span>
+          <span class="kpi-tag tag-sent-breadth"><i class="swatch swatch-sent-breadth"></i>빨강선</span>
+        </div>
+        <div id="sentBreadthVal" class="kpi-value">-</div>
+        <div id="sentBreadthSub" class="kpi-sub">-</div>
+      </div>
+    </div>
+
+    <div class="chart-toolbar">
+      <div class="range-group">
+        <button class="sent-range-btn range-btn" data-range="6M">6M</button>
+        <button class="sent-range-btn range-btn" data-range="1Y">1Y</button>
+        <button class="sent-range-btn range-btn active" data-range="3Y">3Y</button>
+        <button class="sent-range-btn range-btn" data-range="ALL">ALL</button>
+      </div>
+      <div class="overlay-toggles">
+        <label class="toggle-chip"><input id="togSentComp" type="checkbox" checked /> <i class="swatch swatch-sent-comp"></i>종합 심리</label>
+        <label class="toggle-chip"><input id="togSentMom" type="checkbox" checked /> <i class="swatch swatch-sent-mom"></i>S&amp;P 500 모멘텀</label>
+        <label class="toggle-chip"><input id="togSentVix" type="checkbox" checked /> <i class="swatch swatch-sent-vix"></i>VIX 안정 점수</label>
+        <label class="toggle-chip"><input id="togSentRisk" type="checkbox" checked /> <i class="swatch swatch-sent-risk"></i>HYG/TLT 위험선호</label>
+        <label class="toggle-chip"><input id="togSentBreadth" type="checkbox" checked /> <i class="swatch swatch-sent-breadth"></i>밸류에이션 폭</label>
+      </div>
+    </div>
+
+    <div class="chart-panel">
+      <div class="chart-panel-header">
+        <span class="panel-title">시장 심리 지수 &amp; 4대 구성 지표 오버레이 (0: 극단적 공포 · 50: 중립 · 100: 극단적 탐욕)</span>
+        <div id="sentMainLegend" class="chart-legend">차트에 마우스를 올리면 5개 지표의 상세 점수가 표시됩니다.</div>
+      </div>
+      <div id="sentimentMainChart" class="chart-canvas main-canvas"></div>
+    </div>
+
+    <div class="chart-panel">
+      <div class="chart-panel-header">
+        <span class="panel-title">실제 VIX 변동성 지수 시계열 (20 이상: 경계 · 30 이상: 공포 구간)</span>
+        <div id="sentVixLegend" class="chart-legend">-</div>
+      </div>
+      <div id="sentimentVixChart" class="chart-canvas sub-canvas"></div>
+    </div>
+
+    <footer class="disclaimer">
+      본 시장 심리 지수는 공개 시장 가격 데이터(^GSPC, ^VIX, HYG, TLT 및 본 대시보드 174종목 밸류에이션 비율)를 활용해 자체 산출한 참고 지표이며, CNN Fear &amp; Greed Index와는 독립적인 모델입니다.
+    </footer>
   </main>
 
   <!-- Help Modal -->

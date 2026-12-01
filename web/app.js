@@ -22,6 +22,9 @@
 
   const state = {
     index: null,
+    sentiment: null,
+    activeView: "stocks", // "stocks" | "sentiment"
+    sentRange: "3Y",
     stocks: [],
     market: "ALL",
     sector: "ALL",
@@ -44,6 +47,18 @@
   let disparitySeries = null;
   let fwdPriceLine = null;
   let isSyncing = false;
+
+  // Sentiment charts
+  let sentMainChart = null;
+  let sentVixChart = null;
+  let sentCompSeries = null;
+  let sentMomSeries = null;
+  let sentVixScoreSeries = null;
+  let sentRiskSeries = null;
+  let sentBreadthSeries = null;
+  let sentRawVixSeries = null;
+  let isSentSyncing = false;
+  let sentChartsReady = false;
 
   const $ = (id) => document.getElementById(id);
 
@@ -809,11 +824,292 @@
         if ($("sidebarDrawer").classList.contains("open")) closeDrawer();
       }
     });
+
+    // View switcher (Stocks vs Market Sentiment)
+    $("navStocksBtn").addEventListener("click", () => switchView("stocks"));
+    $("navSentimentBtn").addEventListener("click", () => switchView("sentiment"));
+
+    // Sentiment chart range & overlay toggles
+    document.querySelectorAll(".sent-range-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applySentTimeRange(btn.dataset.range));
+    });
+    ["togSentComp", "togSentMom", "togSentVix", "togSentRisk", "togSentBreadth"].forEach((id) => {
+      $(id).addEventListener("change", applySentVisibility);
+    });
+  }
+
+  function sentimentStatusClass(score) {
+    if (score < 45) return "disp-under";
+    if (score > 55) return "disp-over";
+    return "disp-fair";
+  }
+
+  function initSentimentCharts() {
+    if (sentChartsReady) return;
+    sentChartsReady = true;
+
+    const commonLayout = {
+      background: { type: "solid", color: "#121826" },
+      textColor: "#8b9bb4",
+    };
+    const commonGrid = {
+      vertLines: { color: "rgba(37, 48, 71, 0.55)" },
+      horzLines: { color: "rgba(37, 48, 71, 0.55)" },
+    };
+
+    sentMainChart = LightweightCharts.createChart($("sentimentMainChart"), {
+      layout: commonLayout,
+      grid: commonGrid,
+      crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+      rightPriceScale: { borderColor: "#253047" },
+      timeScale: { borderColor: "#253047", timeVisible: false },
+      localization: { priceFormatter: (p) => `${Number(p).toFixed(1)}` },
+    });
+
+    sentMomSeries = sentMainChart.addLineSeries({
+      color: "rgba(56, 189, 248, 0.8)",
+      lineWidth: 1.5,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+    sentVixScoreSeries = sentMainChart.addLineSeries({
+      color: "rgba(168, 85, 247, 0.8)",
+      lineWidth: 1.5,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+    sentRiskSeries = sentMainChart.addLineSeries({
+      color: "rgba(16, 185, 129, 0.8)",
+      lineWidth: 1.5,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+    sentBreadthSeries = sentMainChart.addLineSeries({
+      color: "rgba(244, 63, 94, 0.8)",
+      lineWidth: 1.5,
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+    sentCompSeries = sentMainChart.addLineSeries({
+      color: "#f59e0b",
+      lineWidth: 3,
+      priceLineVisible: false,
+      lastValueVisible: true,
+      title: "종합 심리",
+    });
+
+    // Reference horizontal lines at 25 (공포), 50 (중립), 75 (탐욕)
+    sentCompSeries.createPriceLine({
+      price: 75,
+      color: "rgba(244, 63, 94, 0.45)",
+      lineWidth: 1,
+      lineStyle: LightweightCharts.LineStyle.Dashed,
+      axisLabelVisible: true,
+      title: "탐욕 (75)",
+    });
+    sentCompSeries.createPriceLine({
+      price: 50,
+      color: "rgba(148, 163, 184, 0.4)",
+      lineWidth: 1,
+      lineStyle: LightweightCharts.LineStyle.Dotted,
+      axisLabelVisible: false,
+    });
+    sentCompSeries.createPriceLine({
+      price: 25,
+      color: "rgba(16, 185, 129, 0.45)",
+      lineWidth: 1,
+      lineStyle: LightweightCharts.LineStyle.Dashed,
+      axisLabelVisible: true,
+      title: "공포 (25)",
+    });
+
+    sentVixChart = LightweightCharts.createChart($("sentimentVixChart"), {
+      layout: commonLayout,
+      grid: commonGrid,
+      crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+      rightPriceScale: { borderColor: "#253047" },
+      timeScale: { borderColor: "#253047", timeVisible: false },
+      localization: { priceFormatter: (p) => `${Number(p).toFixed(2)}` },
+    });
+
+    sentRawVixSeries = sentVixChart.addAreaSeries({
+      lineColor: "#a855f7",
+      topColor: "rgba(168, 85, 247, 0.30)",
+      bottomColor: "rgba(168, 85, 247, 0.02)",
+      lineWidth: 2,
+      priceLineVisible: false,
+    });
+    sentRawVixSeries.createPriceLine({
+      price: 20,
+      color: "rgba(245, 158, 11, 0.5)",
+      lineWidth: 1,
+      lineStyle: LightweightCharts.LineStyle.Dashed,
+      axisLabelVisible: true,
+      title: "경계 (20)",
+    });
+    sentRawVixSeries.createPriceLine({
+      price: 30,
+      color: "rgba(244, 63, 94, 0.6)",
+      lineWidth: 1,
+      lineStyle: LightweightCharts.LineStyle.Dashed,
+      axisLabelVisible: true,
+      title: "공포 (30)",
+    });
+
+    sentMainChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
+      if (isSentSyncing || !range) return;
+      isSentSyncing = true;
+      sentVixChart.timeScale().setVisibleLogicalRange(range);
+      isSentSyncing = false;
+    });
+    sentVixChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
+      if (isSentSyncing || !range) return;
+      isSentSyncing = true;
+      sentMainChart.timeScale().setVisibleLogicalRange(range);
+      isSentSyncing = false;
+    });
+
+    sentMainChart.subscribeCrosshairMove((param) => {
+      if (!param || !param.time || !state.sentiment) return;
+      const row = state.sentiment._byTime.get(param.time);
+      if (!row) return;
+      $("sentMainLegend").innerHTML = [
+        `<span>${row.time}</span>`,
+        `종합 <b style="color:#f59e0b">${row.composite}</b>`,
+        `모멘텀 <b style="color:#38bdf8">${row.momentum}</b>`,
+        `VIX점수 <b style="color:#c084fc">${row.vixScore}</b>`,
+        `위험선호 <b style="color:#34d399">${row.riskAppetite}</b>`,
+        `밸류폭 <b style="color:#fb7185">${row.breadth}</b>`,
+      ].join(" &nbsp;·&nbsp; ");
+      $("sentVixLegend").textContent = `${row.time}  |  실제 VIX: ${row.vix.toFixed(2)}  ·  S&P500 125일 이격: ${fmtSignedPct(row.sp500Disp)}`;
+    });
+
+    const resizeSent = () => {
+      if (state.activeView !== "sentiment") return;
+      const isNarrow = window.innerWidth <= 640;
+      const mw = $("sentimentMainChart").clientWidth;
+      const sw = $("sentimentVixChart").clientWidth;
+      if (mw > 0) sentMainChart.applyOptions({ width: mw, height: isNarrow ? 300 : 390 });
+      if (sw > 0) sentVixChart.applyOptions({ width: sw, height: isNarrow ? 155 : 185 });
+    };
+    window.addEventListener("resize", resizeSent);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(resizeSent).observe($("sentimentMainChart"));
+    }
+    resizeSent();
+  }
+
+  function applySentVisibility() {
+    if (!sentChartsReady) return;
+    sentCompSeries.applyOptions({ visible: $("togSentComp").checked });
+    sentMomSeries.applyOptions({ visible: $("togSentMom").checked });
+    sentVixScoreSeries.applyOptions({ visible: $("togSentVix").checked });
+    sentRiskSeries.applyOptions({ visible: $("togSentRisk").checked });
+    sentBreadthSeries.applyOptions({ visible: $("togSentBreadth").checked });
+  }
+
+  function applySentTimeRange(rangeKey) {
+    state.sentRange = rangeKey;
+    document.querySelectorAll(".sent-range-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.range === rangeKey);
+    });
+    if (!sentChartsReady || !state.sentiment || !state.sentiment.series.length) return;
+    if (rangeKey === "ALL") {
+      sentMainChart.timeScale().fitContent();
+      sentVixChart.timeScale().fitContent();
+      return;
+    }
+    const series = state.sentiment.series;
+    const lastDate = new Date(series[series.length - 1].time);
+    const fromDate = new Date(lastDate);
+    if (rangeKey === "6M") fromDate.setMonth(fromDate.getMonth() - 6);
+    else if (rangeKey === "1Y") fromDate.setFullYear(fromDate.getFullYear() - 1);
+    else if (rangeKey === "3Y") fromDate.setFullYear(fromDate.getFullYear() - 3);
+    const range = { from: fromDate.toISOString().slice(0, 10), to: series[series.length - 1].time };
+    sentMainChart.timeScale().setVisibleRange(range);
+    sentVixChart.timeScale().setVisibleRange(range);
+  }
+
+  function renderSentimentData() {
+    if (!state.sentiment || !state.sentiment.latest) return;
+    const latest = state.sentiment.latest;
+    const series = state.sentiment.series || [];
+
+    const cls = sentimentStatusClass(latest.composite);
+    $("sentStatusPill").textContent = `${latest.label} (${latest.composite})`;
+    $("sentStatusPill").className = `status-pill ${cls}`;
+
+    const chSign = latest.compositeChange > 0 ? "+" : "";
+    $("sentCompVal").textContent = `${latest.composite.toFixed(1)} / 100`;
+    $("sentCompSub").textContent = `전일 대비 ${chSign}${latest.compositeChange.toFixed(1)}p · ${latest.label} (${latest.time})`;
+
+    const vixSign = latest.vixChange > 0 ? "+" : "";
+    $("sentVixVal").textContent = `${latest.vix.toFixed(2)}`;
+    $("sentVixSub").textContent = `전일 대비 ${vixSign}${latest.vixChange.toFixed(2)} · 안정 점수 ${latest.vixScore}점`;
+
+    $("sentMomVal").textContent = `${latest.momentum}점`;
+    $("sentMomSub").textContent = `S&P 500 125일선 이격 ${fmtSignedPct(latest.sp500Disp)}`;
+
+    $("sentRiskVal").textContent = `${latest.riskAppetite}점`;
+    $("sentRiskSub").textContent = `HYG/TLT 125일 대비 ${fmtSignedPct(latest.riskDisp)}`;
+
+    $("sentBreadthVal").textContent = `${latest.breadth}점`;
+    $("sentBreadthSub").textContent = `고평가 ${latest.overPct}% vs 저평가 ${latest.underPct}%`;
+
+    if (sentChartsReady) {
+      sentCompSeries.setData(series.map((r) => ({ time: r.time, value: r.composite })));
+      sentMomSeries.setData(series.map((r) => ({ time: r.time, value: r.momentum })));
+      sentVixScoreSeries.setData(series.map((r) => ({ time: r.time, value: r.vixScore })));
+      sentRiskSeries.setData(series.map((r) => ({ time: r.time, value: r.riskAppetite })));
+      sentBreadthSeries.setData(series.map((r) => ({ time: r.time, value: r.breadth })));
+      sentRawVixSeries.setData(series.map((r) => ({ time: r.time, value: r.vix })));
+      $("sentVixLegend").textContent = `최근(${latest.time}) VIX: ${latest.vix.toFixed(2)}`;
+      applySentVisibility();
+      applySentTimeRange(state.sentRange);
+    }
+  }
+
+  function switchView(view) {
+    state.activeView = view;
+    const isSent = view === "sentiment";
+    $("stocksView").hidden = isSent;
+    $("sentimentView").hidden = !isSent;
+    $("navStocksBtn").classList.toggle("active", !isSent);
+    $("navSentimentBtn").classList.toggle("active", isSent);
+
+    if (isSent) {
+      closeDrawer();
+      initSentimentCharts();
+      renderSentimentData();
+      window.dispatchEvent(new Event("resize"));
+    } else {
+      window.dispatchEvent(new Event("resize"));
+    }
+  }
+
+  async function loadSentiment() {
+    try {
+      const resp = await fetch("../data/sentiment.json");
+      if (!resp.ok) return;
+      const data = await resp.json();
+      data._byTime = new Map((data.series || []).map((r) => [r.time, r]));
+      state.sentiment = data;
+      if (data.latest) {
+        $("navSentimentPill").textContent = `${Math.round(data.latest.composite)} · VIX ${data.latest.vix.toFixed(1)}`;
+      }
+      if (state.activeView === "sentiment") {
+        initSentimentCharts();
+        renderSentimentData();
+      }
+    } catch (err) {
+      console.warn("Sentiment data unavailable:", err);
+    }
   }
 
   async function bootstrap() {
     initCharts();
     bindEvents();
+    loadSentiment();
 
     try {
       const resp = await fetch("../data/index.json");

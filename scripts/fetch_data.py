@@ -711,6 +711,155 @@ def aggregate_sector_cycle_stats(
     return result
 
 
+def _clamp_score(val: float, low: float, high: float) -> float:
+    """Linearly map val from [low, high] to [0, 100] and clamp."""
+    if high == low:
+        return 50.0
+    score = ((val - low) / (high - low)) * 100.0
+    return round(max(0.0, min(100.0, score)), 1)
+
+
+def classify_sentiment(score: float) -> str:
+    if score < 25:
+        return "극단적 공포"
+    if score < 45:
+        return "공포"
+    if score <= 55:
+        return "중립"
+    if score <= 75:
+        return "탐욕"
+    return "극단적 탐욕"
+
+
+def build_sentiment_dataset(period: str = "3y") -> dict[str, Any] | None:
+    """
+    Build a 3-year daily Market Sentiment Index (0-100) from public market data:
+      1) S&P 500 125-day momentum (^GSPC)
+      2) Market volatility inverse (^VIX)
+      3) Risk appetite (HYG / TLT 125-day relative strength)
+      4) Internal valuation breadth (overvalued vs undervalued ratio across saved stocks)
+    """
+    try:
+        print("[Sentiment] Downloading ^GSPC, ^VIX, HYG, TLT daily closes...")
+        syms = ["^GSPC", "^VIX", "HYG", "TLT"]
+        closes: dict[str, pd.Series] = {}
+        for sym in syms:
+            h = yf.Ticker(sym).history(period="4y", interval="1d", auto_adjust=False)
+            if h is None or h.empty:
+                continue
+            h.index = pd.to_datetime(h.index).tz_localize(None)
+            closes[sym] = h["Close"].dropna()
+
+        if "^GSPC" not in closes or "^VIX" not in closes:
+            print("  [WARN] Missing ^GSPC or ^VIX history; skipping sentiment.json.", file=sys.stderr)
+            return None
+
+        df = pd.DataFrame(closes).sort_index().ffill()
+
+        # 1. S&P 500 125-day momentum disparity (%)
+        sp_ma125 = df["^GSPC"].rolling(125).mean()
+        df["sp_disp"] = ((df["^GSPC"] - sp_ma125) / sp_ma125) * 100.0
+
+        # 2. HYG / TLT 125-day relative strength (%)
+        if "HYG" in df.columns and "TLT" in df.columns:
+            ratio = df["HYG"] / df["TLT"]
+            r_ma125 = ratio.rolling(125).mean()
+            df["risk_disp"] = ((ratio - r_ma125) / r_ma125) * 100.0
+        else:
+            df["risk_disp"] = 0.0
+
+        # 3. Internal valuation breadth across saved stocks
+        over_cnt: dict[str, int] = {}
+        under_cnt: dict[str, int] = {}
+        tot_cnt: dict[str, int] = {}
+        for p in STOCKS_DIR.glob("*.json"):
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                for b in d.get("bands", []):
+                    t = b.get("time")
+                    disp = b.get("disparity")
+                    if not t or disp is None:
+                        continue
+                    tot_cnt[t] = tot_cnt.get(t, 0) + 1
+                    if disp >= 15.0:
+                        over_cnt[t] = over_cnt.get(t, 0) + 1
+                    elif disp <= -15.0:
+                        under_cnt[t] = under_cnt.get(t, 0) + 1
+            except Exception:
+                continue
+
+        # Trim to roughly last 3 years (~760 trading days) where 125-day MAs are valid
+        df = df.dropna(subset=["^GSPC", "^VIX", "sp_disp"]).tail(760)
+        if df.empty:
+            return None
+
+        series: list[dict[str, Any]] = []
+        last_breadth_score = 50.0
+        last_over_pct = 0.0
+        last_under_pct = 0.0
+
+        for dt, row in df.iterrows():
+            t_str = dt.strftime("%Y-%m-%d")
+            sp_disp = float(row["sp_disp"])
+            vix_val = float(row["^VIX"])
+            risk_disp = float(row["risk_disp"]) if not math.isnan(row["risk_disp"]) else 0.0
+
+            mom_score = _clamp_score(sp_disp, -12.0, 12.0)
+            # Lower VIX => calmer / greedier; higher VIX => fearful
+            vix_score = _clamp_score(35.0 - vix_val, 0.0, 24.0)
+            risk_score = _clamp_score(risk_disp, -10.0, 10.0)
+
+            tot = tot_cnt.get(t_str, 0)
+            if tot >= 20:
+                ov = over_cnt.get(t_str, 0)
+                un = under_cnt.get(t_str, 0)
+                net = (ov - un) / tot
+                last_breadth_score = _clamp_score(net, -0.5, 0.5)
+                last_over_pct = round((ov / tot) * 100.0, 1)
+                last_under_pct = round((un / tot) * 100.0, 1)
+
+            composite = round((mom_score + vix_score + risk_score + last_breadth_score) / 4.0, 1)
+            series.append(
+                {
+                    "time": t_str,
+                    "composite": composite,
+                    "momentum": mom_score,
+                    "vixScore": vix_score,
+                    "riskAppetite": risk_score,
+                    "breadth": last_breadth_score,
+                    "vix": round(vix_val, 2),
+                    "sp500Disp": round(sp_disp, 2),
+                    "riskDisp": round(risk_disp, 2),
+                    "overPct": last_over_pct,
+                    "underPct": last_under_pct,
+                }
+            )
+
+        latest = series[-1]
+        prev = series[-2] if len(series) >= 2 else latest
+        payload = {
+            "updatedAt": datetime.now(timezone.utc).isoformat(),
+            "latest": {
+                **latest,
+                "label": classify_sentiment(latest["composite"]),
+                "compositeChange": round(latest["composite"] - prev["composite"], 1),
+                "vixChange": round(latest["vix"] - prev["vix"], 2),
+            },
+            "series": series,
+        }
+        (DATA_DIR / "sentiment.json").write_text(
+            json.dumps(payload, ensure_ascii=False), encoding="utf-8"
+        )
+        print(
+            f"[Sentiment] Saved {len(series)} days. Latest: {latest['composite']} "
+            f"({payload['latest']['label']}), VIX={latest['vix']}."
+        )
+        return payload
+    except Exception as exc:
+        print(f"  [WARN] Failed to build sentiment dataset: {exc}", file=sys.stderr)
+        return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch KOSPI/KOSDAQ/NASDAQ/DOW valuation data.")
     parser.add_argument("--limit", type=int, default=50, help="Top N stocks for KOSPI/KOSDAQ/NASDAQ (default: 50)")
@@ -833,6 +982,8 @@ def main() -> int:
     (DATA_DIR / "index.json").write_text(
         json.dumps(index_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+
+    build_sentiment_dataset(period=args.period)
 
     elapsed = time.time() - t0
     print(
