@@ -29,7 +29,19 @@ conda activate stock-fwd-per
    ```bash
    python -m http.server 8000
    ```
-   - 브라우저에서 `http://localhost:8000/web/` 접속
+   - 브라우저에서 `http://localhost:8000/` 접속
+
+## 무료 호스팅 배포 (GitHub Pages + 매일 자동 갱신)
+
+`.github/workflows/deploy.yml` 워크플로가 포함되어 있어 GitHub에 올리기만 하면 **무료 호스팅 + 평일 장 마감 후 자동 데이터 갱신(한국장 16:00 KST / 미국장 07:00 KST)**이 동작합니다.
+
+1. GitHub에서 새 저장소(Repository)를 생성하고 푸시합니다.
+   ```bash
+   git remote add origin https://github.com/<내계정>/<저장소명>.git
+   git push -u origin main
+   ```
+2. GitHub 저장소의 **Settings → Pages → Build and deployment → Source**를 **`GitHub Actions`**로 선택합니다.
+3. **Actions** 탭에서 배포가 완료되면 `https://<내계정>.github.io/<저장소명>/` 주소로 바로 접속할 수 있습니다. (수동 갱신은 Actions 탭의 `Run workflow` 버튼으로 언제든 실행 가능)
 
 ## 면책 조항
 본 프로젝트는 공개 시장 데이터를 기반으로 역사적 PER 밴드와 통계적 이격도를 시각화하는 정보 도구입니다. 투자 자문이나 매매 추천이 아니며, 모든 투자 판단의 책임은 본인에게 있습니다.
