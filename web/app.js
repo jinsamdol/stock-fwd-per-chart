@@ -8,6 +8,7 @@
     query: "",
     sort: "disparity_asc",
     fwdOnly: false,
+    bandMode: "PER", // "PER" | "PBR"
     selectedCode: null,
     currentDetail: null,
     range: "3Y",
@@ -26,8 +27,11 @@
 
   const $ = (id) => document.getElementById(id);
 
-  function fmtKRW(v) {
+  function fmtPrice(v, currency = "KRW") {
     if (v == null || Number.isNaN(v)) return "-";
+    if (currency === "USD") {
+      return `$${Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
     return `${Math.round(v).toLocaleString("ko-KR")}원`;
   }
 
@@ -36,8 +40,13 @@
     return `${Number(v).toFixed(digits)}${suffix}`;
   }
 
-  function fmtMarketCap(v) {
+  function fmtMarketCap(v, currency = "KRW") {
     if (!v) return "-";
+    if (currency === "USD") {
+      if (v >= 1e12) return `$${(v / 1e12).toFixed(2)}T`;
+      if (v >= 1e9) return `$${(v / 1e9).toFixed(1)}B`;
+      return `$${(v / 1e6).toFixed(0)}M`;
+    }
     const jo = v / 1e12;
     if (jo >= 1) return `${jo.toFixed(1)}조원`;
     return `${Math.round(v / 1e8).toLocaleString("ko-KR")}억원`;
@@ -56,6 +65,16 @@
     return { text: "산출 불가", cls: "disp-na" };
   }
 
+  function getActiveDisparity(stock) {
+    if (state.bandMode === "PBR") return stock.pbrDisparityPct;
+    return stock.primaryDisparityPct;
+  }
+
+  function getActiveStatus(stock) {
+    if (state.bandMode === "PBR") return stock.pbrStatus || "n/a";
+    return stock.status || "n/a";
+  }
+
   function initCharts() {
     const commonLayout = {
       background: { type: "solid", color: "#121826" },
@@ -72,9 +91,6 @@
       crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
       rightPriceScale: { borderColor: "#253047" },
       timeScale: { borderColor: "#253047", timeVisible: false },
-      localization: {
-        priceFormatter: (p) => `${Math.round(p).toLocaleString("ko-KR")}원`,
-      },
     });
 
     candleSeries = mainChart.addCandlestickSeries({
@@ -98,7 +114,7 @@
       lineWidth: 2,
       priceLineVisible: false,
       lastValueVisible: true,
-      title: "적정가(중앙PER)",
+      title: "적정가(중앙)",
     });
 
     lowerSeries = mainChart.addLineSeries({
@@ -132,7 +148,6 @@
       priceLineVisible: false,
     });
 
-    // Synchronize visible time range between main & sub chart
     mainChart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
       if (isSyncing || !range) return;
       isSyncing = true;
@@ -147,28 +162,30 @@
       isSyncing = false;
     });
 
-    // Hover legend updates
     mainChart.subscribeCrosshairMove((param) => {
       if (!param || !param.time || !state.currentDetail) return;
       const t = param.time;
+      const cur = state.currentDetail.meta.currency || "KRW";
       const c = param.seriesData.get(candleSeries);
-      const bandMap = state.currentDetail._bandMap;
+      const isPbr = state.bandMode === "PBR";
+      const bandMap = isPbr ? state.currentDetail._pbrBandMap : state.currentDetail._bandMap;
       const b = bandMap ? bandMap.get(t) : null;
+
       const parts = [`<span>${t}</span>`];
-      if (c) parts.push(`종가 <b>${fmtKRW(c.close)}</b>`);
-      if (b && b.fair) parts.push(`적정가 <b style="color:#f59e0b">${fmtKRW(b.fair)}</b>`);
-      if (b && b.per) parts.push(`PER <b>${b.per.toFixed(1)}x</b>`);
+      if (c) parts.push(`종가 <b>${fmtPrice(c.close, cur)}</b>`);
+      if (b && b.fair) parts.push(`${isPbr ? "PBR" : "PER"} 적정가 <b style="color:#f59e0b">${fmtPrice(b.fair, cur)}</b>`);
+      if (b && isPbr && b.pbr) parts.push(`PBR <b>${b.pbr.toFixed(2)}x</b>`);
+      if (b && !isPbr && b.per) parts.push(`PER <b>${b.per.toFixed(1)}x</b>`);
       if (b && b.disparity != null) {
         const col = b.disparity <= 0 ? "#10b981" : "#f43f5e";
         parts.push(`이격도 <b style="color:${col}">${fmtSignedPct(b.disparity)}</b>`);
       }
       $("mainLegend").innerHTML = parts.join(" &nbsp;·&nbsp; ");
       if (b && b.disparity != null) {
-        $("subLegend").textContent = `${t}  |  역사적 평균 PER 대비 이격도: ${fmtSignedPct(b.disparity)}`;
+        $("subLegend").textContent = `${t}  |  역사적 평균 ${isPbr ? "PBR" : "PER"} 대비 이격도: ${fmtSignedPct(b.disparity)}`;
       }
     });
 
-    // Responsive resize
     const resizeCharts = () => {
       const mw = $("mainChart").clientWidth;
       const sw = $("subChart").clientWidth;
@@ -190,15 +207,21 @@
       fairSeries.removePriceLine(fwdPriceLine);
       fwdPriceLine = null;
     }
+
+    const isPbr = state.bandMode === "PBR";
+    $("fwdToggleWrap").style.opacity = isPbr ? "0.45" : "1";
+    $("toggleFwdLine").disabled = isPbr;
+
     const proj = state.currentDetail && state.currentDetail.forwardProjection;
-    if ($("toggleFwdLine").checked && proj && proj.fair) {
+    const cur = (state.currentDetail && state.currentDetail.meta.currency) || "KRW";
+    if (!isPbr && $("toggleFwdLine").checked && proj && proj.fair) {
       fwdPriceLine = fairSeries.createPriceLine({
         price: proj.fair,
         color: "#38bdf8",
         lineWidth: 2,
         lineStyle: LightweightCharts.LineStyle.Dotted,
         axisLabelVisible: true,
-        title: `12M Fwd 적정가 (${fmtKRW(proj.fair)})`,
+        title: `12M Fwd 적정가 (${fmtPrice(proj.fair, cur)})`,
       });
     }
   }
@@ -232,25 +255,37 @@
   function getFilteredStocks() {
     const q = state.query.trim().toLowerCase();
     let list = state.stocks.filter((s) => {
-      if (state.market !== "ALL" && s.market !== state.market) return false;
+      const mkts = s.markets || [s.market];
+      if (state.market !== "ALL" && !mkts.includes(state.market)) return false;
       if (state.fwdOnly && s.fwdDisparityPct == null) return false;
-      if (q && !s.name.toLowerCase().includes(q) && !s.code.includes(q)) return false;
+      if (
+        q &&
+        !s.name.toLowerCase().includes(q) &&
+        !s.code.toLowerCase().includes(q) &&
+        !s.ticker.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
       return true;
     });
 
     const numOrInf = (v, asc = true) => (v == null ? (asc ? 1e9 : -1e9) : v);
+    const mktOrder = { KOSPI: 0, KOSDAQ: 1, NASDAQ: 2, DOW: 3 };
 
     list.sort((a, b) => {
       if (state.sort === "disparity_asc") {
-        return numOrInf(a.primaryDisparityPct, true) - numOrInf(b.primaryDisparityPct, true);
+        return numOrInf(getActiveDisparity(a), true) - numOrInf(getActiveDisparity(b), true);
       }
       if (state.sort === "disparity_desc") {
-        return numOrInf(b.primaryDisparityPct, false) - numOrInf(a.primaryDisparityPct, false);
+        return numOrInf(getActiveDisparity(b), false) - numOrInf(getActiveDisparity(a), false);
       }
       if (state.sort === "fwd_per_asc") {
         return numOrInf(a.forwardPer, true) - numOrInf(b.forwardPer, true);
       }
-      if (a.market !== b.market) return a.market === "KOSPI" ? -1 : 1;
+      if (state.sort === "pbr_asc") {
+        return numOrInf(a.pbr, true) - numOrInf(b.pbr, true);
+      }
+      if (a.market !== b.market) return (mktOrder[a.market] ?? 9) - (mktOrder[b.market] ?? 9);
       return a.rank - b.rank;
     });
 
@@ -267,22 +302,23 @@
 
     const html = list
       .map((s) => {
-        const st = statusInfo(s.status);
+        const disp = getActiveDisparity(s);
+        const st = statusInfo(getActiveStatus(s));
         const active = s.code === state.selectedCode ? "active" : "";
-        const basisShort = s.fwdDisparityPct != null ? "Fwd" : "TTM";
-        const dispText =
-          s.primaryDisparityPct != null ? `${fmtSignedPct(s.primaryDisparityPct)} (${basisShort})` : "N/A";
+        const basisShort = state.bandMode === "PBR" ? "PBR" : s.fwdDisparityPct != null ? "Fwd" : "TTM";
+        const dispText = disp != null ? `${fmtSignedPct(disp)} (${basisShort})` : "N/A";
+        const mktLabel = (s.markets || [s.market]).join("/");
         return `
           <div class="stock-item ${active}" data-code="${s.code}" role="option" aria-selected="${Boolean(active)}">
             <div class="item-left">
               <div class="item-name">${s.name}</div>
               <div class="item-meta">
                 <span>${s.code}</span>
-                <span>${s.market} #${s.rank}</span>
+                <span>${mktLabel} #${s.rank}</span>
               </div>
             </div>
             <div class="item-right">
-              <div class="item-price">${fmtKRW(s.price)}</div>
+              <div class="item-price">${fmtPrice(s.price, s.currency)}</div>
               <span class="disp-badge ${st.cls}">${dispText}</span>
             </div>
           </div>
@@ -297,53 +333,119 @@
   }
 
   function renderHeaderAndKpis(meta) {
-    const st = statusInfo(meta.status);
+    const cur = meta.currency || "KRW";
+    const isPbr = state.bandMode === "PBR";
+    const activeDisp = isPbr ? meta.pbrDisparityPct : meta.primaryDisparityPct;
+    const activeSt = isPbr ? meta.pbrStatus : meta.status;
+    const st = statusInfo(activeSt);
+
     $("stockName").textContent = meta.name;
     $("stockCode").textContent = meta.ticker;
-    $("stockMarket").textContent = `${meta.market} 시총 #${meta.rank}`;
+    $("stockMarket").textContent = `${(meta.markets || [meta.market]).join(" · ")} #${meta.rank}`;
     $("stockStatus").textContent = st.text;
     $("stockStatus").className = `status-pill ${st.cls}`;
-    $("stockSubMeta").textContent = `섹터: ${meta.sector}  ·  시가총액: ${fmtMarketCap(meta.marketCap)}  ·  기준일: ${meta.lastDate}`;
+    $("stockSubMeta").textContent = `섹터: ${meta.sector}  ·  시가총액: ${fmtMarketCap(meta.marketCap, cur)}  ·  기준일: ${meta.lastDate}`;
 
-    $("stockPrice").textContent = fmtKRW(meta.price);
+    $("stockPrice").textContent = fmtPrice(meta.price, cur);
     const chEl = $("stockChange");
     chEl.textContent = `전일대비 ${fmtSignedPct(meta.changePct)}`;
     chEl.className = `price-change ${meta.changePct >= 0 ? "up" : "down"}`;
 
-    $("kpiBasis").textContent = meta.metricBasis;
+    $("kpiBasis").textContent = isPbr ? "PBR 밴드" : meta.metricBasis;
     const dispEl = $("kpiDisparity");
-    dispEl.textContent = fmtSignedPct(meta.primaryDisparityPct);
+    dispEl.textContent = fmtSignedPct(activeDisp);
     dispEl.style.color =
-      meta.status === "undervalued"
+      activeSt === "undervalued"
         ? "var(--under)"
-        : meta.status === "overvalued"
+        : activeSt === "overvalued"
         ? "var(--over)"
         : "var(--text)";
     $("kpiDisparitySub").textContent =
-      meta.primaryDisparityPct != null
-        ? meta.primaryDisparityPct < 0
-          ? `적정주가 대비 ${Math.abs(meta.primaryDisparityPct).toFixed(1)}% 할인`
-          : `적정주가 대비 ${meta.primaryDisparityPct.toFixed(1)}% 할증`
-        : "EPS 적자 또는 데이터 부족";
+      activeDisp != null
+        ? activeDisp < 0
+          ? `적정주가 대비 ${Math.abs(activeDisp).toFixed(1)}% 할인`
+          : `적정주가 대비 ${activeDisp.toFixed(1)}% 할증`
+        : "재무 데이터 부족";
 
     $("kpiFwdPer").textContent = meta.forwardPer ? `${fmtNum(meta.forwardPer, "x")}` : "미제공";
     $("kpiFwdFair").textContent = meta.fwdFairPrice
-      ? `적정가 ${fmtKRW(meta.fwdFairPrice)} (${fmtSignedPct(meta.fwdDisparityPct)})`
+      ? `적정가 ${fmtPrice(meta.fwdFairPrice, cur)} (${fmtSignedPct(meta.fwdDisparityPct)})`
       : "12M Forward 추정치 없음";
 
     $("kpiTtmPer").textContent = meta.trailingPer ? `${fmtNum(meta.trailingPer, "x")}` : "-";
     $("kpiTtmFair").textContent = meta.fairPrice
-      ? `적정가 ${fmtKRW(meta.fairPrice)} (${fmtSignedPct(meta.disparityPct)})`
+      ? `적정가 ${fmtPrice(meta.fairPrice, cur)} (${fmtSignedPct(meta.disparityPct)})`
       : "-";
 
-    $("kpiBand").textContent = meta.avgPer
-      ? `${fmtNum(meta.lowPer, "x")} · ${fmtNum(meta.avgPer, "x")} · ${fmtNum(meta.highPer, "x")}`
-      : "-";
-    $("kpiPercentile").textContent =
-      meta.perPercentile != null ? `역사적 PER 하위 ${meta.perPercentile.toFixed(0)}% 위치` : "백분위 산출 불가";
+    if (isPbr) {
+      $("kpiBandLabel").textContent = "3년 PBR 밴드 (하단 · 중앙 · 상단)";
+      $("kpiBand").textContent = meta.avgPbr
+        ? `${fmtNum(meta.lowPbr, "x", 2)} · ${fmtNum(meta.avgPbr, "x", 2)} · ${fmtNum(meta.highPbr, "x", 2)}`
+        : "-";
+      $("kpiPercentile").textContent =
+        meta.pbrPercentile != null ? `역사적 PBR 하위 ${meta.pbrPercentile.toFixed(0)}% 위치` : "백분위 산출 불가";
+    } else {
+      $("kpiBandLabel").textContent = "3년 PER 밴드 (하단 · 중앙 · 상단)";
+      $("kpiBand").textContent = meta.avgPer
+        ? `${fmtNum(meta.lowPer, "x")} · ${fmtNum(meta.avgPer, "x")} · ${fmtNum(meta.highPer, "x")}`
+        : "-";
+      $("kpiPercentile").textContent =
+        meta.perPercentile != null ? `역사적 PER 하위 ${meta.perPercentile.toFixed(0)}% 위치` : "백분위 산출 불가";
+    }
 
-    $("kpiPbrRoe").textContent = `${fmtNum(meta.pbr, "x", 2)} / ${fmtNum(meta.roe, "%", 1)}`;
-    $("kpiEps").textContent = `TTM EPS ${fmtKRW(meta.trailingEps)} · Fwd EPS ${fmtKRW(meta.forwardEps)}`;
+    $("kpiPbrRoe").textContent = `${fmtNum(meta.pbr, "x", 2)} / ROE ${fmtNum(meta.roe, "%", 1)}`;
+    $("kpiPbrFair").textContent = meta.pbrFairPrice
+      ? `PBR 적정가 ${fmtPrice(meta.pbrFairPrice, cur)} (${fmtSignedPct(meta.pbrDisparityPct)})`
+      : `BPS ${fmtPrice(meta.bps, cur)}`;
+  }
+
+  function renderChartSeries() {
+    if (!state.currentDetail) return;
+    const detail = state.currentDetail;
+    const cur = detail.meta.currency || "KRW";
+    const isPbr = state.bandMode === "PBR";
+    const activeBands = isPbr ? detail.pbrBands || [] : detail.bands || [];
+
+    mainChart.applyOptions({
+      localization: {
+        priceFormatter: (p) => fmtPrice(p, cur),
+      },
+    });
+
+    $("mainChartTitle").textContent = isPbr
+      ? "주가 캔들 & PBR 밸류에이션 밴드"
+      : "주가 캔들 & PER 밸류에이션 밴드";
+    $("subChartTitle").textContent = isPbr
+      ? "PBR 가치 이격도 시계열 (%) — 0% 미만: 역사적 평균 PBR 대비 저평가 구간"
+      : "PER 가치 이격도 시계열 (%) — 0% 미만: 역사적 평균 PER 대비 저평가 구간";
+
+    candleSeries.setData(detail.candles);
+    fairSeries.setData(activeBands.filter((b) => b.fair != null).map((b) => ({ time: b.time, value: b.fair })));
+    upperSeries.setData(activeBands.filter((b) => b.upper != null).map((b) => ({ time: b.time, value: b.upper })));
+    lowerSeries.setData(activeBands.filter((b) => b.lower != null).map((b) => ({ time: b.time, value: b.lower })));
+    disparitySeries.setData(
+      activeBands.filter((b) => b.disparity != null).map((b) => ({ time: b.time, value: b.disparity }))
+    );
+
+    applyVisibility();
+    applyTimeRange(state.range);
+
+    const lastBand = activeBands[activeBands.length - 1];
+    $("subLegend").textContent =
+      lastBand && lastBand.disparity != null
+        ? `최근(${lastBand.time}) ${isPbr ? "PBR" : "TTM PER"} 이격도: ${fmtSignedPct(lastBand.disparity)}`
+        : `${isPbr ? "PBR" : "PER"} 이격도 시계열 데이터 없음`;
+  }
+
+  function setBandMode(mode) {
+    state.bandMode = mode;
+    $("modePerBtn").classList.toggle("active", mode === "PER");
+    $("modePbrBtn").classList.toggle("active", mode === "PBR");
+    renderStockList();
+    if (state.currentDetail) {
+      renderHeaderAndKpis(state.currentDetail.meta);
+      renderChartSeries();
+    }
   }
 
   async function selectStock(code) {
@@ -355,29 +457,14 @@
       const resp = await fetch(`../data/stocks/${code}.json`);
       if (!resp.ok) return;
       detail = await resp.json();
-      detail._bandMap = new Map(detail.bands.map((b) => [b.time, b]));
+      detail._bandMap = new Map((detail.bands || []).map((b) => [b.time, b]));
+      detail._pbrBandMap = new Map((detail.pbrBands || []).map((b) => [b.time, b]));
       state.cache.set(code, detail);
     }
     state.currentDetail = detail;
 
     renderHeaderAndKpis(detail.meta);
-
-    candleSeries.setData(detail.candles);
-    fairSeries.setData(detail.bands.filter((b) => b.fair != null).map((b) => ({ time: b.time, value: b.fair })));
-    upperSeries.setData(detail.bands.filter((b) => b.upper != null).map((b) => ({ time: b.time, value: b.upper })));
-    lowerSeries.setData(detail.bands.filter((b) => b.lower != null).map((b) => ({ time: b.time, value: b.lower })));
-    disparitySeries.setData(
-      detail.bands.filter((b) => b.disparity != null).map((b) => ({ time: b.time, value: b.disparity }))
-    );
-
-    applyVisibility();
-    applyTimeRange(state.range);
-
-    const lastBand = detail.bands[detail.bands.length - 1];
-    $("subLegend").textContent =
-      lastBand && lastBand.disparity != null
-        ? `최근(${lastBand.time}) TTM 이격도: ${fmtSignedPct(lastBand.disparity)}`
-        : "이격도 시계열 데이터 없음";
+    renderChartSeries();
   }
 
   function bindEvents() {
@@ -404,6 +491,9 @@
       renderStockList();
     });
 
+    $("modePerBtn").addEventListener("click", () => setBandMode("PER"));
+    $("modePbrBtn").addEventListener("click", () => setBandMode("PBR"));
+
     document.querySelectorAll(".range-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyTimeRange(btn.dataset.range));
     });
@@ -424,8 +514,9 @@
       state.index = index;
       state.stocks = index.stocks || [];
 
+      const c = index.counts;
       $("summaryStats").textContent =
-        `KOSPI ${index.counts.KOSPI} · KOSDAQ ${index.counts.KOSDAQ} (12M Fwd PER 보유: ${index.counts.withForwardPer}종목)`;
+        `KOSPI ${c.KOSPI} · KOSDAQ ${c.KOSDAQ} · NASDAQ ${c.NASDAQ || 0} · DOW ${c.DOW || 0} (총 ${c.total}종목)`;
       $("updatedAt").textContent = `업데이트: ${new Date(index.updatedAt).toLocaleString("ko-KR")}`;
 
       renderStockList();

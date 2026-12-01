@@ -111,8 +111,8 @@ body {
 
 .market-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
 }
 
 .tab-btn {
@@ -120,8 +120,8 @@ body {
   color: var(--muted);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 6px 8px;
-  font-size: 0.8rem;
+  padding: 6px 4px;
+  font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
   transition: 0.15s;
@@ -377,6 +377,43 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.mode-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.mode-btn:hover {
+  color: var(--text);
+}
+
+.mode-btn.active {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--fair);
 }
 
 .range-group {

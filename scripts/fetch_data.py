@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-KOSPI Top 50 & KOSDAQ Top 50 Valuation Data Collector.
+Global Valuation Data Collector (KOSPI 50, KOSDAQ 50, NASDAQ 50, DOW 30).
 
-Fetches market cap top 50 stocks from KOSPI and KOSDAQ, downloads 3-year daily
-OHLCV prices and fundamental EPS/PER metrics via yfinance, computes historical
-PER valuation bands and valuation disparity (%), and writes static JSON files
-for the web MVP.
+Fetches top stocks across Korean and US markets, downloads 3-year daily OHLCV
+prices and fundamental EPS/BPS/PER/PBR metrics via yfinance, computes historical
+PER and PBR valuation bands + valuation disparity (%), and writes static JSON
+files for the web MVP.
 """
 
 from __future__ import annotations
@@ -38,6 +38,94 @@ HEADERS = {
     )
 }
 
+# Dow Jones Industrial Average 30 constituents
+DOW_30: list[tuple[str, str]] = [
+    ("AAPL", "Apple"),
+    ("AMGN", "Amgen"),
+    ("AMZN", "Amazon"),
+    ("AXP", "American Express"),
+    ("BA", "Boeing"),
+    ("CAT", "Caterpillar"),
+    ("CRM", "Salesforce"),
+    ("CSCO", "Cisco Systems"),
+    ("CVX", "Chevron"),
+    ("DIS", "Walt Disney"),
+    ("GS", "Goldman Sachs"),
+    ("HD", "Home Depot"),
+    ("HON", "Honeywell"),
+    ("IBM", "IBM"),
+    ("JNJ", "Johnson & Johnson"),
+    ("JPM", "JPMorgan Chase"),
+    ("KO", "Coca-Cola"),
+    ("MCD", "McDonald's"),
+    ("MMM", "3M"),
+    ("MRK", "Merck & Co."),
+    ("MSFT", "Microsoft"),
+    ("NKE", "Nike"),
+    ("NVDA", "NVIDIA"),
+    ("PG", "Procter & Gamble"),
+    ("SHW", "Sherwin-Williams"),
+    ("TRV", "Travelers"),
+    ("UNH", "UnitedHealth"),
+    ("V", "Visa"),
+    ("VZ", "Verizon"),
+    ("WMT", "Walmart"),
+]
+
+# Top 50 NASDAQ-100 mega/large-cap leaders
+NASDAQ_50: list[tuple[str, str]] = [
+    ("NVDA", "NVIDIA"),
+    ("AAPL", "Apple"),
+    ("MSFT", "Microsoft"),
+    ("AMZN", "Amazon"),
+    ("GOOGL", "Alphabet"),
+    ("META", "Meta Platforms"),
+    ("AVGO", "Broadcom"),
+    ("TSLA", "Tesla"),
+    ("COST", "Costco"),
+    ("NFLX", "Netflix"),
+    ("ASML", "ASML Holding"),
+    ("AMD", "AMD"),
+    ("PEP", "PepsiCo"),
+    ("LIN", "Linde"),
+    ("CSCO", "Cisco Systems"),
+    ("TMUS", "T-Mobile US"),
+    ("ADBE", "Adobe"),
+    ("QCOM", "Qualcomm"),
+    ("TXN", "Texas Instruments"),
+    ("INTU", "Intuit"),
+    ("AMGN", "Amgen"),
+    ("ISRG", "Intuitive Surgical"),
+    ("AMAT", "Applied Materials"),
+    ("BKNG", "Booking Holdings"),
+    ("HON", "Honeywell"),
+    ("VRTX", "Vertex Pharma"),
+    ("PANW", "Palo Alto Networks"),
+    ("ADP", "ADP"),
+    ("GILD", "Gilead Sciences"),
+    ("MU", "Micron Technology"),
+    ("ADI", "Analog Devices"),
+    ("LRCX", "Lam Research"),
+    ("KLAC", "KLA Corp"),
+    ("MELI", "MercadoLibre"),
+    ("SNPS", "Synopsys"),
+    ("CDNS", "Cadence Design"),
+    ("CRWD", "CrowdStrike"),
+    ("MAR", "Marriott Intl"),
+    ("PYPL", "PayPal"),
+    ("ORLY", "O'Reilly Auto"),
+    ("CTAS", "Cintas"),
+    ("CSX", "CSX Corp"),
+    ("REGN", "Regeneron"),
+    ("MRVL", "Marvell Tech"),
+    ("FTNT", "Fortinet"),
+    ("NXPI", "NXP Semi"),
+    ("ABNB", "Airbnb"),
+    ("PDD", "PDD Holdings"),
+    ("PLTR", "Palantir"),
+    ("APP", "AppLovin"),
+]
+
 
 def safe_float(val: Any) -> float | None:
     """Convert a value to a finite float or return None."""
@@ -61,7 +149,7 @@ def safe_float(val: Any) -> float | None:
     return num
 
 
-def fetch_top_market_cap(market: str, limit: int = 50) -> list[dict[str, Any]]:
+def fetch_kr_top_market_cap(market: str, limit: int = 50) -> list[dict[str, Any]]:
     """Fetch top market-cap ordinary stocks from Naver Stock JSON API (KOSPI or KOSDAQ)."""
     stocks: list[dict[str, Any]] = []
     seen_codes: set[str] = set()
@@ -78,7 +166,6 @@ def fetch_top_market_cap(market: str, limit: int = 50) -> list[dict[str, Any]]:
             continue
         if code in seen_codes:
             continue
-        # Skip preferred shares so we capture distinct companies
         if re.search(r"우[A-Z0-9]*$", name) and not code.endswith("0"):
             continue
 
@@ -93,12 +180,12 @@ def fetch_top_market_cap(market: str, limit: int = 50) -> list[dict[str, Any]]:
                 "ticker": f"{code}.KS" if market == "KOSPI" else f"{code}.KQ",
                 "name": name,
                 "market": market,
+                "markets": [market],
+                "currency": "KRW",
                 "rank": len(stocks) + 1,
-                "naverPrice": price,
-                "naverChangePct": change_pct,
-                "marketCapKRW": int(mcap_100m * 1e8) if mcap_100m else None,
-                "naverPer": None,
-                "naverRoe": None,
+                "fallbackPrice": price,
+                "fallbackChangePct": change_pct,
+                "fallbackMarketCap": int(mcap_100m * 1e8) if mcap_100m else None,
             }
         )
         if len(stocks) >= limit:
@@ -107,22 +194,57 @@ def fetch_top_market_cap(market: str, limit: int = 50) -> list[dict[str, Any]]:
     return stocks
 
 
+def build_us_universe(nasdaq_limit: int = 50) -> list[dict[str, Any]]:
+    """Build deduplicated NASDAQ + DOW stock universe with multi-market membership."""
+    by_code: dict[str, dict[str, Any]] = {}
+
+    for idx, (sym, name) in enumerate(NASDAQ_50[:nasdaq_limit], start=1):
+        by_code[sym] = {
+            "code": sym,
+            "ticker": sym,
+            "name": name,
+            "market": "NASDAQ",
+            "markets": ["NASDAQ"],
+            "currency": "USD",
+            "rank": idx,
+            "fallbackPrice": None,
+            "fallbackChangePct": None,
+            "fallbackMarketCap": None,
+        }
+
+    for idx, (sym, name) in enumerate(DOW_30, start=1):
+        if sym in by_code:
+            by_code[sym]["markets"].append("DOW")
+        else:
+            by_code[sym] = {
+                "code": sym,
+                "ticker": sym,
+                "name": name,
+                "market": "DOW",
+                "markets": ["DOW"],
+                "currency": "USD",
+                "rank": idx,
+                "fallbackPrice": None,
+                "fallbackChangePct": None,
+                "fallbackMarketCap": None,
+            }
+
+    return list(by_code.values())
+
+
+def _get_row(df: pd.DataFrame | None, candidates: list[str]) -> pd.Series | None:
+    if df is None or df.empty:
+        return None
+    for key in candidates:
+        if key in df.index:
+            return df.loc[key]
+    return None
+
+
 def extract_eps_series(ticker_obj: yf.Ticker, info: dict[str, Any]) -> pd.Series:
-    """
-    Build a time-indexed historical TTM EPS series from quarterly & annual
-    income statements. Falls back to trailingEps if statements are sparse.
-    """
+    """Build a time-indexed historical TTM EPS series from quarterly & annual statements."""
     points: dict[pd.Timestamp, float] = {}
 
-    def _get_row(df: pd.DataFrame, candidates: list[str]) -> pd.Series | None:
-        if df is None or df.empty:
-            return None
-        for key in candidates:
-            if key in df.index:
-                return df.loc[key]
-        return None
-
-    # 1. Annual EPS (gives 3-4 years of history)
     try:
         annual = ticker_obj.income_stmt
         if annual is not None and not annual.empty:
@@ -144,7 +266,6 @@ def extract_eps_series(ticker_obj: yf.Ticker, info: dict[str, Any]) -> pd.Series
     except Exception:
         pass
 
-    # 2. Quarterly EPS -> rolling 4-quarter TTM EPS (more granular recent curve)
     try:
         q_stmt = ticker_obj.quarterly_income_stmt
         if q_stmt is not None and not q_stmt.empty:
@@ -174,7 +295,6 @@ def extract_eps_series(ticker_obj: yf.Ticker, info: dict[str, Any]) -> pd.Series
     except Exception:
         pass
 
-    # 3. Anchor latest trailingEps from info if available
     trailing_eps = safe_float(info.get("trailingEps"))
     if trailing_eps is not None:
         points[pd.Timestamp.now().normalize()] = trailing_eps
@@ -183,8 +303,45 @@ def extract_eps_series(ticker_obj: yf.Ticker, info: dict[str, Any]) -> pd.Series
         return pd.Series(dtype=float)
 
     series = pd.Series(points).sort_index()
-    series = series[~series.index.duplicated(keep="last")]
-    return series
+    return series[~series.index.duplicated(keep="last")]
+
+
+def extract_bps_series(ticker_obj: yf.Ticker, info: dict[str, Any]) -> pd.Series:
+    """Build a time-indexed historical BPS (Book Value Per Share) series from balance sheets."""
+    points: dict[pd.Timestamp, float] = {}
+    equity_keys = [
+        "Common Stock Equity",
+        "Stockholders Equity",
+        "Total Equity Gross Minority Interest",
+    ]
+    share_keys = ["Ordinary Shares Number", "Share Issued"]
+
+    for attr in ("balance_sheet", "quarterly_balance_sheet"):
+        try:
+            bs = getattr(ticker_obj, attr, None)
+            if bs is None or bs.empty:
+                continue
+            eq_row = _get_row(bs, equity_keys)
+            sh_row = _get_row(bs, share_keys)
+            if eq_row is None or sh_row is None:
+                continue
+            for dt in eq_row.index:
+                e_v = safe_float(eq_row.get(dt))
+                s_v = safe_float(sh_row.get(dt))
+                if e_v is not None and s_v and s_v > 0:
+                    points[pd.Timestamp(dt).tz_localize(None)] = e_v / s_v
+        except Exception:
+            pass
+
+    book_val = safe_float(info.get("bookValue"))
+    if book_val is not None and book_val > 0:
+        points[pd.Timestamp.now().normalize()] = book_val
+
+    if not points:
+        return pd.Series(dtype=float)
+
+    series = pd.Series(points).sort_index()
+    return series[~series.index.duplicated(keep="last")]
 
 
 def classify_status(disparity: float | None) -> str:
@@ -197,8 +354,44 @@ def classify_status(disparity: float | None) -> str:
     return "fair"
 
 
+def compute_multiple_bands(
+    closes: pd.Series,
+    fundamental_points: pd.Series,
+    min_mult: float,
+    max_mult: float,
+    current_mult_fallback: float | None,
+) -> tuple[pd.Series, pd.Series, float | None, float | None, float | None]:
+    """Interpolate fundamental per-share metric onto trading days & compute median/20%/80% multiples."""
+    daily_fund = pd.Series(index=closes.index, dtype=float)
+    if not fundamental_points.empty:
+        combined_idx = closes.index.union(fundamental_points.index).sort_values()
+        reindexed = fundamental_points.reindex(combined_idx).interpolate(method="time").bfill().ffill()
+        daily_fund = reindexed.reindex(closes.index)
+
+    daily_mult = pd.Series(index=closes.index, dtype=float)
+    valid_mask = (daily_fund > 0) & (closes > 0)
+    raw_mult = closes.loc[valid_mask] / daily_fund.loc[valid_mask]
+    reasonable = raw_mult[(raw_mult > min_mult) & (raw_mult < max_mult)]
+    daily_mult.loc[reasonable.index] = reasonable
+
+    avg_m = low_m = high_m = None
+    if len(reasonable) >= 20:
+        avg_m = float(np.median(reasonable))
+        low_m = float(np.percentile(reasonable, 20))
+        high_m = float(np.percentile(reasonable, 80))
+        if high_m - low_m < avg_m * 0.12:
+            low_m = avg_m * 0.85
+            high_m = avg_m * 1.15
+    elif current_mult_fallback and min_mult < current_mult_fallback < max_mult:
+        avg_m = float(current_mult_fallback)
+        low_m = avg_m * 0.8
+        high_m = avg_m * 1.2
+
+    return daily_fund, daily_mult, avg_m, low_m, high_m
+
+
 def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] | None:
-    """Download price history & fundamentals for one stock and compute valuation bands."""
+    """Download price history & fundamentals for one stock and compute PER + PBR bands."""
     ticker_str = stock["ticker"]
     code = stock["code"]
 
@@ -221,22 +414,22 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
         change_pct = (
             ((latest_close - prev_close) / prev_close) * 100.0
             if prev_close > 0
-            else (stock.get("naverChangePct") or 0.0)
+            else (stock.get("fallbackChangePct") or 0.0)
         )
 
-        # Fundamentals
+        # Fundamentals (PER / EPS)
         trailing_eps = safe_float(info.get("trailingEps"))
         forward_eps = safe_float(info.get("forwardEps"))
-        trailing_per = safe_float(info.get("trailingPE")) or stock.get("naverPer")
+        trailing_per = safe_float(info.get("trailingPE"))
         forward_per = safe_float(info.get("forwardPE"))
+
+        # Fundamentals (PBR / BPS / ROE)
         pbr = safe_float(info.get("priceToBook"))
+        bps = safe_float(info.get("bookValue"))
         roe = safe_float(info.get("returnOnEquity"))
         if roe is not None:
             roe = round(roe * 100.0, 2)
-        else:
-            roe = stock.get("naverRoe")
 
-        # Derive missing EPS/PER consistently
         if trailing_eps is None and trailing_per and trailing_per > 0:
             trailing_eps = latest_close / trailing_per
         if trailing_per is None and trailing_eps and trailing_eps > 0:
@@ -245,13 +438,15 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
             forward_eps = latest_close / forward_per
         if forward_per is None and forward_eps and forward_eps > 0:
             forward_per = latest_close / forward_eps
+        if bps is None and pbr and pbr > 0:
+            bps = latest_close / pbr
+        if pbr is None and bps and bps > 0:
+            pbr = latest_close / bps
 
-        # Build daily EPS curve by interpolating historical EPS points onto trading days
+        # 1. PER Bands
         eps_points = extract_eps_series(tk, info)
         if eps_points.empty and trailing_eps is not None:
             eps_points = pd.Series({hist.index[-1]: trailing_eps})
-
-        # Fallback: populate trailing_eps / trailing_per from latest extracted statement EPS
         if trailing_eps is None and not eps_points.empty:
             latest_stmt_eps = safe_float(eps_points.iloc[-1])
             if latest_stmt_eps is not None:
@@ -259,44 +454,41 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
                 if trailing_per is None and trailing_eps > 0:
                     trailing_per = latest_close / trailing_eps
 
-        daily_eps = pd.Series(index=hist.index, dtype=float)
-        if not eps_points.empty:
-            combined_idx = hist.index.union(eps_points.index).sort_values()
-            reindexed = eps_points.reindex(combined_idx).interpolate(method="time").bfill().ffill()
-            daily_eps = reindexed.reindex(hist.index)
+        daily_eps, daily_per, avg_per, low_per, high_per = compute_multiple_bands(
+            hist["Close"], eps_points, 1.0, 150.0, trailing_per
+        )
 
-        # Compute daily PER where EPS > 0 and filter extreme outliers
-        daily_per = pd.Series(index=hist.index, dtype=float)
-        valid_mask = (daily_eps > 0) & (hist["Close"] > 0)
-        raw_per = hist.loc[valid_mask, "Close"] / daily_eps.loc[valid_mask]
-        reasonable_per = raw_per[(raw_per > 1.0) & (raw_per < 150.0)]
-        daily_per.loc[reasonable_per.index] = reasonable_per
-
-        avg_per = None
-        low_per = None
-        high_per = None
         per_percentile = None
-
-        if len(reasonable_per) >= 20:
-            avg_per = float(np.median(reasonable_per))
-            low_per = float(np.percentile(reasonable_per, 20))
-            high_per = float(np.percentile(reasonable_per, 80))
-            # Ensure a clean band spread even if EPS was flat
-            if high_per - low_per < avg_per * 0.12:
-                low_per = avg_per * 0.85
-                high_per = avg_per * 1.15
-
+        valid_per = daily_per.dropna()
+        if len(valid_per) >= 20:
             ref_per_now = forward_per if (forward_per and 0 < forward_per < 200) else trailing_per
             if ref_per_now is not None:
-                per_percentile = round(float((reasonable_per <= ref_per_now).mean() * 100.0), 1)
-        elif trailing_per and 1.0 < trailing_per < 150.0:
-            avg_per = float(trailing_per)
-            low_per = avg_per * 0.8
-            high_per = avg_per * 1.2
+                per_percentile = round(float((valid_per <= ref_per_now).mean() * 100.0), 1)
 
-        # Build candle & band arrays
+        # 2. PBR Bands
+        bps_points = extract_bps_series(tk, info)
+        if bps_points.empty and bps is not None and bps > 0:
+            bps_points = pd.Series({hist.index[-1]: bps})
+        if bps is None and not bps_points.empty:
+            latest_stmt_bps = safe_float(bps_points.iloc[-1])
+            if latest_stmt_bps is not None and latest_stmt_bps > 0:
+                bps = latest_stmt_bps
+                if pbr is None:
+                    pbr = latest_close / bps
+
+        daily_bps, daily_pbr, avg_pbr, low_pbr, high_pbr = compute_multiple_bands(
+            hist["Close"], bps_points, 0.1, 60.0, pbr
+        )
+
+        pbr_percentile = None
+        valid_pbr = daily_pbr.dropna()
+        if len(valid_pbr) >= 20 and pbr is not None:
+            pbr_percentile = round(float((valid_pbr <= pbr).mean() * 100.0), 1)
+
+        # Build time-series arrays
         candles: list[dict[str, Any]] = []
         bands: list[dict[str, Any]] = []
+        pbr_bands: list[dict[str, Any]] = []
 
         for dt, row in hist.iterrows():
             t_str = dt.strftime("%Y-%m-%d")
@@ -311,7 +503,6 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
 
             eps_val = safe_float(daily_eps.loc[dt]) if dt in daily_eps.index else None
             per_val = safe_float(daily_per.loc[dt]) if dt in daily_per.index else None
-
             if avg_per and eps_val and eps_val > 0:
                 fair = round(eps_val * avg_per, 2)
                 upper = round(eps_val * high_per, 2) if high_per else None
@@ -329,27 +520,41 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
                     }
                 )
 
-        # Latest TTM & 12M Forward valuation metrics
+            bps_val = safe_float(daily_bps.loc[dt]) if dt in daily_bps.index else None
+            pbr_val = safe_float(daily_pbr.loc[dt]) if dt in daily_pbr.index else None
+            if avg_pbr and bps_val and bps_val > 0:
+                pfair = round(bps_val * avg_pbr, 2)
+                pupper = round(bps_val * high_pbr, 2) if high_pbr else None
+                plower = round(bps_val * low_pbr, 2) if low_pbr else None
+                pdisp = round(((c - pfair) / pfair) * 100.0, 2) if pfair > 0 else None
+                pbr_bands.append(
+                    {
+                        "time": t_str,
+                        "fair": pfair,
+                        "upper": pupper,
+                        "lower": plower,
+                        "bps": round(bps_val, 2),
+                        "pbr": round(pbr_val, 2) if pbr_val else None,
+                        "disparity": pdisp,
+                    }
+                )
+
+        # Latest summary valuation metrics
         ttm_fair = round(trailing_eps * avg_per, 2) if (trailing_eps and trailing_eps > 0 and avg_per) else None
-        ttm_disp = (
-            round(((latest_close - ttm_fair) / ttm_fair) * 100.0, 2)
-            if (ttm_fair and ttm_fair > 0)
-            else None
-        )
+        ttm_disp = round(((latest_close - ttm_fair) / ttm_fair) * 100.0, 2) if (ttm_fair and ttm_fair > 0) else None
 
         fwd_fair = round(forward_eps * avg_per, 2) if (forward_eps and forward_eps > 0 and avg_per) else None
         fwd_upper = round(forward_eps * high_per, 2) if (forward_eps and forward_eps > 0 and high_per) else None
         fwd_lower = round(forward_eps * low_per, 2) if (forward_eps and forward_eps > 0 and low_per) else None
-        fwd_disp = (
-            round(((latest_close - fwd_fair) / fwd_fair) * 100.0, 2)
-            if (fwd_fair and fwd_fair > 0)
-            else None
-        )
+        fwd_disp = round(((latest_close - fwd_fair) / fwd_fair) * 100.0, 2) if (fwd_fair and fwd_fair > 0) else None
+
+        pbr_fair = round(bps * avg_pbr, 2) if (bps and bps > 0 and avg_pbr) else None
+        pbr_disp = round(((latest_close - pbr_fair) / pbr_fair) * 100.0, 2) if (pbr_fair and pbr_fair > 0) else None
 
         primary_disp = fwd_disp if fwd_disp is not None else ttm_disp
         metric_basis = "12M Forward PER" if fwd_disp is not None else ("TTM PER" if ttm_disp is not None else "N/A")
 
-        market_cap = safe_float(info.get("marketCap")) or stock.get("marketCapKRW")
+        market_cap = safe_float(info.get("marketCap")) or stock.get("fallbackMarketCap")
         sector = info.get("sector") or info.get("industry") or "기타"
 
         meta = {
@@ -357,6 +562,8 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
             "ticker": ticker_str,
             "name": stock["name"],
             "market": stock["market"],
+            "markets": stock["markets"],
+            "currency": stock["currency"],
             "rank": stock["rank"],
             "sector": sector,
             "price": round(latest_close, 2),
@@ -367,6 +574,7 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
             "trailingEps": round(trailing_eps, 2) if trailing_eps else None,
             "forwardEps": round(forward_eps, 2) if forward_eps else None,
             "pbr": round(pbr, 2) if pbr else None,
+            "bps": round(bps, 2) if bps else None,
             "roe": round(roe, 2) if roe is not None else None,
             "avgPer": round(avg_per, 2) if avg_per else None,
             "lowPer": round(low_per, 2) if low_per else None,
@@ -379,6 +587,13 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
             "metricBasis": metric_basis,
             "perPercentile": per_percentile,
             "status": classify_status(primary_disp),
+            "avgPbr": round(avg_pbr, 2) if avg_pbr else None,
+            "lowPbr": round(low_pbr, 2) if low_pbr else None,
+            "highPbr": round(high_pbr, 2) if high_pbr else None,
+            "pbrFairPrice": pbr_fair,
+            "pbrDisparityPct": pbr_disp,
+            "pbrPercentile": pbr_percentile,
+            "pbrStatus": classify_status(pbr_disp),
             "lastDate": candles[-1]["time"],
         }
 
@@ -386,6 +601,7 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
             "meta": meta,
             "candles": candles,
             "bands": bands,
+            "pbrBands": pbr_bands,
             "forwardProjection": (
                 {
                     "fair": fwd_fair,
@@ -407,27 +623,31 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch KOSPI/KOSDAQ Top 50 valuation data.")
-    parser.add_argument("--limit", type=int, default=50, help="Top N stocks per market (default: 50)")
+    parser = argparse.ArgumentParser(description="Fetch KOSPI/KOSDAQ/NASDAQ/DOW valuation data.")
+    parser.add_argument("--limit", type=int, default=50, help="Top N stocks for KOSPI/KOSDAQ/NASDAQ (default: 50)")
     parser.add_argument("--period", type=str, default="3y", help="History period for yfinance (default: 3y)")
-    parser.add_argument("--workers", type=int, default=6, help="Concurrent download workers (default: 6)")
+    parser.add_argument("--workers", type=int, default=8, help="Concurrent download workers (default: 8)")
     args = parser.parse_args()
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     STOCKS_DIR.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
-    print(f"[1/3] Fetching Top {args.limit} market-cap lists for KOSPI & KOSDAQ...")
-    kospi = fetch_top_market_cap("KOSPI", limit=args.limit)
-    kosdaq = fetch_top_market_cap("KOSDAQ", limit=args.limit)
-    universe = kospi + kosdaq
-    print(f"      Found {len(kospi)} KOSPI + {len(kosdaq)} KOSDAQ = {len(universe)} stocks.")
+    print(f"[1/3] Building universe: KOSPI {args.limit}, KOSDAQ {args.limit}, NASDAQ {args.limit}, DOW 30...")
+    kospi = fetch_kr_top_market_cap("KOSPI", limit=args.limit)
+    kosdaq = fetch_kr_top_market_cap("KOSDAQ", limit=args.limit)
+    us_stocks = build_us_universe(nasdaq_limit=args.limit)
+    universe = kospi + kosdaq + us_stocks
+    print(
+        f"      Universe: {len(kospi)} KOSPI + {len(kosdaq)} KOSDAQ + "
+        f"{len(us_stocks)} unique US (NASDAQ/DOW) = {len(universe)} stocks."
+    )
 
     if not universe:
-        print("[ERROR] Failed to fetch stock universe.", file=sys.stderr)
+        print("[ERROR] Failed to build stock universe.", file=sys.stderr)
         return 1
 
-    print(f"[2/3] Downloading {args.period} price history & computing PER bands (workers={args.workers})...")
+    print(f"[2/3] Downloading {args.period} price history & computing PER/PBR bands (workers={args.workers})...")
     summaries: list[dict[str, Any]] = []
     completed = 0
 
@@ -441,20 +661,31 @@ def main() -> int:
                 summaries.append(meta)
                 out_path = STOCKS_DIR / f"{meta['code']}.json"
                 out_path.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
-            if completed % 10 == 0 or completed == len(universe):
+            if completed % 20 == 0 or completed == len(universe):
                 print(f"      Progress: {completed}/{len(universe)} (saved: {len(summaries)})")
 
-    # Sort summaries by market (KOSPI first) then rank
-    summaries.sort(key=lambda x: (0 if x["market"] == "KOSPI" else 1, x["rank"]))
+    # Re-rank US stocks by actual market cap within NASDAQ and DOW
+    for mkt in ("NASDAQ", "DOW"):
+        mkt_list = [s for s in summaries if mkt in s["markets"]]
+        mkt_list.sort(key=lambda x: x["marketCap"] or 0, reverse=True)
+        for i, s in enumerate(mkt_list, start=1):
+            if s["market"] == mkt:
+                s["rank"] = i
+
+    market_order = {"KOSPI": 0, "KOSDAQ": 1, "NASDAQ": 2, "DOW": 3}
+    summaries.sort(key=lambda x: (market_order.get(x["market"], 9), x["rank"]))
 
     index_payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "period": args.period,
         "counts": {
             "total": len(summaries),
-            "KOSPI": sum(1 for s in summaries if s["market"] == "KOSPI"),
-            "KOSDAQ": sum(1 for s in summaries if s["market"] == "KOSDAQ"),
+            "KOSPI": sum(1 for s in summaries if "KOSPI" in s["markets"]),
+            "KOSDAQ": sum(1 for s in summaries if "KOSDAQ" in s["markets"]),
+            "NASDAQ": sum(1 for s in summaries if "NASDAQ" in s["markets"]),
+            "DOW": sum(1 for s in summaries if "DOW" in s["markets"]),
             "withForwardPer": sum(1 for s in summaries if s["fwdDisparityPct"] is not None),
+            "withPbrBand": sum(1 for s in summaries if s["pbrDisparityPct"] is not None),
         },
         "stocks": summaries,
     }
@@ -465,7 +696,7 @@ def main() -> int:
     elapsed = time.time() - t0
     print(
         f"[3/3] Done in {elapsed:.1f}s. Saved {len(summaries)} stocks "
-        f"(Forward PER available: {index_payload['counts']['withForwardPer']})."
+        f"(Fwd PER: {index_payload['counts']['withForwardPer']}, PBR Band: {index_payload['counts']['withPbrBand']})."
     )
     return 0
 

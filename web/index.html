@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
-  <title>KR Valuation Radar — KOSPI/KOSDAQ 50 Forward PER &amp; 가치 이격도</title>
+  <title>Global Valuation Radar — KOSPI · KOSDAQ · NASDAQ · DOW PER/PBR 이격도</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <span class="brand-dot"></span>
-      <h1>KR Valuation Radar</h1>
+      <h1>Global Valuation Radar</h1>
       <span class="badge-mvp">MVP</span>
     </div>
     <div class="topbar-meta">
@@ -27,15 +27,17 @@
       <div class="controls-box">
         <div class="market-tabs" role="tablist">
           <button class="tab-btn active" data-market="ALL">전체</button>
-          <button class="tab-btn" data-market="KOSPI">KOSPI 50</button>
-          <button class="tab-btn" data-market="KOSDAQ">KOSDAQ 50</button>
+          <button class="tab-btn" data-market="KOSPI">KOSPI</button>
+          <button class="tab-btn" data-market="KOSDAQ">KOSDAQ</button>
+          <button class="tab-btn" data-market="NASDAQ">NASDAQ</button>
+          <button class="tab-btn" data-market="DOW">DOW</button>
         </div>
 
         <input
           id="searchInput"
           type="search"
           class="search-input"
-          placeholder="종목명 또는 코드 검색 (예: 삼성전자, 005930)"
+          placeholder="종목명 또는 티커 검색 (예: 삼성전자, NVDA, AAPL)"
           autocomplete="off"
         />
 
@@ -45,6 +47,7 @@
             <option value="disparity_desc">고평가 순 (이격도 높은 순)</option>
             <option value="rank_asc">시총 순위 순</option>
             <option value="fwd_per_asc">12M Fwd PER 낮은 순</option>
+            <option value="pbr_asc">PBR 낮은 순</option>
           </select>
           <label class="checkbox-inline" title="12M Forward PER 데이터가 있는 종목만 표시">
             <input id="fwdOnlyCheck" type="checkbox" />
@@ -94,37 +97,43 @@
           <div id="kpiTtmFair" class="kpi-sub">-</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">3년 PER 밴드 (하단 · 중앙 · 상단)</div>
+          <div id="kpiBandLabel" class="kpi-label">3년 PER 밴드 (하단 · 중앙 · 상단)</div>
           <div id="kpiBand" class="kpi-value">-</div>
           <div id="kpiPercentile" class="kpi-sub">-</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">PBR / ROE</div>
+          <div class="kpi-label">PBR / PBR 적정주가 · ROE</div>
           <div id="kpiPbrRoe" class="kpi-value">-</div>
-          <div id="kpiEps" class="kpi-sub">-</div>
+          <div id="kpiPbrFair" class="kpi-sub">-</div>
         </div>
       </div>
 
       <!-- Chart Toolbar -->
       <div class="chart-toolbar">
-        <div class="range-group">
-          <button class="range-btn" data-range="6M">6M</button>
-          <button class="range-btn" data-range="1Y">1Y</button>
-          <button class="range-btn active" data-range="3Y">3Y</button>
-          <button class="range-btn" data-range="ALL">ALL</button>
+        <div class="toolbar-left">
+          <div class="mode-switch" role="group" aria-label="밸류에이션 밴드 기준">
+            <button id="modePerBtn" class="mode-btn active" data-mode="PER">PER 밴드</button>
+            <button id="modePbrBtn" class="mode-btn" data-mode="PBR">PBR 밴드</button>
+          </div>
+          <div class="range-group">
+            <button class="range-btn" data-range="6M">6M</button>
+            <button class="range-btn" data-range="1Y">1Y</button>
+            <button class="range-btn active" data-range="3Y">3Y</button>
+            <button class="range-btn" data-range="ALL">ALL</button>
+          </div>
         </div>
         <div class="overlay-toggles">
           <label class="toggle-chip"><input id="toggleCandle" type="checkbox" checked /> 캔들차트</label>
-          <label class="toggle-chip"><input id="toggleFair" type="checkbox" checked /> 적정주가(중앙 PER)</label>
+          <label class="toggle-chip"><input id="toggleFair" type="checkbox" checked /> 적정주가(중앙)</label>
           <label class="toggle-chip"><input id="toggleBands" type="checkbox" checked /> 상·하단 밴드(20~80%)</label>
-          <label class="toggle-chip"><input id="toggleFwdLine" type="checkbox" checked /> 12M Fwd 적정가선</label>
+          <label id="fwdToggleWrap" class="toggle-chip"><input id="toggleFwdLine" type="checkbox" checked /> 12M Fwd 적정가선</label>
         </div>
       </div>
 
       <!-- Main Candlestick + Valuation Band Chart -->
       <div class="chart-panel">
         <div class="chart-panel-header">
-          <span class="panel-title">주가 캔들 &amp; PER 밸류에이션 밴드</span>
+          <span id="mainChartTitle" class="panel-title">주가 캔들 &amp; PER 밸류에이션 밴드</span>
           <div id="mainLegend" class="chart-legend">차트에 마우스를 올리면 상세 수치가 표시됩니다.</div>
         </div>
         <div id="mainChart" class="chart-canvas main-canvas"></div>
@@ -133,14 +142,14 @@
       <!-- Sub Disparity Chart -->
       <div class="chart-panel">
         <div class="chart-panel-header">
-          <span class="panel-title">가치 이격도 시계열 (%) — 0% 미만: 역사적 평균 대비 저평가 구간</span>
+          <span id="subChartTitle" class="panel-title">PER 가치 이격도 시계열 (%) — 0% 미만: 역사적 평균 대비 저평가 구간</span>
           <div id="subLegend" class="chart-legend">-</div>
         </div>
         <div id="subChart" class="chart-canvas sub-canvas"></div>
       </div>
 
       <footer class="disclaimer">
-        본 대시보드는 공개 시장 데이터(일봉 주가, 실적 EPS 및 12M Forward EPS 추정치)를 기반으로 역사적 PER 밴드와 통계적 이격도를 시각화한 정보 제공 도구입니다. 특정 종목의 매수·매도 추천이나 투자 자문이 아니며, 모든 투자 판단의 책임은 본인에게 있습니다.
+        본 대시보드는 공개 시장 데이터(일봉 주가, 실적 EPS/BPS 및 12M Forward EPS 추정치)를 기반으로 역사적 PER·PBR 밴드와 통계적 이격도를 시각화한 정보 제공 도구입니다. 특정 종목의 매수·매도 추천이나 투자 자문이 아니며, 모든 투자 판단의 책임은 본인에게 있습니다.
       </footer>
     </section>
   </main>
