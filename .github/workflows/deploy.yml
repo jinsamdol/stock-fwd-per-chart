@@ -77,6 +77,8 @@ jobs:
           mkdir -p _site
           cp index.html .nojekyll _site/
           cp -r web data _site/
+          SHORT_SHA="${GITHUB_SHA::8}"
+          sed -i "s|styles\.css[^\"]*|styles.css?v=${SHORT_SHA}|g; s|app\.js[^\"]*|app.js?v=${SHORT_SHA}|g" _site/web/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

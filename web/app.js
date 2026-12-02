@@ -1448,7 +1448,7 @@
 
   async function loadSentiment() {
     try {
-      const resp = await fetch("../data/sentiment.json");
+      const resp = await fetch("../data/sentiment.json", { cache: "no-cache" });
       if (!resp.ok) return;
       const data = await resp.json();
       data._byTime = new Map((data.series || []).map((r) => [r.time, r]));
@@ -1471,7 +1471,7 @@
     loadSentiment();
 
     try {
-      const resp = await fetch("../data/index.json");
+      const resp = await fetch("../data/index.json", { cache: "no-cache" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const index = await resp.json();
       state.index = index;
