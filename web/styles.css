@@ -1255,6 +1255,71 @@ body {
   color: var(--over);
 }
 
+.ir-guidance-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ir-guidance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ir-guidance-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ir-date-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.ir-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ir-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 9px;
+  text-decoration: none;
+  transition: 0.15s;
+}
+
+.ir-link-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ir-guidance-note {
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 /* Mobile Drawer & Bar (hidden on desktop) */
 .drawer-backdrop {
   position: fixed;

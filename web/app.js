@@ -100,6 +100,13 @@
 
   const $ = (id) => document.getElementById(id);
 
+  async function fetchJson(path, versionToken = null) {
+    const url = versionToken ? `${path}?v=${encodeURIComponent(versionToken)}` : path;
+    const resp = await fetch(url, { cache: "no-cache" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${path}`);
+    return resp.json();
+  }
+
   function fmtPrice(v, currency = "KRW") {
     if (v == null || Number.isNaN(v)) return "-";
     if (currency === "USD") {
@@ -718,6 +725,9 @@
       activeBands.filter((b) => b.disparity != null).map((b) => ({ time: b.time, value: b.disparity }))
     );
 
+    mainChart.priceScale("right").applyOptions({ autoScale: true });
+    subChart.priceScale("right").applyOptions({ autoScale: true });
+
     applyVisibility();
     applyTimeRange(state.range);
 
@@ -825,17 +835,57 @@
     const quarterly = Array.isArray(prof.quarterly) ? prof.quarterly : [];
     const qStrip = $("profQuarterStrip");
     if (!quarterly.length) {
-      qStrip.innerHTML = `<span class="cycle-sub">최근 분기 영업이익률 데이터 없음</span>`;
+      qStrip.innerHTML = `<span class="cycle-sub">최근 분기 수익성 데이터 없음</span>`;
     } else {
       qStrip.innerHTML =
-        `<span class="cycle-sub">최근 분기 영업이익률:</span>` +
+        `<span class="cycle-sub">최근 분기 (영업이익률 · 연환산 ROE):</span>` +
         quarterly
           .map((q) => {
-            const cls = q.opMargin < 0 ? "val-neg" : "";
-            return `<span class="q-chip"><small>${q.period}</small><span class="${cls}">${q.opMargin.toFixed(1)}%</span></span>`;
+            const omTxt = q.opMargin != null ? `${q.opMargin.toFixed(1)}%` : "-";
+            const roeTxt = q.roe != null ? `${q.roe.toFixed(1)}%` : "-";
+            const omCls = q.opMargin != null && q.opMargin < 0 ? "val-neg" : "";
+            const roeCls = q.roe != null && q.roe < 0 ? "val-neg" : "";
+            return `<span class="q-chip"><small>${q.period}</small>영익 <span class="${omCls}">${omTxt}</span> · ROE <span class="${roeCls}">${roeTxt}</span></span>`;
           })
           .join("");
     }
+  }
+
+  function renderIrLinks(detail) {
+    const meta = detail.meta;
+    const ir = detail.ir || {};
+    const dateEl = $("irEarningsDate");
+    dateEl.textContent = ir.nextEarningsDate
+      ? `다음 실적발표 예정: ${ir.nextEarningsDate}`
+      : "실적발표 일정 미정";
+
+    const links = [];
+    const irUrl = ir.irWebsite || ir.website;
+    if (irUrl) {
+      links.push({ label: ir.irWebsite ? "공식 IR 페이지 ↗" : "기업 홈페이지 ↗", href: irUrl });
+    }
+    if (meta.currency === "KRW") {
+      links.push({
+        label: "네이버 공시·IR ↗",
+        href: `https://finance.naver.com/item/news.naver?code=${encodeURIComponent(meta.code)}`,
+      });
+      links.push({
+        label: "전자공시 DART ↗",
+        href: "https://dart.fss.or.kr/dsab007/main.do",
+      });
+    } else {
+      links.push({
+        label: "SEC EDGAR (8-K·10-Q) ↗",
+        href: `https://www.sec.gov/edgar/search/#/q=${encodeURIComponent(meta.code)}`,
+      });
+    }
+
+    $("irLinksRow").innerHTML = links
+      .map(
+        (l) =>
+          `<a class="ir-link-btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label}</a>`
+      )
+      .join("");
   }
 
   function renderGuidance(detail) {
@@ -844,6 +894,8 @@
     const badge = $("guidDirBadge");
     const tbody = $("guidTableBody");
     const note = $("guidSummaryNote");
+
+    renderIrLinks(detail);
 
     if (!guid || !guid.periods || !Object.keys(guid.periods).length) {
       badge.className = "heat-badge disp-na";
@@ -1106,13 +1158,18 @@
 
     let detail = state.cache.get(code);
     if (!detail) {
-      const resp = await fetch(`../data/stocks/${code}.json`);
-      if (!resp.ok) return;
-      detail = await resp.json();
+      try {
+        const version = state.index && state.index.updatedAt;
+        detail = await fetchJson(`../data/stocks/${code}.json`, version);
+      } catch (err) {
+        console.warn(`Failed to load stock ${code}:`, err);
+        return;
+      }
       detail._bandMap = new Map((detail.bands || []).map((b) => [b.time, b]));
       detail._pbrBandMap = new Map((detail.pbrBands || []).map((b) => [b.time, b]));
       state.cache.set(code, detail);
     }
+    if (state.selectedCode !== code) return;
     state.currentDetail = detail;
 
     renderHeaderAndKpis(detail.meta);
@@ -1448,9 +1505,7 @@
 
   async function loadSentiment() {
     try {
-      const resp = await fetch("../data/sentiment.json", { cache: "no-cache" });
-      if (!resp.ok) return;
-      const data = await resp.json();
+      const data = await fetchJson("../data/sentiment.json");
       data._byTime = new Map((data.series || []).map((r) => [r.time, r]));
       state.sentiment = data;
       if (data.latest) {
@@ -1471,9 +1526,7 @@
     loadSentiment();
 
     try {
-      const resp = await fetch("../data/index.json", { cache: "no-cache" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const index = await resp.json();
+      const index = await fetchJson("../data/index.json");
       state.index = index;
       state.stocks = index.stocks || [];
 

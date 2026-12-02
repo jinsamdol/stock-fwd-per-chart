@@ -443,21 +443,28 @@ def extract_profitability_trend(ticker_obj: yf.Ticker, info: dict[str, Any]) -> 
 
     try:
         q_inc = ticker_obj.quarterly_income_stmt
+        q_bs = ticker_obj.quarterly_balance_sheet
         if q_inc is not None and not q_inc.empty:
             rev_row = _get_row(q_inc, rev_keys)
             op_row = _get_row(q_inc, op_keys)
+            ni_row = _get_row(q_inc, ni_keys)
+            eq_row = _get_row(q_bs, eq_keys) if (q_bs is not None and not q_bs.empty) else None
             cols = sorted(list(q_inc.columns))[-4:]
             for dt in cols:
                 rev = safe_float(rev_row.get(dt)) if rev_row is not None else None
                 op = safe_float(op_row.get(dt)) if op_row is not None else None
+                ni = safe_float(ni_row.get(dt)) if ni_row is not None else None
+                eq = safe_float(eq_row.get(dt)) if (eq_row is not None and dt in eq_row.index) else None
                 op_margin = round((op / rev) * 100.0, 2) if (op is not None and rev and rev > 0) else None
-                if op_margin is not None:
+                q_roe = round((ni * 4.0 / eq) * 100.0, 2) if (ni is not None and eq and eq > 0) else None
+                if op_margin is not None or q_roe is not None:
                     ts = pd.Timestamp(dt)
                     q_num = (ts.month - 1) // 3 + 1
                     quarterly_hist.append(
                         {
                             "period": f"{ts.year}-Q{q_num}",
                             "opMargin": op_margin,
+                            "roe": q_roe,
                         }
                     )
     except Exception:
@@ -557,6 +564,28 @@ def extract_guidance_revisions(ticker_obj: yf.Ticker) -> dict[str, Any] | None:
         "up30d": up30,
         "down30d": dn30,
         "periods": periods_out,
+    }
+
+
+def extract_ir_info(ticker_obj: yf.Ticker, info: dict[str, Any]) -> dict[str, Any]:
+    """Extract official company IR/website URLs and next scheduled earnings date."""
+    ir_url = info.get("irWebsite")
+    web_url = info.get("website")
+    next_earnings = None
+    try:
+        cal = ticker_obj.calendar
+        if isinstance(cal, dict):
+            ed = cal.get("Earnings Date")
+            if isinstance(ed, list) and ed:
+                next_earnings = str(ed[0])[:10]
+            elif ed is not None:
+                next_earnings = str(ed)[:10]
+    except Exception:
+        pass
+    return {
+        "irWebsite": ir_url if isinstance(ir_url, str) and ir_url.startswith("http") else None,
+        "website": web_url if isinstance(web_url, str) and web_url.startswith("http") else None,
+        "nextEarningsDate": next_earnings,
     }
 
 
@@ -778,6 +807,7 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
         sector = info.get("sector") or info.get("industry") or "기타"
         profitability = extract_profitability_trend(tk, info)
         guidance = extract_guidance_revisions(tk)
+        ir_info = extract_ir_info(tk, info)
 
         meta = {
             "code": code,
@@ -831,6 +861,7 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
             "pbrBands": pbr_bands,
             "profitability": profitability,
             "guidance": guidance,
+            "ir": ir_info,
             "forwardProjection": (
                 {
                     "fair": fwd_fair,
@@ -1156,8 +1187,10 @@ def main() -> int:
                 info = {}
             prof = extract_profitability_trend(tk, info)
             guid = extract_guidance_revisions(tk)
+            ir_info = extract_ir_info(tk, info)
             detail["profitability"] = prof
             detail["guidance"] = guid
+            detail["ir"] = ir_info
             meta = detail["meta"]
             meta["opMargin"] = prof.get("latestOpMargin")
             meta["opMarginChange"] = prof.get("opMarginChange")
