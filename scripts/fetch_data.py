@@ -127,6 +127,38 @@ NASDAQ_50: list[tuple[str, str]] = [
     ("APP", "AppLovin"),
 ]
 
+# Additional custom watchlist stocks (always included alongside top market-cap lists)
+CUSTOM_STOCKS: list[tuple[str, str, str]] = [
+    # (code, name, market)
+    ("011070", "LG이노텍", "KOSPI"),
+    ("011790", "SKC", "KOSPI"),
+    ("272210", "한화시스템", "KOSPI"),
+    ("064350", "현대로템", "KOSPI"),
+    ("079550", "LIG넥스원", "KOSPI"),
+    ("009830", "한화솔루션", "KOSPI"),
+    ("003230", "삼양식품", "KOSPI"),
+    ("278470", "에이피알", "KOSPI"),
+    ("071050", "한국금융지주", "KOSPI"),
+    ("003670", "포스코퓨처엠", "KOSPI"),
+    ("088980", "맥쿼리인프라", "KOSPI"),
+    ("121600", "나노신소재", "KOSDAQ"),
+    ("403870", "HPSP", "KOSDAQ"),
+    ("319400", "현대무벡스", "KOSDAQ"),
+    ("MRNA", "Moderna", "NASDAQ"),
+    ("AVAV", "AeroVironment", "NASDAQ"),
+    ("SNDK", "SanDisk", "NASDAQ"),
+    ("WDC", "Western Digital", "NASDAQ"),
+    ("TEM", "Tempus AI", "NASDAQ"),
+    ("RXRX", "Recursion Pharma", "NASDAQ"),
+    ("ANT", "Anthropic", "NASDAQ"),
+    ("PFE", "Pfizer", "NYSE"),
+    ("MO", "Altria Group", "NYSE"),
+    ("GLW", "Corning", "NYSE"),
+    ("STZ", "Constellation Brands", "NYSE"),
+    ("GEV", "GE Vernova", "NYSE"),
+    ("LLY", "Eli Lilly", "NYSE"),
+]
+
 
 def safe_float(val: Any) -> float | None:
     """Convert a value to a finite float or return None."""
@@ -231,6 +263,31 @@ def build_us_universe(nasdaq_limit: int = 50) -> list[dict[str, Any]]:
             }
 
     return list(by_code.values())
+
+
+def build_custom_entries(existing_codes: set[str]) -> list[dict[str, Any]]:
+    """Build stock entries for CUSTOM_STOCKS not already in the top-N universe."""
+    entries: list[dict[str, Any]] = []
+    for idx, (code, name, market) in enumerate(CUSTOM_STOCKS, start=51):
+        if code in existing_codes:
+            continue
+        is_kr = market in ("KOSPI", "KOSDAQ")
+        ticker = f"{code}.KS" if market == "KOSPI" else (f"{code}.KQ" if market == "KOSDAQ" else code)
+        entries.append(
+            {
+                "code": code,
+                "ticker": ticker,
+                "name": name,
+                "market": market,
+                "markets": [market],
+                "currency": "KRW" if is_kr else "USD",
+                "rank": idx,
+                "fallbackPrice": None,
+                "fallbackChangePct": None,
+                "fallbackMarketCap": None,
+            }
+        )
+    return entries
 
 
 def _get_row(df: pd.DataFrame | None, candidates: list[str]) -> pd.Series | None:
@@ -345,6 +402,164 @@ def extract_bps_series(ticker_obj: yf.Ticker, info: dict[str, Any]) -> pd.Series
     return series[~series.index.duplicated(keep="last")]
 
 
+def extract_profitability_trend(ticker_obj: yf.Ticker, info: dict[str, Any]) -> dict[str, Any]:
+    """Extract annual & quarterly Operating Margin (%) and annual ROE (%) trends."""
+    annual_hist: list[dict[str, Any]] = []
+    quarterly_hist: list[dict[str, Any]] = []
+
+    rev_keys = ["Total Revenue", "Operating Revenue"]
+    op_keys = ["Operating Income", "Total Operating Income As Reported", "EBIT"]
+    ni_keys = ["Net Income", "Net Income Common Stockholders"]
+    eq_keys = ["Common Stock Equity", "Stockholders Equity", "Total Equity Gross Minority Interest"]
+
+    try:
+        inc = ticker_obj.income_stmt
+        bs = ticker_obj.balance_sheet
+        if inc is not None and not inc.empty:
+            rev_row = _get_row(inc, rev_keys)
+            op_row = _get_row(inc, op_keys)
+            ni_row = _get_row(inc, ni_keys)
+            eq_row = _get_row(bs, eq_keys) if (bs is not None and not bs.empty) else None
+
+            cols = sorted(list(inc.columns))[-4:]
+            for dt in cols:
+                rev = safe_float(rev_row.get(dt)) if rev_row is not None else None
+                op = safe_float(op_row.get(dt)) if op_row is not None else None
+                ni = safe_float(ni_row.get(dt)) if ni_row is not None else None
+                eq = safe_float(eq_row.get(dt)) if (eq_row is not None and dt in eq_row.index) else None
+
+                op_margin = round((op / rev) * 100.0, 2) if (op is not None and rev and rev > 0) else None
+                roe_val = round((ni / eq) * 100.0, 2) if (ni is not None and eq and eq > 0) else None
+                if op_margin is not None or roe_val is not None:
+                    annual_hist.append(
+                        {
+                            "period": pd.Timestamp(dt).strftime("%Y"),
+                            "opMargin": op_margin,
+                            "roe": roe_val,
+                        }
+                    )
+    except Exception:
+        pass
+
+    try:
+        q_inc = ticker_obj.quarterly_income_stmt
+        if q_inc is not None and not q_inc.empty:
+            rev_row = _get_row(q_inc, rev_keys)
+            op_row = _get_row(q_inc, op_keys)
+            cols = sorted(list(q_inc.columns))[-4:]
+            for dt in cols:
+                rev = safe_float(rev_row.get(dt)) if rev_row is not None else None
+                op = safe_float(op_row.get(dt)) if op_row is not None else None
+                op_margin = round((op / rev) * 100.0, 2) if (op is not None and rev and rev > 0) else None
+                if op_margin is not None:
+                    ts = pd.Timestamp(dt)
+                    q_num = (ts.month - 1) // 3 + 1
+                    quarterly_hist.append(
+                        {
+                            "period": f"{ts.year}-Q{q_num}",
+                            "opMargin": op_margin,
+                        }
+                    )
+    except Exception:
+        pass
+
+    # Latest metrics & period-over-period deltas (%p)
+    info_op_margin = safe_float(info.get("operatingMargins"))
+    if info_op_margin is not None:
+        info_op_margin = round(info_op_margin * 100.0, 2)
+    info_roe = safe_float(info.get("returnOnEquity"))
+    if info_roe is not None:
+        info_roe = round(info_roe * 100.0, 2)
+
+    valid_om = [x["opMargin"] for x in annual_hist if x["opMargin"] is not None]
+    valid_roe = [x["roe"] for x in annual_hist if x["roe"] is not None]
+
+    latest_om = valid_om[-1] if valid_om else info_op_margin
+    om_chg = round(valid_om[-1] - valid_om[-2], 2) if len(valid_om) >= 2 else None
+    latest_roe = valid_roe[-1] if valid_roe else info_roe
+    roe_chg = round(valid_roe[-1] - valid_roe[-2], 2) if len(valid_roe) >= 2 else None
+
+    return {
+        "latestOpMargin": latest_om,
+        "opMarginChange": om_chg,
+        "latestRoe": latest_roe,
+        "roeChange": roe_chg,
+        "annual": annual_hist,
+        "quarterly": quarterly_hist,
+    }
+
+
+def extract_guidance_revisions(ticker_obj: yf.Ticker) -> dict[str, Any] | None:
+    """Extract analyst EPS estimate trend & 30-day up/down revision counts (0y and +1y)."""
+    try:
+        trend = ticker_obj.eps_trend
+    except Exception:
+        trend = None
+    try:
+        revs = ticker_obj.eps_revisions
+    except Exception:
+        revs = None
+
+    if (trend is None or trend.empty) and (revs is None or revs.empty):
+        return None
+
+    periods_out: dict[str, Any] = {}
+    for p_key in ("0y", "+1y"):
+        entry: dict[str, Any] = {}
+        if trend is not None and not trend.empty and p_key in trend.index:
+            row = trend.loc[p_key]
+            cur = safe_float(row.get("current"))
+            d30 = safe_float(row.get("30daysAgo"))
+            d90 = safe_float(row.get("90daysAgo"))
+            entry["current"] = round(cur, 2) if cur is not None else None
+            entry["d30"] = round(d30, 2) if d30 is not None else None
+            entry["d90"] = round(d90, 2) if d90 is not None else None
+            entry["chg30dPct"] = (
+                round(((cur - d30) / abs(d30)) * 100.0, 2) if (cur is not None and d30 and abs(d30) > 1e-6) else None
+            )
+            entry["chg90dPct"] = (
+                round(((cur - d90) / abs(d90)) * 100.0, 2) if (cur is not None and d90 and abs(d90) > 1e-6) else None
+            )
+        if revs is not None and not revs.empty and p_key in revs.index:
+            rrow = revs.loc[p_key]
+            up30 = safe_float(rrow.get("upLast30days"))
+            dn30 = safe_float(rrow.get("downLast30days"))
+            up7 = safe_float(rrow.get("upLast7days"))
+            dn7 = safe_float(rrow.get("downLast7Days"))
+            entry["up30d"] = int(up30) if up30 is not None else 0
+            entry["down30d"] = int(dn30) if dn30 is not None else 0
+            entry["up7d"] = int(up7) if up7 is not None else 0
+            entry["down7d"] = int(dn7) if dn7 is not None else 0
+        if entry:
+            periods_out[p_key] = entry
+
+    if not periods_out:
+        return None
+
+    # Primary direction based on +1y (next year forward), fallback to 0y
+    primary = periods_out.get("+1y") or periods_out.get("0y") or {}
+    chg90 = primary.get("chg90dPct")
+    chg30 = primary.get("chg30dPct")
+    up30 = primary.get("up30d", 0)
+    dn30 = primary.get("down30d", 0)
+
+    direction = "flat"
+    if (chg90 is not None and chg90 >= 2.0) or (chg30 is not None and chg30 >= 1.5) or (up30 > dn30 and up30 >= 2):
+        direction = "up"
+    elif (chg90 is not None and chg90 <= -2.0) or (chg30 is not None and chg30 <= -1.5) or (dn30 > up30 and dn30 >= 2):
+        direction = "down"
+
+    return {
+        "direction": direction,
+        "primaryPeriod": "+1y" if "+1y" in periods_out else "0y",
+        "chg30dPct": chg30,
+        "chg90dPct": chg90,
+        "up30d": up30,
+        "down30d": dn30,
+        "periods": periods_out,
+    }
+
+
 def classify_status(disparity: float | None) -> str:
     if disparity is None:
         return "n/a"
@@ -399,7 +614,7 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
     try:
         tk = yf.Ticker(ticker_str)
         hist = tk.history(period=period, interval="1d", auto_adjust=False)
-        if hist is None or hist.empty or len(hist) < 20:
+        if hist is None or hist.empty or len(hist) < 3:
             return None
 
         hist.index = pd.to_datetime(hist.index).tz_localize(None)
@@ -561,6 +776,8 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
 
         market_cap = safe_float(info.get("marketCap")) or stock.get("fallbackMarketCap")
         sector = info.get("sector") or info.get("industry") or "기타"
+        profitability = extract_profitability_trend(tk, info)
+        guidance = extract_guidance_revisions(tk)
 
         meta = {
             "code": code,
@@ -580,7 +797,12 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
             "forwardEps": round(forward_eps, 2) if forward_eps else None,
             "pbr": round(pbr, 2) if pbr else None,
             "bps": round(bps, 2) if bps else None,
-            "roe": round(roe, 2) if roe is not None else None,
+            "roe": round(roe, 2) if roe is not None else profitability.get("latestRoe"),
+            "opMargin": profitability.get("latestOpMargin"),
+            "opMarginChange": profitability.get("opMarginChange"),
+            "roeChange": profitability.get("roeChange"),
+            "guidanceDir": guidance["direction"] if guidance else None,
+            "guidanceChg90d": guidance["chg90dPct"] if guidance else None,
             "avgPer": round(avg_per, 2) if avg_per else None,
             "lowPer": round(low_per, 2) if low_per else None,
             "highPer": round(high_per, 2) if high_per else None,
@@ -607,6 +829,8 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
             "candles": candles,
             "bands": bands,
             "pbrBands": pbr_bands,
+            "profitability": profitability,
+            "guidance": guidance,
             "forwardProjection": (
                 {
                     "fair": fwd_fair,
@@ -870,6 +1094,16 @@ def main() -> int:
         action="store_true",
         help="Recompute cycle & sector statistics from existing data/stocks/*.json without downloading",
     )
+    parser.add_argument(
+        "--add-missing",
+        action="store_true",
+        help="Download only missing CUSTOM_STOCKS, merge with existing dataset, and recompute stats",
+    )
+    parser.add_argument(
+        "--enrich-fundamentals",
+        action="store_true",
+        help="Enrich all existing stocks with operating margin, ROE trends, and EPS revision guidance",
+    )
     args = parser.parse_args()
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -905,9 +1139,68 @@ def main() -> int:
             pbr_by_sector[target_sec]["overToUnder"].extend(pbr_c["_rawOverToUnder"])
             pbr_by_sector[target_sec]["underToOver"].extend(pbr_c["_rawUnderToOver"])
 
-    if args.recompute_only:
-        print("[1/2] Recomputing cycle & sector statistics from existing data/stocks/*.json...")
+    if args.enrich_fundamentals:
+        print(f"[1/2] Enriching profitability (OP Margin, ROE) & guidance revisions (workers={args.workers})...")
         existing_idx = json.loads((DATA_DIR / "index.json").read_text(encoding="utf-8"))
+        stock_list = existing_idx.get("stocks", [])
+
+        def _enrich_one(st: dict[str, Any]) -> dict[str, Any] | None:
+            p = STOCKS_DIR / f"{st['code']}.json"
+            if not p.exists():
+                return None
+            detail = json.loads(p.read_text(encoding="utf-8"))
+            tk = yf.Ticker(detail["meta"]["ticker"])
+            try:
+                info = tk.info or {}
+            except Exception:
+                info = {}
+            prof = extract_profitability_trend(tk, info)
+            guid = extract_guidance_revisions(tk)
+            detail["profitability"] = prof
+            detail["guidance"] = guid
+            meta = detail["meta"]
+            meta["opMargin"] = prof.get("latestOpMargin")
+            meta["opMarginChange"] = prof.get("opMarginChange")
+            meta["roeChange"] = prof.get("roeChange")
+            if meta.get("roe") is None:
+                meta["roe"] = prof.get("latestRoe")
+            meta["guidanceDir"] = guid["direction"] if guid else None
+            meta["guidanceChg90d"] = guid["chg90dPct"] if guid else None
+            _record_cycles(detail)
+            p.write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
+            return meta
+
+        completed = 0
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = {pool.submit(_enrich_one, st): st for st in stock_list}
+            for fut in as_completed(futures):
+                completed += 1
+                m = fut.result()
+                if m is not None:
+                    summaries.append(m)
+                if completed % 25 == 0 or completed == len(stock_list):
+                    print(f"      Progress: {completed}/{len(stock_list)}")
+        updated_at = datetime.now(timezone.utc).isoformat()
+    elif args.recompute_only or args.add_missing:
+        existing_idx = json.loads((DATA_DIR / "index.json").read_text(encoding="utf-8"))
+        existing_codes = {st["code"] for st in existing_idx.get("stocks", [])}
+
+        if args.add_missing:
+            missing_entries = build_custom_entries(existing_codes)
+            print(f"[1/2] Downloading {len(missing_entries)} missing custom stocks...")
+            with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                futures = {pool.submit(process_stock, s, args.period): s for s in missing_entries}
+                for fut in as_completed(futures):
+                    res = fut.result()
+                    if res is not None:
+                        _record_cycles(res)
+                        meta = res["meta"]
+                        out_path = STOCKS_DIR / f"{meta['code']}.json"
+                        out_path.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+                        summaries.append(meta)
+                        print(f"      Added: {meta['code']} ({meta['name']}, {meta['market']})")
+
+        print("[2/2] Recomputing cycle & sector statistics across all stocks...")
         for st in existing_idx.get("stocks", []):
             p = STOCKS_DIR / f"{st['code']}.json"
             if not p.exists():
@@ -918,16 +1211,25 @@ def main() -> int:
             _record_cycles(detail)
             p.write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
             summaries.append(detail["meta"])
-        updated_at = existing_idx.get("updatedAt", datetime.now(timezone.utc).isoformat())
+
+        for mkt in ("NASDAQ", "NYSE", "DOW"):
+            mkt_list = [s for s in summaries if mkt in s["markets"]]
+            mkt_list.sort(key=lambda x: x["marketCap"] or 0, reverse=True)
+            for i, s in enumerate(mkt_list, start=1):
+                if s["market"] == mkt:
+                    s["rank"] = i
+        updated_at = datetime.now(timezone.utc).isoformat() if args.add_missing else existing_idx.get("updatedAt", datetime.now(timezone.utc).isoformat())
     else:
-        print(f"[1/3] Building universe: KOSPI {args.limit}, KOSDAQ {args.limit}, NASDAQ {args.limit}, DOW 30...")
+        print(f"[1/3] Building universe: KOSPI {args.limit}, KOSDAQ {args.limit}, NASDAQ {args.limit}, DOW 30 + Custom...")
         kospi = fetch_kr_top_market_cap("KOSPI", limit=args.limit)
         kosdaq = fetch_kr_top_market_cap("KOSDAQ", limit=args.limit)
         us_stocks = build_us_universe(nasdaq_limit=args.limit)
-        universe = kospi + kosdaq + us_stocks
+        base_universe = kospi + kosdaq + us_stocks
+        custom_extra = build_custom_entries({s["code"] for s in base_universe})
+        universe = base_universe + custom_extra
         print(
             f"      Universe: {len(kospi)} KOSPI + {len(kosdaq)} KOSDAQ + "
-            f"{len(us_stocks)} unique US (NASDAQ/DOW) = {len(universe)} stocks."
+            f"{len(us_stocks)} US + {len(custom_extra)} custom = {len(universe)} stocks."
         )
 
         if not universe:
@@ -951,8 +1253,8 @@ def main() -> int:
                 if completed % 20 == 0 or completed == len(universe):
                     print(f"      Progress: {completed}/{len(universe)} (saved: {len(summaries)})")
 
-        # Re-rank US stocks by actual market cap within NASDAQ and DOW
-        for mkt in ("NASDAQ", "DOW"):
+        # Re-rank US stocks by actual market cap within NASDAQ, NYSE and DOW
+        for mkt in ("NASDAQ", "NYSE", "DOW"):
             mkt_list = [s for s in summaries if mkt in s["markets"]]
             mkt_list.sort(key=lambda x: x["marketCap"] or 0, reverse=True)
             for i, s in enumerate(mkt_list, start=1):
@@ -960,7 +1262,7 @@ def main() -> int:
                     s["rank"] = i
         updated_at = datetime.now(timezone.utc).isoformat()
 
-    market_order = {"KOSPI": 0, "KOSDAQ": 1, "NASDAQ": 2, "DOW": 3}
+    market_order = {"KOSPI": 0, "KOSDAQ": 1, "NASDAQ": 2, "NYSE": 3, "DOW": 4}
     summaries.sort(key=lambda x: (market_order.get(x["market"], 9), x["rank"]))
     sector_cycle_stats = aggregate_sector_cycle_stats(per_by_sector, pbr_by_sector)
 
@@ -972,6 +1274,7 @@ def main() -> int:
             "KOSPI": sum(1 for s in summaries if "KOSPI" in s["markets"]),
             "KOSDAQ": sum(1 for s in summaries if "KOSDAQ" in s["markets"]),
             "NASDAQ": sum(1 for s in summaries if "NASDAQ" in s["markets"]),
+            "NYSE": sum(1 for s in summaries if "NYSE" in s["markets"]),
             "DOW": sum(1 for s in summaries if "DOW" in s["markets"]),
             "withForwardPer": sum(1 for s in summaries if s["fwdDisparityPct"] is not None),
             "withPbrBand": sum(1 for s in summaries if s["pbrDisparityPct"] is not None),
