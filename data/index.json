@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:21:23.467579+00:00",
+  "updatedAt": "2026-12-02T11:27:14.719298+00:00",
   "period": "3y",
   "counts": {
     "total": 198,
@@ -369,7 +369,12 @@
             "maxDays": 408
           }
         }
-      }
+      },
+      "opMargin": 13.07,
+      "opMarginChange": 2.19,
+      "roeChange": 1.84,
+      "guidanceDir": "up",
+      "guidanceChg90d": 10.94
     },
     {
       "code": "000660",
@@ -440,7 +445,12 @@
             "maxDays": 409
           }
         }
-      }
+      },
+      "opMargin": 48.59,
+      "opMarginChange": 13.14,
+      "roeChange": 8.83,
+      "guidanceDir": "up",
+      "guidanceChg90d": 15.11
     },
     {
       "code": "402340",
@@ -511,7 +521,12 @@
             "maxDays": 564
           }
         }
-      }
+      },
+      "opMargin": 84.14,
+      "opMarginChange": 17.48,
+      "roeChange": 12.42,
+      "guidanceDir": "up",
+      "guidanceChg90d": 9.17
     },
     {
       "code": "373220",
@@ -582,7 +597,12 @@
             "maxDays": 197
           }
         }
-      }
+      },
+      "opMargin": 5.69,
+      "opMarginChange": 3.44,
+      "roeChange": -0.49,
+      "guidanceDir": "down",
+      "guidanceChg90d": -9.68
     },
     {
       "code": "009150",
@@ -653,7 +673,12 @@
             "maxDays": 383
           }
         }
-      }
+      },
+      "opMargin": 8.07,
+      "opMarginChange": 0.93,
+      "roeChange": -0.33,
+      "guidanceDir": "up",
+      "guidanceChg90d": 18.05
     },
     {
       "code": "207940",
@@ -724,7 +749,12 @@
             "maxDays": 693
           }
         }
-      }
+      },
+      "opMargin": 45.41,
+      "opMarginChange": 7.63,
+      "roeChange": 14.02,
+      "guidanceDir": "down",
+      "guidanceChg90d": -6.43
     },
     {
       "code": "005380",
@@ -795,7 +825,12 @@
             "maxDays": 399
           }
         }
-      }
+      },
+      "opMargin": 6.16,
+      "opMarginChange": -1.97,
+      "roeChange": -3.31,
+      "guidanceDir": "down",
+      "guidanceChg90d": -15.59
     },
     {
       "code": "032830",
@@ -866,7 +901,12 @@
             "maxDays": 353
           }
         }
-      }
+      },
+      "opMargin": 17.21,
+      "opMarginChange": -2.05,
+      "roeChange": -2.17,
+      "guidanceDir": "up",
+      "guidanceChg90d": null
     },
     {
       "code": "105560",
@@ -937,7 +977,12 @@
             "maxDays": 585
           }
         }
-      }
+      },
+      "opMargin": 57.08,
+      "opMarginChange": null,
+      "roeChange": 1.11,
+      "guidanceDir": "flat",
+      "guidanceChg90d": 0.78
     },
     {
       "code": "068270",
@@ -1008,7 +1053,12 @@
             "maxDays": 419
           }
         }
-      }
+      },
+      "opMargin": 27.78,
+      "opMarginChange": 13.95,
+      "roeChange": 3.56,
+      "guidanceDir": "up",
+      "guidanceChg90d": 5.14
     },
     {
       "code": "028260",
@@ -1079,7 +1129,12 @@
             "maxDays": 265
           }
         }
-      }
+      },
+      "opMargin": 8.12,
+      "opMarginChange": 0.81,
+      "roeChange": -2.29,
+      "guidanceDir": "up",
+      "guidanceChg90d": 33.11
     },
     {
       "code": "055550",
@@ -1150,7 +1205,12 @@
             "maxDays": 585
           }
         }
-      }
+      },
+      "opMargin": 47.59,
+      "opMarginChange": null,
+      "roeChange": 0.64,
+      "guidanceDir": "down",
+      "guidanceChg90d": -3.59
     },
     {
       "code": "034730",
@@ -1221,7 +1281,12 @@
             "maxDays": 531
           }
         }
-      }
+      },
+      "opMargin": 1.48,
+      "opMarginChange": -0.46,
+      "roeChange": 11.49,
+      "guidanceDir": "up",
+      "guidanceChg90d": 85.74
     },
     {
       "code": "006400",
@@ -1292,7 +1357,12 @@
             "maxDays": 568
           }
         }
-      }
+      },
+      "opMargin": -12.98,
+      "opMarginChange": -15.17,
+      "roeChange": -6.06,
+      "guidanceDir": "up",
+      "guidanceChg90d": -6.21
     },
     {
       "code": "000270",
@@ -1363,7 +1433,12 @@
             "maxDays": 336
           }
         }
-      }
+      },
+      "opMargin": 7.95,
+      "opMarginChange": -3.84,
+      "roeChange": -5.14,
+      "guidanceDir": "down",
+      "guidanceChg90d": -19.98
     },
     {
       "code": "012450",
@@ -1434,7 +1509,12 @@
             "maxDays": 445
           }
         }
-      }
+      },
+      "opMargin": 11.59,
+      "opMarginChange": -3.82,
+      "roeChange": -31.51,
+      "guidanceDir": "down",
+      "guidanceChg90d": -10.55
     },
     {
       "code": "086790",
@@ -1456,7 +1536,7 @@
       "forwardEps": 17370.69,
       "pbr": 0.69,
       "bps": 171073.66,
-      "roe": null,
+      "roe": 8.98,
       "avgPer": 5.64,
       "lowPer": 4.8,
       "highPer": 7.2,
@@ -1505,7 +1585,12 @@
             "maxDays": 577
           }
         }
-      }
+      },
+      "opMargin": 46.62,
+      "opMarginChange": null,
+      "roeChange": 0.22,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.35
     },
     {
       "code": "034020",
@@ -1576,7 +1661,12 @@
             "maxDays": 557
           }
         }
-      }
+      },
+      "opMargin": 4.47,
+      "opMarginChange": -1.8,
+      "roeChange": -0.4,
+      "guidanceDir": "down",
+      "guidanceChg90d": -5.53
     },
     {
       "code": "012330",
@@ -1647,7 +1737,12 @@
             "maxDays": 687
           }
         }
-      }
+      },
+      "opMargin": 5.49,
+      "opMarginChange": 0.12,
+      "roeChange": -1.36,
+      "guidanceDir": "down",
+      "guidanceChg90d": -9.31
     },
     {
       "code": "329180",
@@ -1718,7 +1813,12 @@
             "maxDays": 439
           }
         }
-      }
+      },
+      "opMargin": 11.6,
+      "opMarginChange": 6.75,
+      "roeChange": 4.25,
+      "guidanceDir": "down",
+      "guidanceChg90d": -5.72
     },
     {
       "code": "035420",
@@ -1789,7 +1889,12 @@
             "maxDays": 219
           }
         }
-      }
+      },
+      "opMargin": 18.35,
+      "opMarginChange": -0.08,
+      "roeChange": -0.47,
+      "guidanceDir": "down",
+      "guidanceChg90d": -11.68
     },
     {
       "code": "000810",
@@ -1811,7 +1916,7 @@
       "forwardEps": 72576.54,
       "pbr": 0.65,
       "bps": 850986.49,
-      "roe": null,
+      "roe": 9.5,
       "avgPer": 8.19,
       "lowPer": 7.31,
       "highPer": 10.11,
@@ -1860,7 +1965,12 @@
             "maxDays": 367
           }
         }
-      }
+      },
+      "opMargin": 16.36,
+      "opMarginChange": -0.58,
+      "roeChange": -3.82,
+      "guidanceDir": "up",
+      "guidanceChg90d": 6.09
     },
     {
       "code": "066570",
@@ -1931,7 +2041,12 @@
             "maxDays": 386
           }
         }
-      }
+      },
+      "opMargin": 2.78,
+      "opMarginChange": -1.12,
+      "roeChange": 2.28,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.38
     },
     {
       "code": "316140",
@@ -2002,7 +2117,12 @@
             "maxDays": 584
           }
         }
-      }
+      },
+      "opMargin": 39.08,
+      "opMarginChange": null,
+      "roeChange": -0.38,
+      "guidanceDir": "down",
+      "guidanceChg90d": -2.11
     },
     {
       "code": "138040",
@@ -2073,7 +2193,12 @@
             "maxDays": 441
           }
         }
-      }
+      },
+      "opMargin": 46.31,
+      "opMarginChange": null,
+      "roeChange": -0.57,
+      "guidanceDir": "down",
+      "guidanceChg90d": -9.04
     },
     {
       "code": "011200",
@@ -2144,7 +2269,12 @@
             "maxDays": 532
           }
         }
-      }
+      },
+      "opMargin": 13.44,
+      "opMarginChange": -16.58,
+      "roeChange": -6.51,
+      "guidanceDir": "up",
+      "guidanceChg90d": 41.65
     },
     {
       "code": "010120",
@@ -2215,7 +2345,12 @@
             "maxDays": 571
           }
         }
-      }
+      },
+      "opMargin": 8.59,
+      "opMarginChange": 0.0,
+      "roeChange": 0.87,
+      "guidanceDir": "up",
+      "guidanceChg90d": 7.95
     },
     {
       "code": "069500",
@@ -2286,7 +2421,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": null,
+      "opMarginChange": null,
+      "roeChange": null,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "005490",
@@ -2357,7 +2497,12 @@
             "maxDays": 419
           }
         }
-      }
+      },
+      "opMargin": 2.71,
+      "opMarginChange": -0.42,
+      "roeChange": -0.79,
+      "guidanceDir": "down",
+      "guidanceChg90d": -9.28
     },
     {
       "code": "360750",
@@ -2428,7 +2573,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": null,
+      "opMarginChange": null,
+      "roeChange": null,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "298040",
@@ -2499,7 +2649,12 @@
             "maxDays": 563
           }
         }
-      }
+      },
+      "opMargin": 12.1,
+      "opMarginChange": 5.53,
+      "roeChange": 10.44,
+      "guidanceDir": "down",
+      "guidanceChg90d": -3.53
     },
     {
       "code": "180640",
@@ -2570,7 +2725,12 @@
             "maxDays": 529
           }
         }
-      }
+      },
+      "opMargin": -2.51,
+      "opMarginChange": -19.67,
+      "roeChange": -10.94,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "033780",
@@ -2641,7 +2801,12 @@
             "maxDays": 616
           }
         }
-      }
+      },
+      "opMargin": 20.42,
+      "opMarginChange": 0.3,
+      "roeChange": -0.87,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.36
     },
     {
       "code": "267260",
@@ -2712,7 +2877,12 @@
             "maxDays": 572
           }
         }
-      }
+      },
+      "opMargin": 24.4,
+      "opMarginChange": 4.26,
+      "roeChange": 2.71,
+      "guidanceDir": "down",
+      "guidanceChg90d": -6.96
     },
     {
       "code": "010130",
@@ -2783,7 +2953,12 @@
             "maxDays": 328
           }
         }
-      }
+      },
+      "opMargin": 7.43,
+      "opMarginChange": 1.42,
+      "roeChange": 3.0,
+      "guidanceDir": "down",
+      "guidanceChg90d": -17.91
     },
     {
       "code": "015760",
@@ -2854,7 +3029,12 @@
             "maxDays": 513
           }
         }
-      }
+      },
+      "opMargin": 14.05,
+      "opMarginChange": 5.16,
+      "roeChange": 8.99,
+      "guidanceDir": "down",
+      "guidanceChg90d": -33.71
     },
     {
       "code": "009540",
@@ -2925,7 +3105,12 @@
             "maxDays": 524
           }
         }
-      }
+      },
+      "opMargin": 13.05,
+      "opMarginChange": 7.43,
+      "roeChange": 5.76,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.23
     },
     {
       "code": "042700",
@@ -2996,7 +3181,12 @@
             "maxDays": 236
           }
         }
-      }
+      },
+      "opMargin": 43.59,
+      "opMarginChange": -2.1,
+      "roeChange": 2.78,
+      "guidanceDir": "down",
+      "guidanceChg90d": -14.56
     },
     {
       "code": "096770",
@@ -3067,7 +3257,12 @@
             "maxDays": 446
           }
         }
-      }
+      },
+      "opMargin": 0.56,
+      "opMarginChange": 0.08,
+      "roeChange": -6.2,
+      "guidanceDir": "up",
+      "guidanceChg90d": 42.35
     },
     {
       "code": "018260",
@@ -3138,7 +3333,12 @@
             "maxDays": 227
           }
         }
-      }
+      },
+      "opMargin": 6.87,
+      "opMarginChange": 0.27,
+      "roeChange": -0.45,
+      "guidanceDir": "down",
+      "guidanceChg90d": -0.2
     },
     {
       "code": "003670",
@@ -3209,7 +3409,12 @@
             "maxDays": 295
           }
         }
-      }
+      },
+      "opMargin": 1.12,
+      "opMarginChange": 1.1,
+      "roeChange": 7.94,
+      "guidanceDir": "up",
+      "guidanceChg90d": -5.71
     },
     {
       "code": "051910",
@@ -3280,7 +3485,12 @@
             "maxDays": 317
           }
         }
-      }
+      },
+      "opMargin": 2.57,
+      "opMarginChange": 0.77,
+      "roeChange": -3.47,
+      "guidanceDir": "down",
+      "guidanceChg90d": -3.55
     },
     {
       "code": "086280",
@@ -3351,7 +3561,12 @@
             "maxDays": 615
           }
         }
-      }
+      },
+      "opMargin": 7.01,
+      "opMarginChange": 0.84,
+      "roeChange": 4.28,
+      "guidanceDir": "down",
+      "guidanceChg90d": 1.54
     },
     {
       "code": "024110",
@@ -3373,7 +3588,7 @@
       "forwardEps": 3673.07,
       "pbr": 0.41,
       "bps": 47312.75,
-      "roe": null,
+      "roe": 7.48,
       "avgPer": 5.06,
       "lowPer": 4.44,
       "highPer": 6.32,
@@ -3422,7 +3637,12 @@
             "maxDays": 585
           }
         }
-      }
+      },
+      "opMargin": 0.0,
+      "opMarginChange": null,
+      "roeChange": -0.36,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.34
     },
     {
       "code": "042660",
@@ -3493,7 +3713,12 @@
             "maxDays": 439
           }
         }
-      }
+      },
+      "opMargin": 9.25,
+      "opMarginChange": 7.03,
+      "roeChange": 9.32,
+      "guidanceDir": "down",
+      "guidanceChg90d": -10.89
     },
     {
       "code": "017670",
@@ -3564,7 +3789,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 5.94,
+      "opMarginChange": -4.29,
+      "roeChange": -7.51,
+      "guidanceDir": "up",
+      "guidanceChg90d": 4.35
     },
     {
       "code": "010140",
@@ -3635,7 +3865,12 @@
             "maxDays": 559
           }
         }
-      }
+      },
+      "opMargin": 8.1,
+      "opMarginChange": 3.02,
+      "roeChange": 11.47,
+      "guidanceDir": "down",
+      "guidanceChg90d": 0.84
     },
     {
       "code": "003550",
@@ -3706,7 +3941,12 @@
             "maxDays": 380
           }
         }
-      }
+      },
+      "opMargin": 12.59,
+      "opMarginChange": -0.88,
+      "roeChange": 0.45,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.56
     },
     {
       "code": "006800",
@@ -3777,7 +4017,12 @@
             "maxDays": 570
           }
         }
-      }
+      },
+      "opMargin": 32.07,
+      "opMarginChange": null,
+      "roeChange": 3.67,
+      "guidanceDir": "down",
+      "guidanceChg90d": -12.72
     },
     {
       "code": "035720",
@@ -3848,7 +4093,12 @@
             "maxDays": 89
           }
         }
-      }
+      },
+      "opMargin": 9.06,
+      "opMarginChange": 2.77,
+      "roeChange": 3.81,
+      "guidanceDir": "down",
+      "guidanceChg90d": -3.08
     },
     {
       "code": "011070",
@@ -3919,7 +4169,12 @@
             "maxDays": 406
           }
         }
-      }
+      },
+      "opMargin": 3.04,
+      "opMarginChange": -0.29,
+      "roeChange": -2.47,
+      "guidanceDir": "down",
+      "guidanceChg90d": -21.3
     },
     {
       "code": "011790",
@@ -3990,7 +4245,12 @@
             "maxDays": 204
           }
         }
-      }
+      },
+      "opMargin": -16.58,
+      "opMarginChange": -0.53,
+      "roeChange": -50.43,
+      "guidanceDir": "up",
+      "guidanceChg90d": -10.9
     },
     {
       "code": "272210",
@@ -4061,7 +4321,12 @@
             "maxDays": 470
           }
         }
-      }
+      },
+      "opMargin": 3.27,
+      "opMarginChange": -4.56,
+      "roeChange": -13.24,
+      "guidanceDir": "down",
+      "guidanceChg90d": -10.55
     },
     {
       "code": "064350",
@@ -4132,7 +4397,12 @@
             "maxDays": 465
           }
         }
-      }
+      },
+      "opMargin": 17.22,
+      "opMarginChange": 6.79,
+      "roeChange": 5.11,
+      "guidanceDir": "down",
+      "guidanceChg90d": -29.16
     },
     {
       "code": "079550",
@@ -4203,7 +4473,12 @@
             "maxDays": 522
           }
         }
-      }
+      },
+      "opMargin": 7.42,
+      "opMarginChange": 0.6,
+      "roeChange": -0.43,
+      "guidanceDir": "down",
+      "guidanceChg90d": -11.68
     },
     {
       "code": "009830",
@@ -4274,7 +4549,12 @@
             "maxDays": 282
           }
         }
-      }
+      },
+      "opMargin": -2.73,
+      "opMarginChange": -0.31,
+      "roeChange": 7.72,
+      "guidanceDir": "down",
+      "guidanceChg90d": -24.69
     },
     {
       "code": "003230",
@@ -4345,7 +4625,12 @@
             "maxDays": 196
           }
         }
-      }
+      },
+      "opMargin": 22.29,
+      "opMarginChange": 2.34,
+      "roeChange": -2.28,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.56
     },
     {
       "code": "278470",
@@ -4416,7 +4701,12 @@
             "maxDays": 497
           }
         }
-      }
+      },
+      "opMargin": 23.93,
+      "opMarginChange": 6.95,
+      "roeChange": 31.71,
+      "guidanceDir": "down",
+      "guidanceChg90d": -2.23
     },
     {
       "code": "071050",
@@ -4487,7 +4777,12 @@
             "maxDays": 555
           }
         }
-      }
+      },
+      "opMargin": 65.77,
+      "opMarginChange": null,
+      "roeChange": 6.05,
+      "guidanceDir": "down",
+      "guidanceChg90d": -8.79
     },
     {
       "code": "088980",
@@ -4558,7 +4853,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": null,
+      "opMarginChange": null,
+      "roeChange": null,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.74
     },
     {
       "code": "196170",
@@ -4629,7 +4929,12 @@
             "maxDays": 87
           }
         }
-      }
+      },
+      "opMargin": 49.52,
+      "opMarginChange": 24.82,
+      "roeChange": 9.07,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.8
     },
     {
       "code": "277810",
@@ -4700,7 +5005,12 @@
             "maxDays": 339
           }
         }
-      }
+      },
+      "opMargin": -7.27,
+      "opMarginChange": 8.13,
+      "roeChange": -0.55,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "086520",
@@ -4722,7 +5032,7 @@
       "forwardEps": null,
       "pbr": 4.65,
       "bps": 16179.71,
-      "roe": null,
+      "roe": -7.62,
       "avgPer": 44.12,
       "lowPer": 38.72,
       "highPer": 58.56,
@@ -4771,7 +5081,12 @@
             "maxDays": 347
           }
         }
-      }
+      },
+      "opMargin": 6.26,
+      "opMarginChange": 15.63,
+      "roeChange": 5.21,
+      "guidanceDir": "down",
+      "guidanceChg90d": -109.91
     },
     {
       "code": "247540",
@@ -4842,7 +5157,12 @@
             "maxDays": 389
           }
         }
-      }
+      },
+      "opMargin": 5.66,
+      "opMarginChange": 6.89,
+      "roeChange": 7.92,
+      "guidanceDir": "down",
+      "guidanceChg90d": -46.32
     },
     {
       "code": "036930",
@@ -4864,7 +5184,7 @@
       "forwardEps": null,
       "pbr": 12.36,
       "bps": 13483.58,
-      "roe": null,
+      "roe": 6.05,
       "avgPer": 23.24,
       "lowPer": 16.34,
       "highPer": 37.74,
@@ -4913,7 +5233,12 @@
             "maxDays": 238
           }
         }
-      }
+      },
+      "opMargin": 10.06,
+      "opMarginChange": -13.68,
+      "roeChange": -12.8,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "222800",
@@ -4984,7 +5309,12 @@
             "maxDays": 575
           }
         }
-      }
+      },
+      "opMargin": 0.85,
+      "opMarginChange": 4.66,
+      "roeChange": -21.78,
+      "guidanceDir": "up",
+      "guidanceChg90d": 24.99
     },
     {
       "code": "000250",
@@ -5006,7 +5336,7 @@
       "forwardEps": null,
       "pbr": 15.02,
       "bps": 12815.88,
-      "roe": null,
+      "roe": 1.91,
       "avgPer": null,
       "lowPer": null,
       "highPer": null,
@@ -5055,7 +5385,12 @@
             "maxDays": 215
           }
         }
-      }
+      },
+      "opMargin": 3.65,
+      "opMarginChange": 2.4,
+      "roeChange": 6.01,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "108490",
@@ -5126,7 +5461,12 @@
             "maxDays": 551
           }
         }
-      }
+      },
+      "opMargin": 8.59,
+      "opMarginChange": 18.49,
+      "roeChange": 4.93,
+      "guidanceDir": "down",
+      "guidanceChg90d": -29.36
     },
     {
       "code": "058470",
@@ -5197,7 +5537,12 @@
             "maxDays": 480
           }
         }
-      }
+      },
+      "opMargin": 47.51,
+      "opMarginChange": 2.86,
+      "roeChange": 2.59,
+      "guidanceDir": "up",
+      "guidanceChg90d": -5.99
     },
     {
       "code": "039030",
@@ -5268,7 +5613,12 @@
             "maxDays": 462
           }
         }
-      }
+      },
+      "opMargin": 21.2,
+      "opMarginChange": 11.48,
+      "roeChange": 1.15,
+      "guidanceDir": "up",
+      "guidanceChg90d": 7.34
     },
     {
       "code": "028300",
@@ -5339,7 +5689,12 @@
             "maxDays": 311
           }
         }
-      }
+      },
+      "opMargin": -117.16,
+      "opMarginChange": 56.59,
+      "roeChange": -36.74,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "240810",
@@ -5410,7 +5765,12 @@
             "maxDays": 401
           }
         }
-      }
+      },
+      "opMargin": 8.11,
+      "opMarginChange": 6.69,
+      "roeChange": 6.32,
+      "guidanceDir": "down",
+      "guidanceChg90d": -0.42
     },
     {
       "code": "403870",
@@ -5481,7 +5841,12 @@
             "maxDays": 541
           }
         }
-      }
+      },
+      "opMargin": 51.98,
+      "opMarginChange": 0.19,
+      "roeChange": -7.48,
+      "guidanceDir": "up",
+      "guidanceChg90d": 6.39
     },
     {
       "code": "031980",
@@ -5503,7 +5868,7 @@
       "forwardEps": null,
       "pbr": 5.68,
       "bps": 26121.95,
-      "roe": null,
+      "roe": 18.11,
       "avgPer": 13.17,
       "lowPer": 8.87,
       "highPer": 22.83,
@@ -5552,7 +5917,12 @@
             "maxDays": 333
           }
         }
-      }
+      },
+      "opMargin": 35.33,
+      "opMarginChange": -5.73,
+      "roeChange": -4.1,
+      "guidanceDir": "up",
+      "guidanceChg90d": 34.15
     },
     {
       "code": "095340",
@@ -5574,7 +5944,7 @@
       "forwardEps": null,
       "pbr": 4.94,
       "bps": 27949.73,
-      "roe": null,
+      "roe": 10.46,
       "avgPer": 38.59,
       "lowPer": 23.53,
       "highPer": 67.53,
@@ -5623,7 +5993,12 @@
             "maxDays": 522
           }
         }
-      }
+      },
+      "opMargin": 27.29,
+      "opMarginChange": 1.62,
+      "roeChange": 0.0,
+      "guidanceDir": "up",
+      "guidanceChg90d": 4.22
     },
     {
       "code": "214450",
@@ -5694,7 +6069,12 @@
             "maxDays": 441
           }
         }
-      }
+      },
+      "opMargin": 39.98,
+      "opMarginChange": 3.98,
+      "roeChange": 6.89,
+      "guidanceDir": "down",
+      "guidanceChg90d": -9.71
     },
     {
       "code": "298380",
@@ -5765,7 +6145,12 @@
             "maxDays": 446
           }
         }
-      }
+      },
+      "opMargin": -50.76,
+      "opMarginChange": 126.8,
+      "roeChange": 9.34,
+      "guidanceDir": "up",
+      "guidanceChg90d": 16.22
     },
     {
       "code": "310210",
@@ -5836,7 +6221,12 @@
             "maxDays": 459
           }
         }
-      }
+      },
+      "opMargin": -723.94,
+      "opMarginChange": -541.06,
+      "roeChange": 7.97,
+      "guidanceDir": "down",
+      "guidanceChg90d": -57.34
     },
     {
       "code": "030530",
@@ -5907,7 +6297,12 @@
             "maxDays": 598
           }
         }
-      }
+      },
+      "opMargin": 0.01,
+      "opMarginChange": -4.77,
+      "roeChange": 10.44,
+      "guidanceDir": "flat",
+      "guidanceChg90d": null
     },
     {
       "code": "319660",
@@ -5978,7 +6373,12 @@
             "maxDays": 428
           }
         }
-      }
+      },
+      "opMargin": 19.36,
+      "opMarginChange": -1.72,
+      "roeChange": -2.2,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.03
     },
     {
       "code": "226950",
@@ -6049,7 +6449,12 @@
             "maxDays": 297
           }
         }
-      }
+      },
+      "opMargin": -204.35,
+      "opMarginChange": 340.26,
+      "roeChange": 217.18,
+      "guidanceDir": "down",
+      "guidanceChg90d": -19.82
     },
     {
       "code": "145020",
@@ -6120,7 +6525,12 @@
             "maxDays": 203
           }
         }
-      }
+      },
+      "opMargin": 47.25,
+      "opMarginChange": 2.69,
+      "roeChange": -2.08,
+      "guidanceDir": "down",
+      "guidanceChg90d": -14.17
     },
     {
       "code": "141080",
@@ -6191,7 +6601,12 @@
             "maxDays": 231
           }
         }
-      }
+      },
+      "opMargin": -75.23,
+      "opMarginChange": -58.62,
+      "roeChange": -15.9,
+      "guidanceDir": "down",
+      "guidanceChg90d": -100.0
     },
     {
       "code": "178320",
@@ -6262,7 +6677,12 @@
             "maxDays": 441
           }
         }
-      }
+      },
+      "opMargin": 0.11,
+      "opMarginChange": -8.85,
+      "roeChange": -23.48,
+      "guidanceDir": "down",
+      "guidanceChg90d": -24.74
     },
     {
       "code": "087010",
@@ -6284,7 +6704,7 @@
       "forwardEps": null,
       "pbr": 19.12,
       "bps": 5203.39,
-      "roe": null,
+      "roe": -9.73,
       "avgPer": null,
       "lowPer": null,
       "highPer": null,
@@ -6333,7 +6753,12 @@
             "maxDays": 483
           }
         }
-      }
+      },
+      "opMargin": -377.25,
+      "opMarginChange": 147.08,
+      "roeChange": 4.79,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "058610",
@@ -6355,7 +6780,7 @@
       "forwardEps": null,
       "pbr": 8.53,
       "bps": 11520.68,
-      "roe": null,
+      "roe": 3.54,
       "avgPer": 51.36,
       "lowPer": 42.79,
       "highPer": 61.48,
@@ -6404,7 +6829,12 @@
             "maxDays": 513
           }
         }
-      }
+      },
+      "opMargin": 5.25,
+      "opMarginChange": 2.07,
+      "roeChange": -1.62,
+      "guidanceDir": "flat",
+      "guidanceChg90d": null
     },
     {
       "code": "437730",
@@ -6475,7 +6905,12 @@
             "maxDays": 467
           }
         }
-      }
+      },
+      "opMargin": 0.85,
+      "opMarginChange": -4.64,
+      "roeChange": 0.66,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "041510",
@@ -6546,7 +6981,12 @@
             "maxDays": 190
           }
         }
-      }
+      },
+      "opMargin": 15.63,
+      "opMarginChange": 6.99,
+      "roeChange": 31.88,
+      "guidanceDir": "down",
+      "guidanceChg90d": -3.68
     },
     {
       "code": "010170",
@@ -6617,7 +7057,12 @@
             "maxDays": 431
           }
         }
-      }
+      },
+      "opMargin": -13.27,
+      "opMarginChange": 6.18,
+      "roeChange": 95.29,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "319400",
@@ -6688,7 +7133,12 @@
             "maxDays": 571
           }
         }
-      }
+      },
+      "opMargin": 4.62,
+      "opMarginChange": -2.58,
+      "roeChange": -8.59,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "357780",
@@ -6759,7 +7209,12 @@
             "maxDays": 503
           }
         }
-      }
+      },
+      "opMargin": 14.47,
+      "opMarginChange": -4.98,
+      "roeChange": -4.26,
+      "guidanceDir": "up",
+      "guidanceChg90d": -0.23
     },
     {
       "code": "043260",
@@ -6781,7 +7236,7 @@
       "forwardEps": null,
       "pbr": 3.85,
       "bps": 6760.04,
-      "roe": null,
+      "roe": 36.27,
       "avgPer": 9.6,
       "lowPer": 7.15,
       "highPer": 23.36,
@@ -6830,7 +7285,12 @@
             "maxDays": 483
           }
         }
-      }
+      },
+      "opMargin": 3.26,
+      "opMarginChange": -0.51,
+      "roeChange": 30.68,
+      "guidanceDir": "up",
+      "guidanceChg90d": 10.61
     },
     {
       "code": "053800",
@@ -6901,7 +7361,12 @@
             "maxDays": 120
           }
         }
-      }
+      },
+      "opMargin": 12.43,
+      "opMarginChange": 1.29,
+      "roeChange": 5.32,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "064760",
@@ -6923,7 +7388,7 @@
       "forwardEps": null,
       "pbr": 3.6,
       "bps": 51373.46,
-      "roe": null,
+      "roe": 13.46,
       "avgPer": 21.05,
       "lowPer": 14.85,
       "highPer": 30.83,
@@ -6972,7 +7437,12 @@
             "maxDays": 412
           }
         }
-      }
+      },
+      "opMargin": 27.84,
+      "opMarginChange": -1.45,
+      "roeChange": -0.49,
+      "guidanceDir": "flat",
+      "guidanceChg90d": null
     },
     {
       "code": "080220",
@@ -6994,7 +7464,7 @@
       "forwardEps": null,
       "pbr": 3.65,
       "bps": 15265.46,
-      "roe": null,
+      "roe": 17.4,
       "avgPer": 17.61,
       "lowPer": 12.8,
       "highPer": 28.28,
@@ -7043,7 +7513,12 @@
             "maxDays": 515
           }
         }
-      }
+      },
+      "opMargin": 11.87,
+      "opMarginChange": 5.97,
+      "roeChange": 6.79,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "140410",
@@ -7065,7 +7540,7 @@
       "forwardEps": null,
       "pbr": 42.91,
       "bps": 1535.65,
-      "roe": null,
+      "roe": -203.14,
       "avgPer": null,
       "lowPer": null,
       "highPer": null,
@@ -7114,7 +7589,12 @@
             "maxDays": 242
           }
         }
-      }
+      },
+      "opMargin": -212.0,
+      "opMarginChange": -45.95,
+      "roeChange": -160.86,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "347850",
@@ -7185,7 +7665,12 @@
             "maxDays": 411
           }
         }
-      }
+      },
+      "opMargin": -790.97,
+      "opMarginChange": -572.23,
+      "roeChange": 11.19,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "131290",
@@ -7207,7 +7692,7 @@
       "forwardEps": null,
       "pbr": 3.67,
       "bps": 46368.78,
-      "roe": null,
+      "roe": 9.77,
       "avgPer": 17.89,
       "lowPer": 11.21,
       "highPer": 30.16,
@@ -7256,7 +7741,12 @@
             "maxDays": 545
           }
         }
-      }
+      },
+      "opMargin": 11.46,
+      "opMarginChange": 0.0,
+      "roeChange": -2.62,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.57
     },
     {
       "code": "257720",
@@ -7327,7 +7817,12 @@
             "maxDays": 160
           }
         }
-      }
+      },
+      "opMargin": 18.41,
+      "opMarginChange": -1.51,
+      "roeChange": -9.31,
+      "guidanceDir": "down",
+      "guidanceChg90d": -6.44
     },
     {
       "code": "263750",
@@ -7398,7 +7893,12 @@
             "maxDays": 187
           }
         }
-      }
+      },
+      "opMargin": -4.05,
+      "opMarginChange": -0.5,
+      "roeChange": -8.54,
+      "guidanceDir": "down",
+      "guidanceChg90d": -14.68
     },
     {
       "code": "218410",
@@ -7420,7 +7920,7 @@
       "forwardEps": null,
       "pbr": 4.97,
       "bps": 14581.31,
-      "roe": null,
+      "roe": 8.45,
       "avgPer": 24.85,
       "lowPer": 15.37,
       "highPer": 39.94,
@@ -7469,7 +7969,12 @@
             "maxDays": 573
           }
         }
-      }
+      },
+      "opMargin": 16.62,
+      "opMarginChange": 15.29,
+      "roeChange": 0.14,
+      "guidanceDir": "up",
+      "guidanceChg90d": 16.96
     },
     {
       "code": "068760",
@@ -7540,7 +8045,12 @@
             "maxDays": 220
           }
         }
-      }
+      },
+      "opMargin": 10.46,
+      "opMarginChange": 2.67,
+      "roeChange": 3.36,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "084370",
@@ -7562,7 +8072,7 @@
       "forwardEps": null,
       "pbr": 3.26,
       "bps": 24441.13,
-      "roe": null,
+      "roe": 9.24,
       "avgPer": 26.69,
       "lowPer": 15.26,
       "highPer": 36.76,
@@ -7611,7 +8121,12 @@
             "maxDays": 409
           }
         }
-      }
+      },
+      "opMargin": 14.75,
+      "opMarginChange": -3.35,
+      "roeChange": -6.34,
+      "guidanceDir": "up",
+      "guidanceChg90d": -1.83
     },
     {
       "code": "005290",
@@ -7682,7 +8197,12 @@
             "maxDays": 383
           }
         }
-      }
+      },
+      "opMargin": 14.44,
+      "opMarginChange": -1.32,
+      "roeChange": -6.38,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "095610",
@@ -7704,7 +8224,7 @@
       "forwardEps": null,
       "pbr": 3.49,
       "bps": 26209.5,
-      "roe": null,
+      "roe": 14.53,
       "avgPer": 15.31,
       "lowPer": 8.69,
       "highPer": 30.98,
@@ -7753,7 +8273,12 @@
             "maxDays": 412
           }
         }
-      }
+      },
+      "opMargin": 16.47,
+      "opMarginChange": 0.41,
+      "roeChange": 1.63,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.79
     },
     {
       "code": "440110",
@@ -7824,7 +8349,12 @@
             "maxDays": 328
           }
         }
-      }
+      },
+      "opMargin": -70.81,
+      "opMarginChange": 147.68,
+      "roeChange": -297.43,
+      "guidanceDir": "down",
+      "guidanceChg90d": -9.81
     },
     {
       "code": "237690",
@@ -7846,7 +8376,7 @@
       "forwardEps": null,
       "pbr": 2.97,
       "bps": 29277.68,
-      "roe": null,
+      "roe": 9.27,
       "avgPer": 49.31,
       "lowPer": 38.52,
       "highPer": 61.58,
@@ -7895,7 +8425,12 @@
             "maxDays": 273
           }
         }
-      }
+      },
+      "opMargin": 16.56,
+      "opMarginChange": 6.44,
+      "roeChange": 2.37,
+      "guidanceDir": "down",
+      "guidanceChg90d": -14.7
     },
     {
       "code": "035900",
@@ -7966,7 +8501,12 @@
             "maxDays": 82
           }
         }
-      }
+      },
+      "opMargin": 18.89,
+      "opMarginChange": -2.42,
+      "roeChange": 5.44,
+      "guidanceDir": "down",
+      "guidanceChg90d": -10.74
     },
     {
       "code": "098460",
@@ -8037,7 +8577,12 @@
             "maxDays": 259
           }
         }
-      }
+      },
+      "opMargin": 7.45,
+      "opMarginChange": 5.81,
+      "roeChange": -2.1,
+      "guidanceDir": "up",
+      "guidanceChg90d": 5.98
     },
     {
       "code": "323280",
@@ -8108,7 +8653,12 @@
             "maxDays": 257
           }
         }
-      }
+      },
+      "opMargin": -6.62,
+      "opMarginChange": -16.82,
+      "roeChange": -16.54,
+      "guidanceDir": null,
+      "guidanceChg90d": null
     },
     {
       "code": "121600",
@@ -8179,7 +8729,12 @@
             "maxDays": 383
           }
         }
-      }
+      },
+      "opMargin": 4.19,
+      "opMarginChange": 0.79,
+      "roeChange": 1.42,
+      "guidanceDir": "up",
+      "guidanceChg90d": 35.11
     },
     {
       "code": "AAPL",
@@ -8251,7 +8806,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 33.01,
+      "opMarginChange": 1.04,
+      "roeChange": -33.99,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.41
     },
     {
       "code": "NVDA",
@@ -8323,7 +8883,12 @@
             "maxDays": 128
           }
         }
-      }
+      },
+      "opMargin": 60.38,
+      "opMarginChange": -2.04,
+      "roeChange": -15.54,
+      "guidanceDir": "up",
+      "guidanceChg90d": 27.74
     },
     {
       "code": "GOOGL",
@@ -8394,7 +8959,12 @@
             "maxDays": 168
           }
         }
-      }
+      },
+      "opMargin": 32.03,
+      "opMarginChange": -0.08,
+      "roeChange": 1.03,
+      "guidanceDir": "down",
+      "guidanceChg90d": 0.28
     },
     {
       "code": "MSFT",
@@ -8466,7 +9036,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 46.78,
+      "opMarginChange": 1.16,
+      "roeChange": 0.58,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.93
     },
     {
       "code": "AMZN",
@@ -8538,7 +9113,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 11.16,
+      "opMarginChange": 0.41,
+      "roeChange": -1.83,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.35
     },
     {
       "code": "SPCX",
@@ -8560,7 +9140,7 @@
       "forwardEps": 2.91,
       "pbr": 10.63,
       "bps": 13.02,
-      "roe": null,
+      "roe": -191.88,
       "avgPer": 47.5,
       "lowPer": 38.0,
       "highPer": 57.0,
@@ -8609,7 +9189,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": -11.05,
+      "opMarginChange": -16.34,
+      "roeChange": -208.15,
+      "guidanceDir": "up",
+      "guidanceChg90d": 137.67
     },
     {
       "code": "TSLA",
@@ -8680,7 +9265,12 @@
             "maxDays": 371
           }
         }
-      }
+      },
+      "opMargin": 5.11,
+      "opMarginChange": -2.83,
+      "roeChange": -5.16,
+      "guidanceDir": "down",
+      "guidanceChg90d": -3.92
     },
     {
       "code": "META",
@@ -8751,7 +9341,12 @@
             "maxDays": 376
           }
         }
-      }
+      },
+      "opMargin": 41.44,
+      "opMarginChange": -0.74,
+      "roeChange": -6.31,
+      "guidanceDir": "flat",
+      "guidanceChg90d": -0.36
     },
     {
       "code": "AVGO",
@@ -8822,78 +9417,12 @@
             "maxDays": 589
           }
         }
-      }
-    },
-    {
-      "code": "ANT",
-      "ticker": "ANT",
-      "name": "Anthropic",
-      "market": "NASDAQ",
-      "markets": [
-        "NASDAQ"
-      ],
-      "currency": "USD",
-      "rank": 10,
-      "sector": "Technology",
-      "price": 110.76,
-      "changePct": 4.05,
-      "marketCap": 1480489435136,
-      "trailingPer": null,
-      "forwardPer": 222.04,
-      "trailingEps": -9.88,
-      "forwardEps": 0.5,
-      "pbr": -1.63,
-      "bps": -68.14,
-      "roe": null,
-      "avgPer": null,
-      "lowPer": null,
-      "highPer": null,
-      "fairPrice": null,
-      "fwdFairPrice": null,
-      "disparityPct": null,
-      "fwdDisparityPct": null,
-      "primaryDisparityPct": null,
-      "metricBasis": "N/A",
-      "perPercentile": null,
-      "status": "n/a",
-      "avgPbr": null,
-      "lowPbr": null,
-      "highPbr": null,
-      "pbrFairPrice": null,
-      "pbrDisparityPct": null,
-      "pbrPercentile": null,
-      "pbrStatus": "n/a",
-      "lastDate": "2026-12-01",
-      "cycleStats": {
-        "PER": {
-          "overToUnder": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          },
-          "underToOver": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          }
-        },
-        "PBR": {
-          "overToUnder": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          },
-          "underToOver": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          }
-        }
-      }
+      },
+      "opMargin": 40.81,
+      "opMarginChange": 11.73,
+      "roeChange": 19.74,
+      "guidanceDir": "up",
+      "guidanceChg90d": -1.18
     },
     {
       "code": "MU",
@@ -8904,7 +9433,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 11,
+      "rank": 10,
       "sector": "Technology",
       "price": 717.59,
       "changePct": 3.93,
@@ -8964,7 +9493,12 @@
             "maxDays": 412
           }
         }
-      }
+      },
+      "opMargin": 74.59,
+      "opMarginChange": 48.45,
+      "roeChange": 45.64,
+      "guidanceDir": "up",
+      "guidanceChg90d": 19.28
     },
     {
       "code": "AMD",
@@ -8975,7 +9509,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 12,
+      "rank": 11,
       "sector": "Technology",
       "price": 459.35,
       "changePct": 7.38,
@@ -9035,7 +9569,12 @@
             "maxDays": 439
           }
         }
-      }
+      },
+      "opMargin": 10.66,
+      "opMarginChange": 2.57,
+      "roeChange": 4.03,
+      "guidanceDir": "up",
+      "guidanceChg90d": 14.86
     },
     {
       "code": "ASML",
@@ -9046,7 +9585,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 13,
+      "rank": 12,
       "sector": "Technology",
       "price": 1324.02,
       "changePct": 0.6,
@@ -9106,7 +9645,12 @@
             "maxDays": 493
           }
         }
-      }
+      },
+      "opMargin": 34.6,
+      "opMarginChange": 2.68,
+      "roeChange": 8.02,
+      "guidanceDir": "up",
+      "guidanceChg90d": 10.21
     },
     {
       "code": "COST",
@@ -9117,7 +9661,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 14,
+      "rank": 13,
       "sector": "Consumer Defensive",
       "price": 1073.88,
       "changePct": -0.54,
@@ -9177,7 +9721,12 @@
             "maxDays": 199
           }
         }
-      }
+      },
+      "opMargin": 3.85,
+      "opMarginChange": 0.08,
+      "roeChange": -2.0,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.75
     },
     {
       "code": "PLTR",
@@ -9188,7 +9737,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 15,
+      "rank": 14,
       "sector": "Technology",
       "price": 179.37,
       "changePct": 6.52,
@@ -9248,7 +9797,12 @@
             "maxDays": 431
           }
         }
-      }
+      },
+      "opMargin": 31.59,
+      "opMarginChange": 20.76,
+      "roeChange": 12.76,
+      "guidanceDir": "up",
+      "guidanceChg90d": 10.89
     },
     {
       "code": "CSCO",
@@ -9260,7 +9814,7 @@
         "DOW"
       ],
       "currency": "USD",
-      "rank": 16,
+      "rank": 15,
       "sector": "Technology",
       "price": 100.91,
       "changePct": 2.83,
@@ -9320,7 +9874,12 @@
             "maxDays": 713
           }
         }
-      }
+      },
+      "opMargin": 25.36,
+      "opMarginChange": 3.29,
+      "roeChange": 4.65,
+      "guidanceDir": "up",
+      "guidanceChg90d": 8.07
     },
     {
       "code": "PANW",
@@ -9331,7 +9890,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 17,
+      "rank": 16,
       "sector": "Technology",
       "price": 393.57,
       "changePct": -2.57,
@@ -9391,7 +9950,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 6.05,
+      "opMarginChange": -7.43,
+      "roeChange": -13.37,
+      "guidanceDir": "up",
+      "guidanceChg90d": -5.42
     },
     {
       "code": "TXN",
@@ -9402,7 +9966,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 18,
+      "rank": 17,
       "sector": "Technology",
       "price": 292.79,
       "changePct": 2.93,
@@ -9462,7 +10026,12 @@
             "maxDays": 794
           }
         }
-      }
+      },
+      "opMargin": 34.72,
+      "opMarginChange": 0.57,
+      "roeChange": 2.34,
+      "guidanceDir": "up",
+      "guidanceChg90d": 14.75
     },
     {
       "code": "AMAT",
@@ -9473,7 +10042,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 19,
+      "rank": 18,
       "sector": "Technology",
       "price": 335.6,
       "changePct": 1.2,
@@ -9533,7 +10102,12 @@
             "maxDays": 486
           }
         }
-      }
+      },
+      "opMargin": 29.86,
+      "opMarginChange": 0.91,
+      "roeChange": -3.49,
+      "guidanceDir": "up",
+      "guidanceChg90d": 5.19
     },
     {
       "code": "AMGN",
@@ -9545,7 +10119,7 @@
         "DOW"
       ],
       "currency": "USD",
-      "rank": 20,
+      "rank": 19,
       "sector": "Healthcare",
       "price": 471.92,
       "changePct": 1.16,
@@ -9605,7 +10179,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 24.71,
+      "opMarginChange": 3.0,
+      "roeChange": 19.47,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.98
     },
     {
       "code": "LRCX",
@@ -9616,7 +10195,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 21,
+      "rank": 20,
       "sector": "Technology",
       "price": 203.34,
       "changePct": 2.66,
@@ -9676,7 +10255,12 @@
             "maxDays": 425
           }
         }
-      }
+      },
+      "opMargin": 35.29,
+      "opMarginChange": 3.28,
+      "roeChange": 3.93,
+      "guidanceDir": "up",
+      "guidanceChg90d": 6.05
     },
     {
       "code": "NFLX",
@@ -9687,7 +10271,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 22,
+      "rank": 21,
       "sector": "Communication Services",
       "price": 61.42,
       "changePct": -0.27,
@@ -9747,7 +10331,12 @@
             "maxDays": 349
           }
         }
-      }
+      },
+      "opMargin": 29.49,
+      "opMarginChange": 2.78,
+      "roeChange": 6.05,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.36
     },
     {
       "code": "LIN",
@@ -9758,7 +10347,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 23,
+      "rank": 22,
       "sector": "Basic Materials",
       "price": 522.44,
       "changePct": -1.49,
@@ -9818,7 +10407,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 27.23,
+      "opMarginChange": 1.19,
+      "roeChange": 0.81,
+      "guidanceDir": "down",
+      "guidanceChg90d": 0.23
     },
     {
       "code": "CRWD",
@@ -9829,7 +10423,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 24,
+      "rank": 23,
       "sector": "Technology",
       "price": 231.4,
       "changePct": -1.63,
@@ -9889,7 +10483,12 @@
             "maxDays": 339
           }
         }
-      }
+      },
+      "opMargin": -6.1,
+      "opMarginChange": -3.16,
+      "roeChange": -3.21,
+      "guidanceDir": "up",
+      "guidanceChg90d": 3.68
     },
     {
       "code": "GILD",
@@ -9900,7 +10499,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 25,
+      "rank": 24,
       "sector": "Healthcare",
       "price": 174.67,
       "changePct": -0.22,
@@ -9960,7 +10559,12 @@
             "maxDays": 788
           }
         }
-      }
+      },
+      "opMargin": 39.74,
+      "opMarginChange": 2.89,
+      "roeChange": 35.01,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.37
     },
     {
       "code": "KLAC",
@@ -9971,7 +10575,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 26,
+      "rank": 25,
       "sector": "Technology",
       "price": 149.48,
       "changePct": 2.4,
@@ -10031,7 +10635,12 @@
             "maxDays": 447
           }
         }
-      }
+      },
+      "opMargin": 41.69,
+      "opMarginChange": 0.44,
+      "roeChange": -10.48,
+      "guidanceDir": "up",
+      "guidanceChg90d": 6.56
     },
     {
       "code": "PEP",
@@ -10042,7 +10651,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 27,
+      "rank": 26,
       "sector": "Consumer Defensive",
       "price": 140.84,
       "changePct": -0.95,
@@ -10102,7 +10711,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 14.36,
+      "opMarginChange": 0.29,
+      "roeChange": -12.71,
+      "guidanceDir": "down",
+      "guidanceChg90d": -4.28
     },
     {
       "code": "QCOM",
@@ -10113,7 +10727,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 28,
+      "rank": 27,
       "sector": "Technology",
       "price": 167.99,
       "changePct": -1.6,
@@ -10173,7 +10787,12 @@
             "maxDays": 167
           }
         }
-      }
+      },
+      "opMargin": 20.08,
+      "opMarginChange": -7.82,
+      "roeChange": 18.7,
+      "guidanceDir": "down",
+      "guidanceChg90d": -6.37
     },
     {
       "code": "TMUS",
@@ -10184,7 +10803,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 29,
+      "rank": 28,
       "sector": "Communication Services",
       "price": 168.5,
       "changePct": -0.35,
@@ -10244,7 +10863,12 @@
             "maxDays": 328
           }
         }
-      }
+      },
+      "opMargin": 21.01,
+      "opMarginChange": -1.12,
+      "roeChange": 0.2,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.84
     },
     {
       "code": "ADI",
@@ -10255,7 +10879,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 30,
+      "rank": 29,
       "sector": "Technology",
       "price": 363.25,
       "changePct": 3.53,
@@ -10315,7 +10939,12 @@
             "maxDays": 728
           }
         }
-      }
+      },
+      "opMargin": 27.25,
+      "opMarginChange": 5.29,
+      "roeChange": 2.05,
+      "guidanceDir": "up",
+      "guidanceChg90d": 3.28
     },
     {
       "code": "ISRG",
@@ -10326,7 +10955,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 31,
+      "rank": 30,
       "sector": "Healthcare",
       "price": 420.96,
       "changePct": -1.84,
@@ -10386,7 +11015,12 @@
             "maxDays": 322
           }
         }
-      }
+      },
+      "opMargin": 29.27,
+      "opMarginChange": 1.15,
+      "roeChange": 1.89,
+      "guidanceDir": "up",
+      "guidanceChg90d": 3.3
     },
     {
       "code": "APP",
@@ -10397,7 +11031,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 32,
+      "rank": 31,
       "sector": "Communication Services",
       "price": 429.3,
       "changePct": 4.99,
@@ -10457,7 +11091,12 @@
             "maxDays": 286
           }
         }
-      }
+      },
+      "opMargin": 75.75,
+      "opMarginChange": 16.48,
+      "roeChange": 11.21,
+      "guidanceDir": "up",
+      "guidanceChg90d": 3.06
     },
     {
       "code": "MRVL",
@@ -10468,7 +11107,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 33,
+      "rank": 32,
       "sector": "Technology",
       "price": 151.93,
       "changePct": 4.83,
@@ -10528,7 +11167,12 @@
             "maxDays": 341
           }
         }
-      }
+      },
+      "opMargin": 16.33,
+      "opMarginChange": 22.68,
+      "roeChange": 25.25,
+      "guidanceDir": "up",
+      "guidanceChg90d": 32.91
     },
     {
       "code": "VRTX",
@@ -10539,7 +11183,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 34,
+      "rank": 33,
       "sector": "Healthcare",
       "price": 525.72,
       "changePct": 1.54,
@@ -10599,78 +11243,12 @@
             "maxDays": 221
           }
         }
-      }
-    },
-    {
-      "code": "WDC",
-      "ticker": "WDC",
-      "name": "Western Digital",
-      "market": "NASDAQ",
-      "markets": [
-        "NASDAQ"
-      ],
-      "currency": "USD",
-      "rank": 35,
-      "sector": "Technology",
-      "price": 337.22,
-      "changePct": 4.85,
-      "marketCap": 126229291008,
-      "trailingPer": 11.31,
-      "forwardPer": 8.5,
-      "trailingEps": 29.81,
-      "forwardEps": 39.7,
-      "pbr": 13.49,
-      "bps": 25.0,
-      "roe": 129.6,
-      "avgPer": 14.56,
-      "lowPer": 11.31,
-      "highPer": 22.23,
-      "fairPrice": 434.01,
-      "fwdFairPrice": 577.94,
-      "disparityPct": -22.3,
-      "fwdDisparityPct": -41.65,
-      "primaryDisparityPct": -41.65,
-      "metricBasis": "12M Forward PER",
-      "perPercentile": 0.0,
-      "status": "undervalued",
-      "avgPbr": 3.31,
-      "lowPbr": 1.73,
-      "highPbr": 12.21,
-      "pbrFairPrice": 82.64,
-      "pbrDisparityPct": 308.06,
-      "pbrPercentile": 81.5,
-      "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01",
-      "cycleStats": {
-        "PER": {
-          "overToUnder": {
-            "count": 2,
-            "avgDays": 228,
-            "minDays": 179,
-            "maxDays": 278
-          },
-          "underToOver": {
-            "count": 1,
-            "avgDays": 306,
-            "minDays": 306,
-            "maxDays": 306
-          }
-        },
-        "PBR": {
-          "overToUnder": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          },
-          "underToOver": {
-            "count": 1,
-            "avgDays": 567,
-            "minDays": 567,
-            "maxDays": 567
-          }
-        }
-      }
+      },
+      "opMargin": 37.95,
+      "opMarginChange": 40.07,
+      "roeChange": 24.44,
+      "guidanceDir": "down",
+      "guidanceChg90d": -9.45
     },
     {
       "code": "PDD",
@@ -10681,7 +11259,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 36,
+      "rank": 34,
       "sector": "Consumer Cyclical",
       "price": 87.55,
       "changePct": -0.69,
@@ -10741,7 +11319,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 21.56,
+      "opMarginChange": -5.97,
+      "roeChange": -12.22,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.17
     },
     {
       "code": "ADP",
@@ -10752,7 +11335,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 37,
+      "rank": 35,
       "sector": "Technology",
       "price": 313.18,
       "changePct": -0.63,
@@ -10812,7 +11395,12 @@
             "maxDays": 396
           }
         }
-      }
+      },
+      "opMargin": 26.33,
+      "opMarginChange": 0.01,
+      "roeChange": 7.25,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.93
     },
     {
       "code": "BKNG",
@@ -10823,7 +11411,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 38,
+      "rank": 36,
       "sector": "Consumer Cyclical",
       "price": 149.1,
       "changePct": -0.53,
@@ -10834,7 +11422,7 @@
       "forwardEps": 12.23,
       "pbr": -10.69,
       "bps": -13.95,
-      "roe": null,
+      "roe": 109.92,
       "avgPer": 27.28,
       "lowPer": 22.3,
       "highPer": 30.8,
@@ -10883,7 +11471,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 34.48,
+      "opMarginChange": 2.65,
+      "roeChange": null,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.15
     },
     {
       "code": "MAR",
@@ -10894,7 +11487,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 39,
+      "rank": 37,
       "sector": "Consumer Cyclical",
       "price": 425.96,
       "changePct": 1.19,
@@ -10905,7 +11498,7 @@
       "forwardEps": 13.51,
       "pbr": -21.65,
       "bps": -19.68,
-      "roe": null,
+      "roe": 415.14,
       "avgPer": 30.35,
       "lowPer": 25.67,
       "highPer": 35.81,
@@ -10954,7 +11547,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 15.81,
+      "opMarginChange": 0.5,
+      "roeChange": null,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.95
     },
     {
       "code": "ABNB",
@@ -10965,7 +11563,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 40,
+      "rank": 38,
       "sector": "Consumer Cyclical",
       "price": 181.99,
       "changePct": 2.18,
@@ -11025,78 +11623,12 @@
             "maxDays": 491
           }
         }
-      }
-    },
-    {
-      "code": "SNDK",
-      "ticker": "SNDK",
-      "name": "SanDisk",
-      "market": "NASDAQ",
-      "markets": [
-        "NASDAQ"
-      ],
-      "currency": "USD",
-      "rank": 41,
-      "sector": "Technology",
-      "price": 93.87,
-      "changePct": 4.5,
-      "marketCap": 106853621760,
-      "trailingPer": 5.74,
-      "forwardPer": 2.65,
-      "trailingEps": 16.34,
-      "forwardEps": 35.48,
-      "pbr": 5.96,
-      "bps": 15.74,
-      "roe": 141.17,
-      "avgPer": 1.81,
-      "lowPer": 1.49,
-      "highPer": 2.59,
-      "fairPrice": 29.64,
-      "fwdFairPrice": 64.36,
-      "disparityPct": 216.7,
-      "fwdDisparityPct": 45.85,
-      "primaryDisparityPct": 45.85,
-      "metricBasis": "12M Forward PER",
-      "perPercentile": 81.6,
-      "status": "overvalued",
-      "avgPbr": 1.09,
-      "lowPbr": 0.38,
-      "highPbr": 1.85,
-      "pbrFairPrice": 17.21,
-      "pbrDisparityPct": 445.44,
-      "pbrPercentile": 100.0,
-      "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01",
-      "cycleStats": {
-        "PER": {
-          "overToUnder": {
-            "count": 3,
-            "avgDays": 58,
-            "minDays": 31,
-            "maxDays": 107
-          },
-          "underToOver": {
-            "count": 3,
-            "avgDays": 62,
-            "minDays": 16,
-            "maxDays": 131
-          }
-        },
-        "PBR": {
-          "overToUnder": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          },
-          "underToOver": {
-            "count": 1,
-            "avgDays": 433,
-            "minDays": 433,
-            "maxDays": 433
-          }
-        }
-      }
+      },
+      "opMargin": 20.78,
+      "opMarginChange": -2.22,
+      "roeChange": -0.85,
+      "guidanceDir": "up",
+      "guidanceChg90d": 3.11
     },
     {
       "code": "FTNT",
@@ -11107,7 +11639,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 42,
+      "rank": 39,
       "sector": "Technology",
       "price": 143.71,
       "changePct": -0.49,
@@ -11167,7 +11699,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 30.66,
+      "opMarginChange": 0.38,
+      "roeChange": 32.94,
+      "guidanceDir": "up",
+      "guidanceChg90d": 3.77
     },
     {
       "code": "REGN",
@@ -11178,7 +11715,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 43,
+      "rank": 40,
       "sector": "Healthcare",
       "price": 979.05,
       "changePct": 0.97,
@@ -11238,78 +11775,12 @@
             "maxDays": 578
           }
         }
-      }
-    },
-    {
-      "code": "MRNA",
-      "ticker": "MRNA",
-      "name": "Moderna",
-      "market": "NASDAQ",
-      "markets": [
-        "NASDAQ"
-      ],
-      "currency": "USD",
-      "rank": 44,
-      "sector": "Healthcare",
-      "price": 238.53,
-      "changePct": -2.16,
-      "marketCap": 96514236416,
-      "trailingPer": null,
-      "forwardPer": -56.95,
-      "trailingEps": -6.89,
-      "forwardEps": -4.19,
-      "pbr": 14.1,
-      "bps": 16.92,
-      "roe": -34.5,
-      "avgPer": null,
-      "lowPer": null,
-      "highPer": null,
-      "fairPrice": null,
-      "fwdFairPrice": null,
-      "disparityPct": null,
-      "fwdDisparityPct": null,
-      "primaryDisparityPct": null,
-      "metricBasis": "N/A",
-      "perPercentile": null,
-      "status": "n/a",
-      "avgPbr": 2.43,
-      "lowPbr": 1.16,
-      "highPbr": 3.63,
-      "pbrFairPrice": 41.07,
-      "pbrDisparityPct": 480.79,
-      "pbrPercentile": 98.8,
-      "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01",
-      "cycleStats": {
-        "PER": {
-          "overToUnder": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          },
-          "underToOver": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          }
-        },
-        "PBR": {
-          "overToUnder": {
-            "count": 1,
-            "avgDays": 275,
-            "minDays": 275,
-            "maxDays": 275
-          },
-          "underToOver": {
-            "count": 1,
-            "avgDays": 517,
-            "minDays": 517,
-            "maxDays": 517
-          }
-        }
-      }
+      },
+      "opMargin": 25.81,
+      "opMarginChange": -2.29,
+      "roeChange": -0.62,
+      "guidanceDir": "up",
+      "guidanceChg90d": 23.27
     },
     {
       "code": "CSX",
@@ -11320,7 +11791,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 45,
+      "rank": 41,
       "sector": "Industrials",
       "price": 52.21,
       "changePct": 1.85,
@@ -11380,7 +11851,12 @@
             "maxDays": 408
           }
         }
-      }
+      },
+      "opMargin": 33.48,
+      "opMarginChange": -3.68,
+      "roeChange": -5.8,
+      "guidanceDir": "up",
+      "guidanceChg90d": 3.05
     },
     {
       "code": "CTAS",
@@ -11391,7 +11867,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 46,
+      "rank": 42,
       "sector": "Industrials",
       "price": 225.68,
       "changePct": -0.06,
@@ -11451,7 +11927,12 @@
             "maxDays": 318
           }
         }
-      }
+      },
+      "opMargin": 23.27,
+      "opMarginChange": 0.45,
+      "roeChange": 0.22,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.8
     },
     {
       "code": "ADBE",
@@ -11462,7 +11943,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 47,
+      "rank": 43,
       "sector": "Technology",
       "price": 222.19,
       "changePct": -1.87,
@@ -11522,7 +12003,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 36.63,
+      "opMarginChange": 0.63,
+      "roeChange": 21.92,
+      "guidanceDir": "down",
+      "guidanceChg90d": 0.16
     },
     {
       "code": "CDNS",
@@ -11533,7 +12019,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 48,
+      "rank": 44,
       "sector": "Technology",
       "price": 311.64,
       "changePct": 1.54,
@@ -11593,7 +12079,12 @@
             "maxDays": 154
           }
         }
-      }
+      },
+      "opMargin": 31.15,
+      "opMarginChange": 1.36,
+      "roeChange": -2.32,
+      "guidanceDir": "up",
+      "guidanceChg90d": 3.16
     },
     {
       "code": "SNPS",
@@ -11604,7 +12095,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 49,
+      "rank": 45,
       "sector": "Technology",
       "price": 429.7,
       "changePct": 0.54,
@@ -11664,7 +12155,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 12.97,
+      "opMarginChange": -9.16,
+      "roeChange": -20.47,
+      "guidanceDir": "up",
+      "guidanceChg90d": 6.82
     },
     {
       "code": "MELI",
@@ -11675,7 +12171,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 50,
+      "rank": 46,
       "sector": "Consumer Cyclical",
       "price": 1549.3,
       "changePct": 0.47,
@@ -11735,7 +12231,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 11.08,
+      "opMarginChange": -1.58,
+      "roeChange": -14.33,
+      "guidanceDir": "down",
+      "guidanceChg90d": -7.84
     },
     {
       "code": "ORLY",
@@ -11746,7 +12247,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 51,
+      "rank": 47,
       "sector": "Consumer Cyclical",
       "price": 93.68,
       "changePct": -0.97,
@@ -11806,7 +12307,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 19.46,
+      "opMarginChange": 0.0,
+      "roeChange": null,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.63
     },
     {
       "code": "HON",
@@ -11818,7 +12324,7 @@
         "DOW"
       ],
       "currency": "USD",
-      "rank": 52,
+      "rank": 48,
       "sector": "Industrials",
       "price": 233.2,
       "changePct": 2.2,
@@ -11878,7 +12384,12 @@
             "maxDays": 252
           }
         }
-      }
+      },
+      "opMargin": 17.54,
+      "opMarginChange": -1.67,
+      "roeChange": 3.37,
+      "guidanceDir": "down",
+      "guidanceChg90d": -1.18
     },
     {
       "code": "INTU",
@@ -11889,7 +12400,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 53,
+      "rank": 49,
       "sector": "Technology",
       "price": 268.14,
       "changePct": -0.89,
@@ -11949,7 +12460,12 @@
             "maxDays": 49
           }
         }
-      }
+      },
+      "opMargin": 28.8,
+      "opMarginChange": 2.58,
+      "roeChange": 4.41,
+      "guidanceDir": "down",
+      "guidanceChg90d": -4.08
     },
     {
       "code": "NXPI",
@@ -11960,7 +12476,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 54,
+      "rank": 50,
       "sector": "Technology",
       "price": 265.01,
       "changePct": 2.81,
@@ -12020,7 +12536,12 @@
             "maxDays": 398
           }
         }
-      }
+      },
+      "opMargin": 24.74,
+      "opMarginChange": -2.78,
+      "roeChange": -7.23,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.44
     },
     {
       "code": "PYPL",
@@ -12031,7 +12552,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 55,
+      "rank": 51,
       "sector": "Financial Services",
       "price": 59.4,
       "changePct": 0.41,
@@ -12091,29 +12612,34 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 19.28,
+      "opMarginChange": 1.16,
+      "roeChange": 5.52,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.93
     },
     {
-      "code": "TEM",
-      "ticker": "TEM",
-      "name": "Tempus AI",
+      "code": "MRNA",
+      "ticker": "MRNA",
+      "name": "Moderna",
       "market": "NASDAQ",
       "markets": [
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 56,
+      "rank": 65,
       "sector": "Healthcare",
-      "price": 61.83,
-      "changePct": 3.27,
-      "marketCap": 11277893632,
+      "price": 238.53,
+      "changePct": -2.16,
+      "marketCap": 96514236416,
       "trailingPer": null,
-      "forwardPer": -1483.09,
-      "trailingEps": -1.09,
-      "forwardEps": -0.04,
-      "pbr": 22.49,
-      "bps": 2.75,
-      "roe": -37.55,
+      "forwardPer": -56.95,
+      "trailingEps": -6.89,
+      "forwardEps": -4.19,
+      "pbr": 14.1,
+      "bps": 16.92,
+      "roe": -34.5,
       "avgPer": null,
       "lowPer": null,
       "highPer": null,
@@ -12125,13 +12651,13 @@
       "metricBasis": "N/A",
       "perPercentile": null,
       "status": "n/a",
-      "avgPbr": 25.59,
-      "lowPbr": 21.26,
-      "highPbr": 31.95,
-      "pbrFairPrice": 70.35,
-      "pbrDisparityPct": -12.11,
-      "pbrPercentile": 27.9,
-      "pbrStatus": "fair",
+      "avgPbr": 2.43,
+      "lowPbr": 1.16,
+      "highPbr": 3.63,
+      "pbrFairPrice": 41.07,
+      "pbrDisparityPct": 480.79,
+      "pbrPercentile": 98.8,
+      "pbrStatus": "overvalued",
       "lastDate": "2026-12-01",
       "cycleStats": {
         "PER": {
@@ -12150,19 +12676,24 @@
         },
         "PBR": {
           "overToUnder": {
-            "count": 2,
-            "avgDays": 221,
-            "minDays": 63,
-            "maxDays": 379
+            "count": 1,
+            "avgDays": 275,
+            "minDays": 275,
+            "maxDays": 275
           },
           "underToOver": {
             "count": 1,
-            "avgDays": 260,
-            "minDays": 260,
-            "maxDays": 260
+            "avgDays": 517,
+            "minDays": 517,
+            "maxDays": 517
           }
         }
-      }
+      },
+      "opMargin": -159.94,
+      "opMarginChange": -36.62,
+      "roeChange": 0.05,
+      "guidanceDir": "up",
+      "guidanceChg90d": 9.65
     },
     {
       "code": "AVAV",
@@ -12173,7 +12704,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 57,
+      "rank": 66,
       "sector": "Industrials",
       "price": 102.93,
       "changePct": 2.66,
@@ -12233,7 +12764,240 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": -3.56,
+      "opMarginChange": -10.77,
+      "roeChange": -10.94,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.44
+    },
+    {
+      "code": "SNDK",
+      "ticker": "SNDK",
+      "name": "SanDisk",
+      "market": "NASDAQ",
+      "markets": [
+        "NASDAQ"
+      ],
+      "currency": "USD",
+      "rank": 67,
+      "sector": "Technology",
+      "price": 93.87,
+      "changePct": 4.5,
+      "marketCap": 106853621760,
+      "trailingPer": 5.74,
+      "forwardPer": 2.65,
+      "trailingEps": 16.34,
+      "forwardEps": 35.48,
+      "pbr": 5.96,
+      "bps": 15.74,
+      "roe": 141.17,
+      "avgPer": 1.81,
+      "lowPer": 1.49,
+      "highPer": 2.59,
+      "fairPrice": 29.64,
+      "fwdFairPrice": 64.36,
+      "disparityPct": 216.7,
+      "fwdDisparityPct": 45.85,
+      "primaryDisparityPct": 45.85,
+      "metricBasis": "12M Forward PER",
+      "perPercentile": 81.6,
+      "status": "overvalued",
+      "avgPbr": 1.09,
+      "lowPbr": 0.38,
+      "highPbr": 1.85,
+      "pbrFairPrice": 17.21,
+      "pbrDisparityPct": 445.44,
+      "pbrPercentile": 100.0,
+      "pbrStatus": "overvalued",
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 3,
+            "avgDays": 58,
+            "minDays": 31,
+            "maxDays": 107
+          },
+          "underToOver": {
+            "count": 3,
+            "avgDays": 62,
+            "minDays": 16,
+            "maxDays": 131
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 433,
+            "minDays": 433,
+            "maxDays": 433
+          }
+        }
+      },
+      "opMargin": 61.58,
+      "opMarginChange": 54.69,
+      "roeChange": 90.47,
+      "guidanceDir": "up",
+      "guidanceChg90d": 7.22
+    },
+    {
+      "code": "WDC",
+      "ticker": "WDC",
+      "name": "Western Digital",
+      "market": "NASDAQ",
+      "markets": [
+        "NASDAQ"
+      ],
+      "currency": "USD",
+      "rank": 68,
+      "sector": "Technology",
+      "price": 337.22,
+      "changePct": 4.85,
+      "marketCap": 126229291008,
+      "trailingPer": 11.31,
+      "forwardPer": 8.5,
+      "trailingEps": 29.81,
+      "forwardEps": 39.7,
+      "pbr": 13.49,
+      "bps": 25.0,
+      "roe": 129.6,
+      "avgPer": 14.56,
+      "lowPer": 11.31,
+      "highPer": 22.23,
+      "fairPrice": 434.01,
+      "fwdFairPrice": 577.94,
+      "disparityPct": -22.3,
+      "fwdDisparityPct": -41.65,
+      "primaryDisparityPct": -41.65,
+      "metricBasis": "12M Forward PER",
+      "perPercentile": 0.0,
+      "status": "undervalued",
+      "avgPbr": 3.31,
+      "lowPbr": 1.73,
+      "highPbr": 12.21,
+      "pbrFairPrice": 82.64,
+      "pbrDisparityPct": 308.06,
+      "pbrPercentile": 81.5,
+      "pbrStatus": "overvalued",
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 228,
+            "minDays": 179,
+            "maxDays": 278
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 306,
+            "minDays": 306,
+            "maxDays": 306
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 567,
+            "minDays": 567,
+            "maxDays": 567
+          }
+        }
+      },
+      "opMargin": 35.6,
+      "opMarginChange": 13.23,
+      "roeChange": 69.86,
+      "guidanceDir": "up",
+      "guidanceChg90d": 25.03
+    },
+    {
+      "code": "TEM",
+      "ticker": "TEM",
+      "name": "Tempus AI",
+      "market": "NASDAQ",
+      "markets": [
+        "NASDAQ"
+      ],
+      "currency": "USD",
+      "rank": 69,
+      "sector": "Healthcare",
+      "price": 61.83,
+      "changePct": 3.27,
+      "marketCap": 11277893632,
+      "trailingPer": null,
+      "forwardPer": -1483.09,
+      "trailingEps": -1.09,
+      "forwardEps": -0.04,
+      "pbr": 22.49,
+      "bps": 2.75,
+      "roe": -37.55,
+      "avgPer": null,
+      "lowPer": null,
+      "highPer": null,
+      "fairPrice": null,
+      "fwdFairPrice": null,
+      "disparityPct": null,
+      "fwdDisparityPct": null,
+      "primaryDisparityPct": null,
+      "metricBasis": "N/A",
+      "perPercentile": null,
+      "status": "n/a",
+      "avgPbr": 25.59,
+      "lowPbr": 21.26,
+      "highPbr": 31.95,
+      "pbrFairPrice": 70.35,
+      "pbrDisparityPct": -12.11,
+      "pbrPercentile": 27.9,
+      "pbrStatus": "fair",
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 221,
+            "minDays": 63,
+            "maxDays": 379
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 260,
+            "minDays": 260,
+            "maxDays": 260
+          }
+        }
+      },
+      "opMargin": -19.88,
+      "opMarginChange": 79.79,
+      "roeChange": 1202.92,
+      "guidanceDir": "up",
+      "guidanceChg90d": -73.49
     },
     {
       "code": "RXRX",
@@ -12244,7 +13008,7 @@
         "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 58,
+      "rank": 70,
       "sector": "Healthcare",
       "price": 3.33,
       "changePct": 9.54,
@@ -12304,55 +13068,60 @@
             "maxDays": 326
           }
         }
-      }
+      },
+      "opMargin": -872.83,
+      "opMarginChange": -53.85,
+      "roeChange": -12.2,
+      "guidanceDir": "up",
+      "guidanceChg90d": 11.24
     },
     {
-      "code": "LLY",
-      "ticker": "LLY",
-      "name": "Eli Lilly",
-      "market": "NYSE",
+      "code": "ANT",
+      "ticker": "ANT",
+      "name": "Anthropic",
+      "market": "NASDAQ",
       "markets": [
-        "NYSE"
+        "NASDAQ"
       ],
       "currency": "USD",
-      "rank": 1,
-      "sector": "Healthcare",
-      "price": 1376.94,
-      "changePct": -1.25,
-      "marketCap": 1226502438912,
-      "trailingPer": 45.25,
-      "forwardPer": 26.96,
-      "trailingEps": 30.43,
-      "forwardEps": 51.08,
-      "pbr": 30.47,
-      "bps": 45.19,
-      "roe": 86.02,
-      "avgPer": 47.64,
-      "lowPer": 38.96,
-      "highPer": 97.66,
-      "fairPrice": 1449.61,
-      "fwdFairPrice": 2433.22,
-      "disparityPct": -5.01,
-      "fwdDisparityPct": -43.41,
-      "primaryDisparityPct": -43.41,
-      "metricBasis": "12M Forward PER",
-      "perPercentile": 0.0,
-      "status": "undervalued",
-      "avgPbr": 34.29,
-      "lowPbr": 28.96,
-      "highPbr": 50.71,
-      "pbrFairPrice": 1549.59,
-      "pbrDisparityPct": -11.14,
-      "pbrPercentile": 32.2,
-      "pbrStatus": "fair",
+      "rank": 71,
+      "sector": "Technology",
+      "price": 110.76,
+      "changePct": 4.05,
+      "marketCap": 1480489435136,
+      "trailingPer": null,
+      "forwardPer": 222.04,
+      "trailingEps": -9.88,
+      "forwardEps": 0.5,
+      "pbr": -1.63,
+      "bps": -68.14,
+      "roe": null,
+      "avgPer": null,
+      "lowPer": null,
+      "highPer": null,
+      "fairPrice": null,
+      "fwdFairPrice": null,
+      "disparityPct": null,
+      "fwdDisparityPct": null,
+      "primaryDisparityPct": null,
+      "metricBasis": "N/A",
+      "perPercentile": null,
+      "status": "n/a",
+      "avgPbr": null,
+      "lowPbr": null,
+      "highPbr": null,
+      "pbrFairPrice": null,
+      "pbrDisparityPct": null,
+      "pbrPercentile": null,
+      "pbrStatus": "n/a",
       "lastDate": "2026-12-01",
       "cycleStats": {
         "PER": {
           "overToUnder": {
-            "count": 1,
-            "avgDays": 612,
-            "minDays": 612,
-            "maxDays": 612
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
           },
           "underToOver": {
             "count": 0,
@@ -12363,10 +13132,10 @@
         },
         "PBR": {
           "overToUnder": {
-            "count": 1,
-            "avgDays": 612,
-            "minDays": 612,
-            "maxDays": 612
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
           },
           "underToOver": {
             "count": 0,
@@ -12375,78 +13144,12 @@
             "maxDays": null
           }
         }
-      }
-    },
-    {
-      "code": "GEV",
-      "ticker": "GEV",
-      "name": "GE Vernova",
-      "market": "NYSE",
-      "markets": [
-        "NYSE"
-      ],
-      "currency": "USD",
-      "rank": 2,
-      "sector": "Industrials",
-      "price": 802.72,
-      "changePct": 3.41,
-      "marketCap": 212461568000,
-      "trailingPer": 21.07,
-      "forwardPer": 30.59,
-      "trailingEps": 38.09,
-      "forwardEps": 26.24,
-      "pbr": 18.67,
-      "bps": 43.0,
-      "roe": 93.04,
-      "avgPer": 40.39,
-      "lowPer": 32.44,
-      "highPer": 63.67,
-      "fairPrice": 1538.53,
-      "fwdFairPrice": 1059.78,
-      "disparityPct": -47.83,
-      "fwdDisparityPct": -24.26,
-      "primaryDisparityPct": -24.26,
-      "metricBasis": "12M Forward PER",
-      "perPercentile": 18.4,
-      "status": "undervalued",
-      "avgPbr": 15.59,
-      "lowPbr": 8.03,
-      "highPbr": 20.06,
-      "pbrFairPrice": 670.58,
-      "pbrDisparityPct": 19.71,
-      "pbrPercentile": 70.1,
-      "pbrStatus": "overvalued",
-      "lastDate": "2026-12-01",
-      "cycleStats": {
-        "PER": {
-          "overToUnder": {
-            "count": 2,
-            "avgDays": 236,
-            "minDays": 124,
-            "maxDays": 348
-          },
-          "underToOver": {
-            "count": 1,
-            "avgDays": 129,
-            "minDays": 129,
-            "maxDays": 129
-          }
-        },
-        "PBR": {
-          "overToUnder": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          },
-          "underToOver": {
-            "count": 1,
-            "avgDays": 483,
-            "minDays": 483,
-            "maxDays": 483
-          }
-        }
-      }
+      },
+      "opMargin": -143.08,
+      "opMarginChange": 628.94,
+      "roeChange": null,
+      "guidanceDir": "up",
+      "guidanceChg90d": null
     },
     {
       "code": "PFE",
@@ -12457,7 +13160,7 @@
         "NYSE"
       ],
       "currency": "USD",
-      "rank": 3,
+      "rank": 72,
       "sector": "Healthcare",
       "price": 28.27,
       "changePct": -1.12,
@@ -12517,7 +13220,12 @@
             "maxDays": 574
           }
         }
-      }
+      },
+      "opMargin": 27.82,
+      "opMarginChange": 4.34,
+      "roeChange": -0.12,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.0
     },
     {
       "code": "MO",
@@ -12528,7 +13236,7 @@
         "NYSE"
       ],
       "currency": "USD",
-      "rank": 4,
+      "rank": 73,
       "sector": "Consumer Defensive",
       "price": 75.64,
       "changePct": -1.03,
@@ -12588,7 +13296,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 59.76,
+      "opMarginChange": 2.87,
+      "roeChange": null,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.16
     },
     {
       "code": "GLW",
@@ -12599,7 +13312,7 @@
         "NYSE"
       ],
       "currency": "USD",
-      "rank": 5,
+      "rank": 74,
       "sector": "Technology",
       "price": 118.17,
       "changePct": 8.81,
@@ -12659,7 +13372,12 @@
             "maxDays": 603
           }
         }
-      }
+      },
+      "opMargin": 14.58,
+      "opMarginChange": 5.93,
+      "roeChange": 8.78,
+      "guidanceDir": "up",
+      "guidanceChg90d": 5.33
     },
     {
       "code": "STZ",
@@ -12670,7 +13388,7 @@
         "NYSE"
       ],
       "currency": "USD",
-      "rank": 6,
+      "rank": 75,
       "sector": "Consumer Defensive",
       "price": 143.6,
       "changePct": 3.04,
@@ -12730,7 +13448,164 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 31.33,
+      "opMarginChange": -1.63,
+      "roeChange": 22.05,
+      "guidanceDir": "down",
+      "guidanceChg90d": -2.21
+    },
+    {
+      "code": "GEV",
+      "ticker": "GEV",
+      "name": "GE Vernova",
+      "market": "NYSE",
+      "markets": [
+        "NYSE"
+      ],
+      "currency": "USD",
+      "rank": 76,
+      "sector": "Industrials",
+      "price": 802.72,
+      "changePct": 3.41,
+      "marketCap": 212461568000,
+      "trailingPer": 21.07,
+      "forwardPer": 30.59,
+      "trailingEps": 38.09,
+      "forwardEps": 26.24,
+      "pbr": 18.67,
+      "bps": 43.0,
+      "roe": 93.04,
+      "avgPer": 40.39,
+      "lowPer": 32.44,
+      "highPer": 63.67,
+      "fairPrice": 1538.53,
+      "fwdFairPrice": 1059.78,
+      "disparityPct": -47.83,
+      "fwdDisparityPct": -24.26,
+      "primaryDisparityPct": -24.26,
+      "metricBasis": "12M Forward PER",
+      "perPercentile": 18.4,
+      "status": "undervalued",
+      "avgPbr": 15.59,
+      "lowPbr": 8.03,
+      "highPbr": 20.06,
+      "pbrFairPrice": 670.58,
+      "pbrDisparityPct": 19.71,
+      "pbrPercentile": 70.1,
+      "pbrStatus": "overvalued",
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 236,
+            "minDays": 124,
+            "maxDays": 348
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 129,
+            "minDays": 129,
+            "maxDays": 129
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 483,
+            "minDays": 483,
+            "maxDays": 483
+          }
+        }
+      },
+      "opMargin": 3.65,
+      "opMarginChange": 2.3,
+      "roeChange": 27.43,
+      "guidanceDir": "up",
+      "guidanceChg90d": 7.28
+    },
+    {
+      "code": "LLY",
+      "ticker": "LLY",
+      "name": "Eli Lilly",
+      "market": "NYSE",
+      "markets": [
+        "NYSE"
+      ],
+      "currency": "USD",
+      "rank": 77,
+      "sector": "Healthcare",
+      "price": 1376.94,
+      "changePct": -1.25,
+      "marketCap": 1226502438912,
+      "trailingPer": 45.25,
+      "forwardPer": 26.96,
+      "trailingEps": 30.43,
+      "forwardEps": 51.08,
+      "pbr": 30.47,
+      "bps": 45.19,
+      "roe": 86.02,
+      "avgPer": 47.64,
+      "lowPer": 38.96,
+      "highPer": 97.66,
+      "fairPrice": 1449.61,
+      "fwdFairPrice": 2433.22,
+      "disparityPct": -5.01,
+      "fwdDisparityPct": -43.41,
+      "primaryDisparityPct": -43.41,
+      "metricBasis": "12M Forward PER",
+      "perPercentile": 0.0,
+      "status": "undervalued",
+      "avgPbr": 34.29,
+      "lowPbr": 28.96,
+      "highPbr": 50.71,
+      "pbrFairPrice": 1549.59,
+      "pbrDisparityPct": -11.14,
+      "pbrPercentile": 32.2,
+      "pbrStatus": "fair",
+      "lastDate": "2026-12-01",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 612,
+            "minDays": 612,
+            "maxDays": 612
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 1,
+            "avgDays": 612,
+            "minDays": 612,
+            "maxDays": 612
+          },
+          "underToOver": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          }
+        }
+      },
+      "opMargin": 45.56,
+      "opMarginChange": 7.73,
+      "roeChange": 3.58,
+      "guidanceDir": "up",
+      "guidanceChg90d": 8.14
     },
     {
       "code": "WMT",
@@ -12801,7 +13676,12 @@
             "maxDays": 794
           }
         }
-      }
+      },
+      "opMargin": 4.18,
+      "opMarginChange": -0.13,
+      "roeChange": 0.62,
+      "guidanceDir": "down",
+      "guidanceChg90d": -0.12
     },
     {
       "code": "JPM",
@@ -12872,7 +13752,12 @@
             "maxDays": 754
           }
         }
-      }
+      },
+      "opMargin": 44.79,
+      "opMarginChange": null,
+      "roeChange": -1.35,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.91
     },
     {
       "code": "V",
@@ -12943,7 +13828,12 @@
             "maxDays": 944
           }
         }
-      }
+      },
+      "opMargin": 65.08,
+      "opMarginChange": -1.31,
+      "roeChange": 12.05,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.63
     },
     {
       "code": "JNJ",
@@ -13014,7 +13904,12 @@
             "maxDays": 215
           }
         }
-      }
+      },
+      "opMargin": 27.17,
+      "opMarginChange": 3.25,
+      "roeChange": 13.19,
+      "guidanceDir": "down",
+      "guidanceChg90d": -5.66
     },
     {
       "code": "CVX",
@@ -13085,7 +13980,12 @@
             "maxDays": 329
           }
         }
-      }
+      },
+      "opMargin": 9.04,
+      "opMarginChange": -0.74,
+      "roeChange": -4.99,
+      "guidanceDir": "up",
+      "guidanceChg90d": 24.47
     },
     {
       "code": "KO",
@@ -13156,7 +14056,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 31.1,
+      "opMarginChange": 1.3,
+      "roeChange": -2.03,
+      "guidanceDir": "down",
+      "guidanceChg90d": 0.24
     },
     {
       "code": "PG",
@@ -13227,7 +14132,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 22.69,
+      "opMarginChange": -1.57,
+      "roeChange": -1.09,
+      "guidanceDir": "down",
+      "guidanceChg90d": 0.42
     },
     {
       "code": "HD",
@@ -13298,7 +14208,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 12.68,
+      "opMarginChange": -0.81,
+      "roeChange": -112.5,
+      "guidanceDir": "down",
+      "guidanceChg90d": -2.25
     },
     {
       "code": "MRK",
@@ -13369,7 +14284,12 @@
             "maxDays": 524
           }
         }
-      }
+      },
+      "opMargin": 34.01,
+      "opMarginChange": 2.5,
+      "roeChange": -2.26,
+      "guidanceDir": "down",
+      "guidanceChg90d": -6.15
     },
     {
       "code": "UNH",
@@ -13440,7 +14360,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 4.24,
+      "opMarginChange": -3.83,
+      "roeChange": -2.74,
+      "guidanceDir": "up",
+      "guidanceChg90d": 4.6
     },
     {
       "code": "CAT",
@@ -13511,7 +14436,12 @@
             "maxDays": 671
           }
         }
-      }
+      },
+      "opMargin": 16.5,
+      "opMarginChange": -3.67,
+      "roeChange": -13.7,
+      "guidanceDir": "down",
+      "guidanceChg90d": -0.67
     },
     {
       "code": "GS",
@@ -13582,7 +14512,12 @@
             "maxDays": 648
           }
         }
-      }
+      },
+      "opMargin": 39.5,
+      "opMarginChange": null,
+      "roeChange": 2.51,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.3
     },
     {
       "code": "IBM",
@@ -13653,7 +14588,12 @@
             "maxDays": 275
           }
         }
-      }
+      },
+      "opMargin": 18.5,
+      "opMarginChange": 2.45,
+      "roeChange": 10.39,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.61
     },
     {
       "code": "DIS",
@@ -13724,7 +14664,12 @@
             "maxDays": 249
           }
         }
-      }
+      },
+      "opMargin": 16.12,
+      "opMarginChange": 1.47,
+      "roeChange": -2.42,
+      "guidanceDir": "up",
+      "guidanceChg90d": 3.47
     },
     {
       "code": "AXP",
@@ -13795,7 +14740,12 @@
             "maxDays": 417
           }
         }
-      }
+      },
+      "opMargin": 19.36,
+      "opMarginChange": null,
+      "roeChange": -1.11,
+      "guidanceDir": "flat",
+      "guidanceChg90d": 0.33
     },
     {
       "code": "VZ",
@@ -13866,7 +14816,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 21.17,
+      "opMarginChange": -0.11,
+      "roeChange": -1.2,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.49
     },
     {
       "code": "MCD",
@@ -13937,7 +14892,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 46.1,
+      "opMarginChange": 0.38,
+      "roeChange": null,
+      "guidanceDir": "down",
+      "guidanceChg90d": -2.43
     },
     {
       "code": "CRM",
@@ -14008,7 +14968,12 @@
             "maxDays": 280
           }
         }
-      }
+      },
+      "opMargin": 21.47,
+      "opMarginChange": 1.24,
+      "roeChange": 2.48,
+      "guidanceDir": "up",
+      "guidanceChg90d": 0.69
     },
     {
       "code": "BA",
@@ -14030,7 +14995,7 @@
       "forwardEps": 2.07,
       "pbr": 20.87,
       "bps": 8.26,
-      "roe": null,
+      "roe": 41.02,
       "avgPer": 88.25,
       "lowPer": 23.05,
       "highPer": 96.77,
@@ -14079,7 +15044,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": -6.05,
+      "opMarginChange": 10.22,
+      "roeChange": null,
+      "guidanceDir": "down",
+      "guidanceChg90d": -49.78
     },
     {
       "code": "MMM",
@@ -14150,7 +15120,12 @@
             "maxDays": 426
           }
         }
-      }
+      },
+      "opMargin": 19.2,
+      "opMarginChange": -0.42,
+      "roeChange": -39.5,
+      "guidanceDir": "up",
+      "guidanceChg90d": 1.46
     },
     {
       "code": "SHW",
@@ -14221,7 +15196,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 16.11,
+      "opMarginChange": -0.18,
+      "roeChange": -10.33,
+      "guidanceDir": "down",
+      "guidanceChg90d": -3.25
     },
     {
       "code": "TRV",
@@ -14292,7 +15272,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 16.84,
+      "opMarginChange": 2.68,
+      "roeChange": 1.18,
+      "guidanceDir": "up",
+      "guidanceChg90d": 2.95
     },
     {
       "code": "NKE",
@@ -14363,7 +15348,12 @@
             "maxDays": null
           }
         }
-      }
+      },
+      "opMargin": 8.18,
+      "opMarginChange": 0.19,
+      "roeChange": -3.45,
+      "guidanceDir": "down",
+      "guidanceChg90d": -39.91
     }
   ]
 }

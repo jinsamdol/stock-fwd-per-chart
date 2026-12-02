@@ -108,6 +108,23 @@
         </div>
       </div>
 
+      <!-- Decision Synthesis Strip (Valuation x Expectation Momentum) -->
+      <div id="decisionBanner" class="decision-banner tone-neutral">
+        <div class="decision-main">
+          <div class="decision-badges">
+            <span id="decValBadge" class="dec-pill dec-val">밸류에이션 -</span>
+            <span class="dec-x">×</span>
+            <span id="decExpBadge" class="dec-pill dec-exp">기대심리 -</span>
+          </div>
+          <div class="decision-verdict-row">
+            <strong id="decAction" class="decision-action">종목을 선택하면 종합 판단이 표시됩니다</strong>
+            <span class="decision-ref-tag">통계 참고용</span>
+          </div>
+          <p id="decDetail" class="decision-detail">-</p>
+        </div>
+        <div id="decReasons" class="decision-reasons"></div>
+      </div>
+
       <!-- Insight KPI Cards -->
       <div class="kpi-grid">
         <div class="kpi-card primary-card">
@@ -197,6 +214,80 @@
           <div id="subLegend" class="chart-legend">-</div>
         </div>
         <div id="subChart" class="chart-canvas sub-canvas"></div>
+      </div>
+
+      <!-- Profitability Trend & Consensus Guidance Panels -->
+      <div class="analytics-grid">
+        <!-- Operating Margin & ROE Trend Panel -->
+        <div class="analytics-card">
+          <div class="analytics-header">
+            <div>
+              <h3 class="analytics-title">수익성 추이 (영업이익률 · ROE 변화)</h3>
+              <p class="analytics-sub">연간 영업이익률·ROE 흐름과 최근 분기 영업이익률로 본업 체력 점검</p>
+            </div>
+            <span id="profTrendBadge" class="heat-badge heat-calm">-</span>
+          </div>
+
+          <div class="prof-kpi-row">
+            <div class="sig-box">
+              <div class="sig-label">최근 영업이익률 (YoY 변화)</div>
+              <div id="profOpVal" class="sig-val">-</div>
+              <div id="profOpSub" class="sig-sub">-</div>
+            </div>
+            <div class="sig-box">
+              <div class="sig-label">최근 ROE (YoY 변화)</div>
+              <div id="profRoeVal" class="sig-val">-</div>
+              <div id="profRoeSub" class="sig-sub">-</div>
+            </div>
+          </div>
+
+          <div class="cycle-table-wrap">
+            <table class="cycle-table">
+              <thead>
+                <tr>
+                  <th>연도</th>
+                  <th>영업이익률</th>
+                  <th>ROE</th>
+                </tr>
+              </thead>
+              <tbody id="profAnnualBody">
+                <tr><td colspan="3" class="cycle-sub">데이터 로딩 중...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="profQuarterStrip" class="quarter-strip"></div>
+        </div>
+
+        <!-- Consensus Guidance Revisions Panel -->
+        <div class="analytics-card">
+          <div class="analytics-header">
+            <div>
+              <h3 class="analytics-title">컨센서스 가이던스 (EPS 상향 · 하향)</h3>
+              <p class="analytics-sub">애널리스트 추정 EPS의 최근 30일·90일 변화율과 상향/하향 건수</p>
+            </div>
+            <span id="guidDirBadge" class="heat-badge heat-calm">-</span>
+          </div>
+
+          <div class="cycle-table-wrap">
+            <table class="cycle-table">
+              <thead>
+                <tr>
+                  <th>추정 기간</th>
+                  <th>현재 EPS</th>
+                  <th>30일 변화</th>
+                  <th>90일 변화</th>
+                  <th>30일 상향/하향</th>
+                </tr>
+              </thead>
+              <tbody id="guidTableBody">
+                <tr><td colspan="5" class="cycle-sub">데이터 로딩 중...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="guidSummaryNote" class="cycle-note">-</div>
+        </div>
       </div>
 
       <!-- Bottom Analytics: Valuation Cycle Stats + Overvaluation Exit Signals -->
@@ -289,7 +380,7 @@
           <h2>시장 심리 지수 &amp; VIX 변동성</h2>
           <span id="sentStatusPill" class="status-pill">-</span>
         </div>
-        <p class="sub-meta">공개 시장 가격 데이터 4종(S&amp;P 500 모멘텀 · VIX 변동성 · HYG/TLT 위험선호 · 174종목 밸류에이션 폭)으로 자체 산출한 0~100 심리 지표</p>
+        <p class="sub-meta">공개 시장 가격 데이터 4종(S&amp;P 500 모멘텀 · VIX 변동성 · HYG/TLT 위험선호 · <span class="sent-stock-count">전체</span> 밸류에이션 폭)으로 자체 산출한 0~100 심리 지표</p>
       </div>
       <a
         href="https://edition.cnn.com/markets/fear-and-greed"
@@ -340,7 +431,7 @@
 
       <div class="kpi-card">
         <div class="kpi-head">
-          <span class="kpi-label">174종목 밸류에이션 폭</span>
+          <span class="kpi-label"><span class="sent-stock-count">전체</span> 밸류에이션 폭</span>
           <span class="kpi-tag tag-sent-breadth"><i class="swatch swatch-sent-breadth"></i>빨강선</span>
         </div>
         <div id="sentBreadthVal" class="kpi-value">-</div>
@@ -381,7 +472,7 @@
     </div>
 
     <footer class="disclaimer">
-      본 시장 심리 지수는 공개 시장 가격 데이터(^GSPC, ^VIX, HYG, TLT 및 본 대시보드 174종목 밸류에이션 비율)를 활용해 자체 산출한 참고 지표이며, CNN Fear &amp; Greed Index와는 독립적인 모델입니다.
+      본 시장 심리 지수는 공개 시장 가격 데이터(^GSPC, ^VIX, HYG, TLT 및 본 대시보드 <span class="sent-stock-count">전체</span> 밸류에이션 비율)를 활용해 자체 산출한 참고 지표이며, CNN Fear &amp; Greed Index와는 독립적인 모델입니다.
     </footer>
   </main>
 

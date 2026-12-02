@@ -103,7 +103,8 @@
   function fmtPrice(v, currency = "KRW") {
     if (v == null || Number.isNaN(v)) return "-";
     if (currency === "USD") {
-      return `$${Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const sign = v < 0 ? "-" : "";
+      return `${sign}$${Math.abs(Number(v)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
     return `${Math.round(v).toLocaleString("ko-KR")}원`;
   }
@@ -129,6 +130,158 @@
     if (v == null || Number.isNaN(v)) return "-";
     const sign = v > 0 ? "+" : "";
     return `${sign}${v.toFixed(1)}%`;
+  }
+
+  function fmtSignedPp(v) {
+    if (v == null || Number.isNaN(v)) return "-";
+    const sign = v > 0 ? "+" : "";
+    return `${sign}${v.toFixed(1)}%p`;
+  }
+
+  const DECISION_MATRIX = {
+    "undervalued:up": {
+      action: "분할 매수 유리 구간",
+      tone: "buy",
+      detail: "역사적 저평가 구간에 수익성·가이던스 개선이 동반되고 있습니다. 분할 진입을 우선 검토할 구간입니다.",
+    },
+    "undervalued:flat": {
+      action: "저평가 관망 · 분할 접근",
+      tone: "buy-soft",
+      detail: "밸류에이션 할인 폭은 크지만 실적 모멘텀은 보합세입니다. 반등 촉매를 살피며 천천히 분할 접근할 구간입니다.",
+    },
+    "undervalued:down": {
+      action: "밸류 트랩 주의 · 바닥 확인",
+      tone: "caution",
+      detail: "주가는 싸 보이나 수익성·가이던스가 꺾이고 있습니다. 실적 하향이 멈추는 시점을 확인한 뒤 접근하는 편이 안전합니다.",
+    },
+    "undervalued:unknown": {
+      action: "저평가 구간 · 펀더멘털 추가 확인",
+      tone: "buy-soft",
+      detail: "역사적 밴드 대비 저평가이나 컨센서스·수익성 추이 데이터가 부족합니다. 최근 공시 실적을 함께 확인하세요.",
+    },
+    "fair:up": {
+      action: "보유 · 눌림목 매수 검토",
+      tone: "buy-soft",
+      detail: "적정 가치 부근에서 실적 기대심리가 상승하고 있습니다. 보유 유지 또는 단기 조정 시 분할 매수 참고 구간입니다.",
+    },
+    "fair:flat": {
+      action: "중립 · 보유 관망",
+      tone: "neutral",
+      detail: "밸류에이션과 기대심리 모두 중립 구간입니다. 밴드 이탈이나 실적 추세 변화 전까지 관망이 유리합니다.",
+    },
+    "fair:down": {
+      action: "보수적 관망 · 비중 점검",
+      tone: "caution",
+      detail: "적정가 부근이나 기대심리가 꺾이고 있습니다. 신규 매수보다 실적 추이를 살피며 보유 비중을 점검할 구간입니다.",
+    },
+    "fair:unknown": {
+      action: "적정 가치 · 중립 관망",
+      tone: "neutral",
+      detail: "역사적 평균 부근이나 수익성·가이던스 추이 데이터가 부족합니다.",
+    },
+    "overvalued:up": {
+      action: "보유 · 추세 추종 (과열 체크)",
+      tone: "warn",
+      detail: "고평가 구간이지만 실적 기대감이 뒷받침되고 있습니다. 추세를 따르되 하단 과열 지표(RSI·200일선)를 함께 점검하세요.",
+    },
+    "overvalued:flat": {
+      action: "신규 추격 자제 · 일부 익절 검토",
+      tone: "warn",
+      detail: "밸류에이션 부담이 높고 추가 상향 모멘텀은 둔화되었습니다. 신규 추격 매수보다 분할 익절을 검토할 구간입니다.",
+    },
+    "overvalued:down": {
+      action: "분할 익절 · 매도 경계 구간",
+      tone: "sell",
+      detail: "고평가 상태에서 수익성·가이던스가 꺾이고 있습니다. 밸류에이션 정상화 위험이 커 분할 익절과 리스크 관리가 필요한 구간입니다.",
+    },
+    "overvalued:unknown": {
+      action: "고평가 경계 · 실적 확인 필요",
+      tone: "warn",
+      detail: "역사적 밴드 대비 고평가 구간이나 실적·가이던스 데이터가 부족합니다. 추격 매수에 유의하세요.",
+    },
+    "n/a": {
+      action: "밸류에이션 산출 불가 · 개별 확인",
+      tone: "neutral",
+      detail: "적자 또는 상장 초기 등으로 역사적 밴드 산출이 어렵습니다. PBR 모드 전환이나 개별 재무 공시를 참고하세요.",
+    },
+  };
+
+  function assessExpectationMomentum(meta, profitability, guidance) {
+    let score = 0;
+    let signals = 0;
+    const reasons = [];
+
+    const gDir = (guidance && guidance.direction) || meta.guidanceDir || null;
+    if (gDir) {
+      signals += 1;
+      const g90 = guidance && guidance.chg90dPct != null ? guidance.chg90dPct : meta.guidanceChg90d;
+      const up30 = guidance && guidance.up30d != null ? guidance.up30d : null;
+      const dn30 = guidance && guidance.down30d != null ? guidance.down30d : null;
+      const gSub =
+        g90 != null
+          ? `90일 ${fmtSignedPct(g90)}`
+          : up30 != null || dn30 != null
+          ? `▲${up30 || 0}/▼${dn30 || 0}`
+          : "";
+      if (gDir === "up") {
+        score += 2;
+        reasons.push({ text: `EPS 가이던스 상향 ${gSub}`.trim(), cls: "pos" });
+      } else if (gDir === "down") {
+        score -= 2;
+        reasons.push({ text: `EPS 가이던스 하향 ${gSub}`.trim(), cls: "neg" });
+      } else {
+        reasons.push({ text: `EPS 가이던스 유지 ${gSub}`.trim(), cls: "" });
+      }
+    }
+
+    const omChg =
+      profitability && profitability.opMarginChange != null
+        ? profitability.opMarginChange
+        : meta.opMarginChange;
+    if (omChg != null && !Number.isNaN(omChg)) {
+      signals += 1;
+      if (omChg >= 1.0) {
+        score += 1;
+        reasons.push({ text: `영업이익률 ${fmtSignedPp(omChg)}`, cls: "pos" });
+      } else if (omChg <= -1.0) {
+        score -= 1;
+        reasons.push({ text: `영업이익률 ${fmtSignedPp(omChg)}`, cls: "neg" });
+      } else {
+        reasons.push({ text: `영업이익률 ${fmtSignedPp(omChg)}`, cls: "" });
+      }
+    }
+
+    const roeChg =
+      profitability && profitability.roeChange != null ? profitability.roeChange : meta.roeChange;
+    if (roeChg != null && !Number.isNaN(roeChg)) {
+      signals += 1;
+      if (roeChg >= 1.5) {
+        score += 1;
+        reasons.push({ text: `ROE ${fmtSignedPp(roeChg)}`, cls: "pos" });
+      } else if (roeChg <= -1.5) {
+        score -= 1;
+        reasons.push({ text: `ROE ${fmtSignedPp(roeChg)}`, cls: "neg" });
+      } else {
+        reasons.push({ text: `ROE ${fmtSignedPp(roeChg)}`, cls: "" });
+      }
+    }
+
+    if (signals === 0) {
+      return {
+        dir: "unknown",
+        label: "기대심리 근거 부족",
+        arrow: "·",
+        cls: "disp-na",
+        reasons: [{ text: "가이던스·연간 수익성 변화 데이터 없음", cls: "" }],
+      };
+    }
+    if (score >= 1) {
+      return { dir: "up", label: "기대심리 상승 ▲", arrow: "▲", cls: "disp-under", reasons };
+    }
+    if (score <= -1) {
+      return { dir: "down", label: "기대심리 꺾임 ▼", arrow: "▼", cls: "disp-over", reasons };
+    }
+    return { dir: "flat", label: "기대심리 유지 ━", arrow: "━", cls: "disp-fair", reasons };
   }
 
   function statusInfo(status) {
@@ -308,7 +461,7 @@
 
   function applyTimeRange(rangeKey) {
     state.range = rangeKey;
-    document.querySelectorAll(".range-btn").forEach((btn) => {
+    document.querySelectorAll("#stocksView .range-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.range === rangeKey);
     });
 
@@ -327,7 +480,13 @@
     else if (rangeKey === "3Y") fromDate.setFullYear(fromDate.getFullYear() - 3);
 
     const fromStr = fromDate.toISOString().slice(0, 10);
+    const firstStr = candles[0].time;
     const toStr = candles[candles.length - 1].time;
+    if (candles.length < 20 || fromStr <= firstStr) {
+      mainChart.timeScale().fitContent();
+      subChart.timeScale().fitContent();
+      return;
+    }
     mainChart.timeScale().setVisibleRange({ from: fromStr, to: toStr });
     subChart.timeScale().setVisibleRange({ from: fromStr, to: toStr });
   }
@@ -568,8 +727,169 @@
         ? `최근(${lastBand.time}) ${isPbr ? "PBR" : "TTM PER"} 이격도: ${fmtSignedPct(lastBand.disparity)}`
         : `${isPbr ? "PBR" : "PER"} 이격도 시계열 데이터 없음`;
 
+    renderDecisionSynthesis(detail);
+    renderProfitability(detail);
+    renderGuidance(detail);
     renderCycleStats(detail);
     renderExitSignals(detail, activeBands);
+  }
+
+  function renderDecisionSynthesis(detail) {
+    const meta = detail.meta;
+    const isPbr = state.bandMode === "PBR";
+    const activeStatus = (isPbr ? meta.pbrStatus : meta.status) || "n/a";
+    const activeDisp = isPbr ? meta.pbrDisparityPct : meta.primaryDisparityPct;
+    const stInfo = statusInfo(activeStatus);
+    const exp = assessExpectationMomentum(meta, detail.profitability, detail.guidance);
+
+    const matrixEntry =
+      activeStatus === "n/a"
+        ? DECISION_MATRIX["n/a"]
+        : DECISION_MATRIX[`${activeStatus}:${exp.dir}`] || DECISION_MATRIX["n/a"];
+
+    const banner = $("decisionBanner");
+    banner.className = `decision-banner tone-${matrixEntry.tone}`;
+
+    const valBadge = $("decValBadge");
+    const dispLabel = activeDisp != null ? ` (${fmtSignedPct(activeDisp)})` : "";
+    valBadge.className = `dec-pill ${stInfo.cls}`;
+    valBadge.textContent = `${isPbr ? "PBR" : "PER"} ${stInfo.text}${dispLabel}`;
+
+    const expBadge = $("decExpBadge");
+    expBadge.className = `dec-pill ${exp.cls}`;
+    expBadge.textContent = exp.label;
+
+    $("decAction").textContent = matrixEntry.action;
+    $("decDetail").textContent = matrixEntry.detail;
+
+    $("decReasons").innerHTML = exp.reasons
+      .map((r) => `<span class="reason-chip ${r.cls}">${r.text}</span>`)
+      .join("");
+  }
+
+  function renderProfitability(detail) {
+    const prof = detail.profitability || {};
+    const meta = detail.meta;
+    const latestOm = prof.latestOpMargin != null ? prof.latestOpMargin : meta.opMargin;
+    const omChg = prof.opMarginChange != null ? prof.opMarginChange : meta.opMarginChange;
+    const latestRoe = prof.latestRoe != null ? prof.latestRoe : meta.roe;
+    const roeChg = prof.roeChange != null ? prof.roeChange : meta.roeChange;
+
+    $("profOpVal").textContent = latestOm != null ? `${latestOm.toFixed(1)}%` : "미제공";
+    $("profOpVal").style.color =
+      latestOm != null ? (latestOm < 0 ? "var(--over)" : "var(--text)") : "var(--muted)";
+    $("profOpSub").textContent =
+      omChg != null ? `전년 대비 ${fmtSignedPp(omChg)}` : "전년 비교 데이터 없음";
+    $("profOpSub").className = `sig-sub ${omChg != null ? (omChg >= 1 ? "val-pos" : omChg <= -1 ? "val-neg" : "") : ""}`;
+
+    $("profRoeVal").textContent = latestRoe != null ? `${latestRoe.toFixed(1)}%` : "미제공";
+    $("profRoeVal").style.color =
+      latestRoe != null ? (latestRoe < 0 ? "var(--over)" : "var(--text)") : "var(--muted)";
+    $("profRoeSub").textContent =
+      roeChg != null ? `전년 대비 ${fmtSignedPp(roeChg)}` : "전년 비교 데이터 없음";
+    $("profRoeSub").className = `sig-sub ${roeChg != null ? (roeChg >= 1.5 ? "val-pos" : roeChg <= -1.5 ? "val-neg" : "") : ""}`;
+
+    const badge = $("profTrendBadge");
+    const deltaSum = (omChg != null ? (omChg >= 1 ? 1 : omChg <= -1 ? -1 : 0) : 0) +
+      (roeChg != null ? (roeChg >= 1.5 ? 1 : roeChg <= -1.5 ? -1 : 0) : 0);
+    if (omChg == null && roeChg == null) {
+      badge.className = "heat-badge disp-na";
+      badge.textContent = "추이 데이터 부족";
+    } else if (deltaSum >= 1) {
+      badge.className = "heat-badge heat-calm";
+      badge.textContent = "수익성 개선 ▲";
+    } else if (deltaSum <= -1) {
+      badge.className = "heat-badge heat-hot";
+      badge.textContent = "수익성 둔화 ▼";
+    } else {
+      badge.className = "heat-badge heat-warn";
+      badge.textContent = "수익성 유지 ━";
+    }
+
+    const annual = Array.isArray(prof.annual) ? prof.annual : [];
+    const tbody = $("profAnnualBody");
+    if (!annual.length) {
+      tbody.innerHTML = `<tr><td colspan="3" class="cycle-sub">연간 손익·자본 데이터가 제공되지 않는 종목입니다.</td></tr>`;
+    } else {
+      tbody.innerHTML = annual
+        .map((row) => {
+          const omStr = row.opMargin != null ? `${row.opMargin.toFixed(1)}%` : "-";
+          const roeStr = row.roe != null ? `${row.roe.toFixed(1)}%` : "-";
+          const omCls = row.opMargin != null && row.opMargin < 0 ? "val-neg" : "";
+          const roeCls = row.roe != null && row.roe < 0 ? "val-neg" : "";
+          return `<tr><td><b>${row.period}</b></td><td class="${omCls}">${omStr}</td><td class="${roeCls}">${roeStr}</td></tr>`;
+        })
+        .join("");
+    }
+
+    const quarterly = Array.isArray(prof.quarterly) ? prof.quarterly : [];
+    const qStrip = $("profQuarterStrip");
+    if (!quarterly.length) {
+      qStrip.innerHTML = `<span class="cycle-sub">최근 분기 영업이익률 데이터 없음</span>`;
+    } else {
+      qStrip.innerHTML =
+        `<span class="cycle-sub">최근 분기 영업이익률:</span>` +
+        quarterly
+          .map((q) => {
+            const cls = q.opMargin < 0 ? "val-neg" : "";
+            return `<span class="q-chip"><small>${q.period}</small><span class="${cls}">${q.opMargin.toFixed(1)}%</span></span>`;
+          })
+          .join("");
+    }
+  }
+
+  function renderGuidance(detail) {
+    const guid = detail.guidance;
+    const cur = detail.meta.currency || "KRW";
+    const badge = $("guidDirBadge");
+    const tbody = $("guidTableBody");
+    const note = $("guidSummaryNote");
+
+    if (!guid || !guid.periods || !Object.keys(guid.periods).length) {
+      badge.className = "heat-badge disp-na";
+      badge.textContent = "커버리지 없음";
+      tbody.innerHTML = `<tr><td colspan="5" class="cycle-sub">Yahoo Finance 애널리스트 EPS 추정·수정 데이터가 없는 종목입니다.</td></tr>`;
+      note.textContent = "컨센서스 가이던스가 제공되지 않아 영업이익률·ROE 추이 중심으로 기대심리를 점검하세요.";
+      return;
+    }
+
+    if (guid.direction === "up") {
+      badge.className = "heat-badge heat-calm";
+      badge.textContent = "가이던스 상향 ▲";
+    } else if (guid.direction === "down") {
+      badge.className = "heat-badge heat-hot";
+      badge.textContent = "가이던스 하향 ▼";
+    } else {
+      badge.className = "heat-badge heat-warn";
+      badge.textContent = "가이던스 유지 ━";
+    }
+
+    const labels = { "0y": "올해 추정 (0Y)", "+1y": "내년 추정 (+1Y)" };
+    const rows = ["0y", "+1y"]
+      .filter((k) => guid.periods[k])
+      .map((k) => {
+        const p = guid.periods[k];
+        const epsTxt = p.current != null ? fmtPrice(p.current, cur) : "-";
+        const c30Cls = p.chg30dPct != null ? (p.chg30dPct > 0.5 ? "val-pos" : p.chg30dPct < -0.5 ? "val-neg" : "val-flat") : "val-flat";
+        const c90Cls = p.chg90dPct != null ? (p.chg90dPct > 1.0 ? "val-pos" : p.chg90dPct < -1.0 ? "val-neg" : "val-flat") : "val-flat";
+        const up = p.up30d != null ? p.up30d : 0;
+        const dn = p.down30d != null ? p.down30d : 0;
+        return `
+          <tr>
+            <td><b>${labels[k]}</b></td>
+            <td>${epsTxt}</td>
+            <td class="${c30Cls}">${fmtSignedPct(p.chg30dPct)}</td>
+            <td class="${c90Cls}">${fmtSignedPct(p.chg90dPct)}</td>
+            <td><span class="rev-counts"><span class="rev-up">▲${up}</span> / <span class="rev-dn">▼${dn}</span></span></td>
+          </tr>
+        `;
+      });
+
+    tbody.innerHTML = rows.join("");
+
+    const pLabel = guid.primaryPeriod === "+1y" ? "내년(+1Y)" : "올해(0Y)";
+    const c90Str = guid.chg90dPct != null ? `90일 EPS 추정 변화 ${fmtSignedPct(guid.chg90dPct)}` : "90일 변화 데이터 없음";
+    note.textContent = `${pLabel} 컨센서스 기준 · ${c90Str} · 최근 30일 상향 ${guid.up30d || 0}건 / 하향 ${guid.down30d || 0}건`;
   }
 
   function fmtCycleCell(stat, showRange = false) {
@@ -836,7 +1156,7 @@
     $("modePerBtn").addEventListener("click", () => setBandMode("PER"));
     $("modePbrBtn").addEventListener("click", () => setBandMode("PBR"));
 
-    document.querySelectorAll(".range-btn").forEach((btn) => {
+    document.querySelectorAll("#stocksView .range-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyTimeRange(btn.dataset.range));
     });
 
@@ -906,26 +1226,26 @@
     });
 
     sentMomSeries = sentMainChart.addLineSeries({
-      color: "rgba(56, 189, 248, 0.8)",
-      lineWidth: 1.5,
+      color: "rgba(56, 189, 248, 0.28)",
+      lineWidth: 1.2,
       priceLineVisible: false,
       lastValueVisible: false,
     });
     sentVixScoreSeries = sentMainChart.addLineSeries({
-      color: "rgba(168, 85, 247, 0.8)",
-      lineWidth: 1.5,
+      color: "rgba(168, 85, 247, 0.28)",
+      lineWidth: 1.2,
       priceLineVisible: false,
       lastValueVisible: false,
     });
     sentRiskSeries = sentMainChart.addLineSeries({
-      color: "rgba(16, 185, 129, 0.8)",
-      lineWidth: 1.5,
+      color: "rgba(16, 185, 129, 0.28)",
+      lineWidth: 1.2,
       priceLineVisible: false,
       lastValueVisible: false,
     });
     sentBreadthSeries = sentMainChart.addLineSeries({
-      color: "rgba(244, 63, 94, 0.8)",
-      lineWidth: 1.5,
+      color: "rgba(244, 63, 94, 0.28)",
+      lineWidth: 1.2,
       priceLineVisible: false,
       lastValueVisible: false,
     });
@@ -1160,6 +1480,9 @@
       const c = index.counts;
       $("summaryStats").textContent =
         `KOSPI ${c.KOSPI} · KOSDAQ ${c.KOSDAQ} · NASDAQ ${c.NASDAQ || 0} · NYSE ${c.NYSE || 0} · DOW ${c.DOW || 0} (총 ${c.total}종목)`;
+      document.querySelectorAll(".sent-stock-count").forEach((el) => {
+        el.textContent = `${c.total}종목`;
+      });
       $("updatedAt").textContent = `업데이트: ${new Date(index.updatedAt).toLocaleString("ko-KR")}`;
 
       populateSectorOptions();

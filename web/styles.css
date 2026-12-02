@@ -421,6 +421,127 @@ body {
   color: var(--down);
 }
 
+/* Decision Synthesis Banner */
+.decision-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--muted);
+  border-radius: 10px;
+  padding: 12px 15px;
+  flex-wrap: wrap;
+}
+
+.decision-banner.tone-buy {
+  border-left-color: var(--under);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), var(--surface) 45%);
+}
+
+.decision-banner.tone-buy-soft {
+  border-left-color: var(--accent);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), var(--surface) 45%);
+}
+
+.decision-banner.tone-caution,
+.decision-banner.tone-warn {
+  border-left-color: var(--fair);
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.11), var(--surface) 45%);
+}
+
+.decision-banner.tone-sell {
+  border-left-color: var(--over);
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.13), var(--surface) 45%);
+}
+
+.decision-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 380px;
+}
+
+.decision-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dec-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.dec-x {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.decision-verdict-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.decision-action {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.decision-ref-tag {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.decision-detail {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.decision-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  max-width: 440px;
+}
+
+.reason-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.reason-chip.pos {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+
+.reason-chip.neg {
+  border-color: rgba(244, 63, 94, 0.45);
+  color: #fda4af;
+}
+
 /* KPI Grid */
 .kpi-grid {
   display: grid;
@@ -1074,6 +1195,66 @@ body {
   color: #fda4af;
 }
 
+/* Profitability & Guidance Panels */
+.prof-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.quarter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.q-chip {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.q-chip small {
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.val-pos {
+  color: var(--under);
+  font-weight: 700;
+}
+
+.val-neg {
+  color: var(--over);
+  font-weight: 700;
+}
+
+.val-flat {
+  color: var(--muted);
+}
+
+.rev-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.rev-up {
+  color: var(--under);
+}
+
+.rev-dn {
+  color: var(--over);
+}
+
 /* Mobile Drawer & Bar (hidden on desktop) */
 .drawer-backdrop {
   position: fixed;
@@ -1256,6 +1437,24 @@ body {
 
   .kpi-sub {
     font-size: 0.7rem;
+  }
+
+  .decision-banner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .decision-reasons {
+    justify-content: flex-start;
+    max-width: none;
+  }
+
+  .decision-action {
+    font-size: 0.94rem;
+  }
+
+  .prof-kpi-row {
+    grid-template-columns: 1fr;
   }
 
   .chart-toolbar {
