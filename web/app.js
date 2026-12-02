@@ -15,6 +15,44 @@
     "Real Estate": "부동산",
   };
 
+  const US_NAME_KO = {
+    AAPL: "애플",
+    MSFT: "마이크로소프트",
+    NVDA: "엔비디아",
+    AMZN: "아마존",
+    GOOGL: "알파벳 구글",
+    META: "메타플랫폼",
+    AVGO: "브로드컴",
+    TSLA: "테슬라",
+    NFLX: "넷플릭스",
+    MCD: "맥도날드",
+    MU: "마이크론테크놀로지",
+    PLTR: "팔란티어테크",
+    SPCX: "스페이스X",
+    ANT: "앤트로픽",
+    MRNA: "모더나",
+    PFE: "화이자",
+    AVAV: "에어로바이런먼트",
+    SNDK: "샌디스크",
+    WDC: "웨스턴디지털",
+    TEM: "템퍼스AI",
+    RXRX: "리커전파머슈티컬스",
+    MO: "알트리아그룹",
+    GLW: "코닝",
+    STZ: "컨스털레이션브랜즈",
+    GEV: "GE버노바",
+    LLY: "일라이릴리",
+    ASML: "ASML",
+  };
+
+  function displayStockName(s) {
+    const ko = US_NAME_KO[s.code];
+    if (ko && s.currency === "USD" && ko.toLowerCase() !== s.name.toLowerCase()) {
+      return `${s.name} (${ko.split(" ")[0]})`;
+    }
+    return s.name;
+  }
+
   function formatSectorLabel(sector) {
     if (!sector || sector === "ALL") return "전체 섹터";
     return SECTOR_KO[sector] ? `${sector} (${SECTOR_KO[sector]})` : sector;
@@ -333,19 +371,20 @@
       if (state.market !== "ALL" && !mkts.includes(state.market)) return false;
       if (state.sector !== "ALL" && (s.sector || "기타") !== state.sector) return false;
       if (state.fwdOnly && s.fwdDisparityPct == null) return false;
-      if (
-        q &&
-        !s.name.toLowerCase().includes(q) &&
-        !s.code.toLowerCase().includes(q) &&
-        !s.ticker.toLowerCase().includes(q)
-      ) {
-        return false;
+      if (q) {
+        const koAlias = (US_NAME_KO[s.code] || "").toLowerCase();
+        const hit =
+          s.name.toLowerCase().includes(q) ||
+          s.code.toLowerCase().includes(q) ||
+          s.ticker.toLowerCase().includes(q) ||
+          koAlias.includes(q);
+        if (!hit) return false;
       }
       return true;
     });
 
     const numOrInf = (v, asc = true) => (v == null ? (asc ? 1e9 : -1e9) : v);
-    const mktOrder = { KOSPI: 0, KOSDAQ: 1, NASDAQ: 2, DOW: 3 };
+    const mktOrder = { KOSPI: 0, KOSDAQ: 1, NASDAQ: 2, NYSE: 3, DOW: 4 };
 
     list.sort((a, b) => {
       if (state.sort === "disparity_asc") {
@@ -387,7 +426,7 @@
         return `
           <div class="stock-item ${active}" data-code="${s.code}" role="option" aria-selected="${Boolean(active)}">
             <div class="item-left">
-              <div class="item-name">${s.name}</div>
+              <div class="item-name">${displayStockName(s)}</div>
               <div class="item-meta">
                 <span>${s.code}</span>
                 <span>${mktLabel} #${s.rank}</span>
@@ -1120,7 +1159,7 @@
 
       const c = index.counts;
       $("summaryStats").textContent =
-        `KOSPI ${c.KOSPI} · KOSDAQ ${c.KOSDAQ} · NASDAQ ${c.NASDAQ || 0} · DOW ${c.DOW || 0} (총 ${c.total}종목)`;
+        `KOSPI ${c.KOSPI} · KOSDAQ ${c.KOSDAQ} · NASDAQ ${c.NASDAQ || 0} · NYSE ${c.NYSE || 0} · DOW ${c.DOW || 0} (총 ${c.total}종목)`;
       $("updatedAt").textContent = `업데이트: ${new Date(index.updatedAt).toLocaleString("ko-KR")}`;
 
       populateSectorOptions();

@@ -127,6 +127,38 @@ NASDAQ_50: list[tuple[str, str]] = [
     ("APP", "AppLovin"),
 ]
 
+# Additional custom watchlist stocks (always included alongside top market-cap lists)
+CUSTOM_STOCKS: list[tuple[str, str, str]] = [
+    # (code, name, market)
+    ("011070", "LG이노텍", "KOSPI"),
+    ("011790", "SKC", "KOSPI"),
+    ("272210", "한화시스템", "KOSPI"),
+    ("064350", "현대로템", "KOSPI"),
+    ("079550", "LIG넥스원", "KOSPI"),
+    ("009830", "한화솔루션", "KOSPI"),
+    ("003230", "삼양식품", "KOSPI"),
+    ("278470", "에이피알", "KOSPI"),
+    ("071050", "한국금융지주", "KOSPI"),
+    ("003670", "포스코퓨처엠", "KOSPI"),
+    ("088980", "맥쿼리인프라", "KOSPI"),
+    ("121600", "나노신소재", "KOSDAQ"),
+    ("403870", "HPSP", "KOSDAQ"),
+    ("319400", "현대무벡스", "KOSDAQ"),
+    ("MRNA", "Moderna", "NASDAQ"),
+    ("AVAV", "AeroVironment", "NASDAQ"),
+    ("SNDK", "SanDisk", "NASDAQ"),
+    ("WDC", "Western Digital", "NASDAQ"),
+    ("TEM", "Tempus AI", "NASDAQ"),
+    ("RXRX", "Recursion Pharma", "NASDAQ"),
+    ("ANT", "Anthropic", "NASDAQ"),
+    ("PFE", "Pfizer", "NYSE"),
+    ("MO", "Altria Group", "NYSE"),
+    ("GLW", "Corning", "NYSE"),
+    ("STZ", "Constellation Brands", "NYSE"),
+    ("GEV", "GE Vernova", "NYSE"),
+    ("LLY", "Eli Lilly", "NYSE"),
+]
+
 
 def safe_float(val: Any) -> float | None:
     """Convert a value to a finite float or return None."""
@@ -231,6 +263,31 @@ def build_us_universe(nasdaq_limit: int = 50) -> list[dict[str, Any]]:
             }
 
     return list(by_code.values())
+
+
+def build_custom_entries(existing_codes: set[str]) -> list[dict[str, Any]]:
+    """Build stock entries for CUSTOM_STOCKS not already in the top-N universe."""
+    entries: list[dict[str, Any]] = []
+    for idx, (code, name, market) in enumerate(CUSTOM_STOCKS, start=51):
+        if code in existing_codes:
+            continue
+        is_kr = market in ("KOSPI", "KOSDAQ")
+        ticker = f"{code}.KS" if market == "KOSPI" else (f"{code}.KQ" if market == "KOSDAQ" else code)
+        entries.append(
+            {
+                "code": code,
+                "ticker": ticker,
+                "name": name,
+                "market": market,
+                "markets": [market],
+                "currency": "KRW" if is_kr else "USD",
+                "rank": idx,
+                "fallbackPrice": None,
+                "fallbackChangePct": None,
+                "fallbackMarketCap": None,
+            }
+        )
+    return entries
 
 
 def _get_row(df: pd.DataFrame | None, candidates: list[str]) -> pd.Series | None:
@@ -399,7 +456,7 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
     try:
         tk = yf.Ticker(ticker_str)
         hist = tk.history(period=period, interval="1d", auto_adjust=False)
-        if hist is None or hist.empty or len(hist) < 20:
+        if hist is None or hist.empty or len(hist) < 3:
             return None
 
         hist.index = pd.to_datetime(hist.index).tz_localize(None)
@@ -870,6 +927,11 @@ def main() -> int:
         action="store_true",
         help="Recompute cycle & sector statistics from existing data/stocks/*.json without downloading",
     )
+    parser.add_argument(
+        "--add-missing",
+        action="store_true",
+        help="Download only missing CUSTOM_STOCKS, merge with existing dataset, and recompute stats",
+    )
     args = parser.parse_args()
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -905,9 +967,26 @@ def main() -> int:
             pbr_by_sector[target_sec]["overToUnder"].extend(pbr_c["_rawOverToUnder"])
             pbr_by_sector[target_sec]["underToOver"].extend(pbr_c["_rawUnderToOver"])
 
-    if args.recompute_only:
-        print("[1/2] Recomputing cycle & sector statistics from existing data/stocks/*.json...")
+    if args.recompute_only or args.add_missing:
         existing_idx = json.loads((DATA_DIR / "index.json").read_text(encoding="utf-8"))
+        existing_codes = {st["code"] for st in existing_idx.get("stocks", [])}
+
+        if args.add_missing:
+            missing_entries = build_custom_entries(existing_codes)
+            print(f"[1/2] Downloading {len(missing_entries)} missing custom stocks...")
+            with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                futures = {pool.submit(process_stock, s, args.period): s for s in missing_entries}
+                for fut in as_completed(futures):
+                    res = fut.result()
+                    if res is not None:
+                        _record_cycles(res)
+                        meta = res["meta"]
+                        out_path = STOCKS_DIR / f"{meta['code']}.json"
+                        out_path.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+                        summaries.append(meta)
+                        print(f"      Added: {meta['code']} ({meta['name']}, {meta['market']})")
+
+        print("[2/2] Recomputing cycle & sector statistics across all stocks...")
         for st in existing_idx.get("stocks", []):
             p = STOCKS_DIR / f"{st['code']}.json"
             if not p.exists():
@@ -918,16 +997,25 @@ def main() -> int:
             _record_cycles(detail)
             p.write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
             summaries.append(detail["meta"])
-        updated_at = existing_idx.get("updatedAt", datetime.now(timezone.utc).isoformat())
+
+        for mkt in ("NASDAQ", "NYSE", "DOW"):
+            mkt_list = [s for s in summaries if mkt in s["markets"]]
+            mkt_list.sort(key=lambda x: x["marketCap"] or 0, reverse=True)
+            for i, s in enumerate(mkt_list, start=1):
+                if s["market"] == mkt:
+                    s["rank"] = i
+        updated_at = datetime.now(timezone.utc).isoformat() if args.add_missing else existing_idx.get("updatedAt", datetime.now(timezone.utc).isoformat())
     else:
-        print(f"[1/3] Building universe: KOSPI {args.limit}, KOSDAQ {args.limit}, NASDAQ {args.limit}, DOW 30...")
+        print(f"[1/3] Building universe: KOSPI {args.limit}, KOSDAQ {args.limit}, NASDAQ {args.limit}, DOW 30 + Custom...")
         kospi = fetch_kr_top_market_cap("KOSPI", limit=args.limit)
         kosdaq = fetch_kr_top_market_cap("KOSDAQ", limit=args.limit)
         us_stocks = build_us_universe(nasdaq_limit=args.limit)
-        universe = kospi + kosdaq + us_stocks
+        base_universe = kospi + kosdaq + us_stocks
+        custom_extra = build_custom_entries({s["code"] for s in base_universe})
+        universe = base_universe + custom_extra
         print(
             f"      Universe: {len(kospi)} KOSPI + {len(kosdaq)} KOSDAQ + "
-            f"{len(us_stocks)} unique US (NASDAQ/DOW) = {len(universe)} stocks."
+            f"{len(us_stocks)} US + {len(custom_extra)} custom = {len(universe)} stocks."
         )
 
         if not universe:
@@ -951,8 +1039,8 @@ def main() -> int:
                 if completed % 20 == 0 or completed == len(universe):
                     print(f"      Progress: {completed}/{len(universe)} (saved: {len(summaries)})")
 
-        # Re-rank US stocks by actual market cap within NASDAQ and DOW
-        for mkt in ("NASDAQ", "DOW"):
+        # Re-rank US stocks by actual market cap within NASDAQ, NYSE and DOW
+        for mkt in ("NASDAQ", "NYSE", "DOW"):
             mkt_list = [s for s in summaries if mkt in s["markets"]]
             mkt_list.sort(key=lambda x: x["marketCap"] or 0, reverse=True)
             for i, s in enumerate(mkt_list, start=1):
@@ -960,7 +1048,7 @@ def main() -> int:
                     s["rank"] = i
         updated_at = datetime.now(timezone.utc).isoformat()
 
-    market_order = {"KOSPI": 0, "KOSDAQ": 1, "NASDAQ": 2, "DOW": 3}
+    market_order = {"KOSPI": 0, "KOSDAQ": 1, "NASDAQ": 2, "NYSE": 3, "DOW": 4}
     summaries.sort(key=lambda x: (market_order.get(x["market"], 9), x["rank"]))
     sector_cycle_stats = aggregate_sector_cycle_stats(per_by_sector, pbr_by_sector)
 
@@ -972,6 +1060,7 @@ def main() -> int:
             "KOSPI": sum(1 for s in summaries if "KOSPI" in s["markets"]),
             "KOSDAQ": sum(1 for s in summaries if "KOSDAQ" in s["markets"]),
             "NASDAQ": sum(1 for s in summaries if "NASDAQ" in s["markets"]),
+            "NYSE": sum(1 for s in summaries if "NYSE" in s["markets"]),
             "DOW": sum(1 for s in summaries if "DOW" in s["markets"]),
             "withForwardPer": sum(1 for s in summaries if s["fwdDisparityPct"] is not None),
             "withPbrBand": sum(1 for s in summaries if s["pbrDisparityPct"] is not None),
