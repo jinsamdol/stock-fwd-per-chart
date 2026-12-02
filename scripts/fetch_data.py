@@ -302,9 +302,40 @@ def _get_row(df: pd.DataFrame | None, candidates: list[str]) -> pd.Series | None
 def extract_eps_series(ticker_obj: yf.Ticker, info: dict[str, Any]) -> pd.Series:
     """Build a time-indexed historical TTM EPS series from quarterly & annual statements."""
     points: dict[pd.Timestamp, float] = {}
+    share_keys = ["Ordinary Shares Number", "Share Issued"]
+    fallback_shares = safe_float(info.get("sharesOutstanding"))
+
+    def _build_share_lookup(bs: pd.DataFrame | None) -> dict[pd.Timestamp, float]:
+        lookup: dict[pd.Timestamp, float] = {}
+        if bs is None or bs.empty:
+            return lookup
+        sh_row = _get_row(bs, share_keys)
+        if sh_row is None:
+            return lookup
+        for dt, val in sh_row.items():
+            s_v = safe_float(val)
+            if s_v and s_v > 0:
+                lookup[pd.Timestamp(dt).tz_localize(None)] = s_v
+        return lookup
+
+    def _resolve_shares(dt_norm: pd.Timestamp, sh_row: pd.Series | None, bs_lookup: dict[pd.Timestamp, float]) -> float | None:
+        if sh_row is not None:
+            for raw_dt, val in sh_row.items():
+                if pd.Timestamp(raw_dt).tz_localize(None) == dt_norm:
+                    s_v = safe_float(val)
+                    if s_v and s_v > 0:
+                        return s_v
+        if dt_norm in bs_lookup:
+            return bs_lookup[dt_norm]
+        if bs_lookup:
+            nearest = min(bs_lookup.keys(), key=lambda k: abs((k - dt_norm).days))
+            if abs((nearest - dt_norm).days) <= 120:
+                return bs_lookup[nearest]
+        return fallback_shares
 
     try:
         annual = ticker_obj.income_stmt
+        annual_bs_shares = _build_share_lookup(getattr(ticker_obj, "balance_sheet", None))
         if annual is not None and not annual.empty:
             eps_row = _get_row(annual, ["Diluted EPS", "Basic EPS"])
             if eps_row is not None:
@@ -315,29 +346,34 @@ def extract_eps_series(ticker_obj: yf.Ticker, info: dict[str, Any]) -> pd.Series
             else:
                 ni = _get_row(annual, ["Net Income", "Net Income Common Stockholders"])
                 sh = _get_row(annual, ["Diluted Average Shares", "Basic Average Shares"])
-                if ni is not None and sh is not None:
+                if ni is not None:
                     for dt in ni.index:
+                        dt_norm = pd.Timestamp(dt).tz_localize(None)
                         n_v = safe_float(ni.get(dt))
-                        s_v = safe_float(sh.get(dt))
+                        s_v = _resolve_shares(dt_norm, sh, annual_bs_shares)
                         if n_v is not None and s_v and s_v > 0:
-                            points[pd.Timestamp(dt).tz_localize(None)] = n_v / s_v
+                            points[dt_norm] = n_v / s_v
     except Exception:
         pass
 
     try:
         q_stmt = ticker_obj.quarterly_income_stmt
+        q_bs_shares = _build_share_lookup(getattr(ticker_obj, "quarterly_balance_sheet", None))
+        if not q_bs_shares:
+            q_bs_shares = _build_share_lookup(getattr(ticker_obj, "balance_sheet", None))
         if q_stmt is not None and not q_stmt.empty:
             q_eps = _get_row(q_stmt, ["Diluted EPS", "Basic EPS"])
             if q_eps is None:
                 q_ni = _get_row(q_stmt, ["Net Income", "Net Income Common Stockholders"])
                 q_sh = _get_row(q_stmt, ["Diluted Average Shares", "Basic Average Shares"])
-                if q_ni is not None and q_sh is not None:
+                if q_ni is not None:
                     q_vals = {}
                     for dt in q_ni.index:
+                        dt_norm = pd.Timestamp(dt).tz_localize(None)
                         n_v = safe_float(q_ni.get(dt))
-                        s_v = safe_float(q_sh.get(dt))
+                        s_v = _resolve_shares(dt_norm, q_sh, q_bs_shares)
                         if n_v is not None and s_v and s_v > 0:
-                            q_vals[pd.Timestamp(dt).tz_localize(None)] = n_v / s_v
+                            q_vals[dt_norm] = n_v / s_v
                     q_eps = pd.Series(q_vals)
             if q_eps is not None and not q_eps.empty:
                 q_clean = pd.Series(
@@ -700,12 +736,8 @@ def process_stock(stock: dict[str, Any], period: str = "3y") -> dict[str, Any] |
                     trailing_per = latest_close / trailing_eps
 
         daily_eps, daily_per, avg_per, low_per, high_per = compute_multiple_bands(
-            hist["Close"], eps_points, 1.0, 150.0, trailing_per or forward_per
+            hist["Close"], eps_points, 1.0, 150.0, trailing_per
         )
-        if avg_per is None and forward_per and 1.0 < forward_per < 150.0:
-            avg_per = float(forward_per)
-            low_per = avg_per * 0.8
-            high_per = avg_per * 1.2
 
         per_percentile = None
         valid_per = daily_per.dropna()

@@ -47,6 +47,9 @@ jobs:
       - name: Fetch KOSPI, KOSDAQ, NASDAQ, DOW valuation data
         run: python -W ignore scripts/fetch_data.py --limit 50 --period 3y --workers 8
 
+      - name: Verify data consistency and PER band integrity
+        run: python scripts/verify_consistency.py
+
       - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"

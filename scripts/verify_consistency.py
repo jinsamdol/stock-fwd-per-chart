@@ -69,8 +69,13 @@ def check_data_consistency(root: Path) -> list[str]:
         "lastDate",
     )
 
+    bellwethers = {"005930", "000660", "AAPL", "NVDA"}
+    zero_disp_codes: list[str] = []
+
     for s in stocks:
         code = s["code"]
+        if s.get("primaryDisparityPct") == 0.0:
+            zero_disp_codes.append(code)
         p = root / "data/stocks" / f"{code}.json"
         if not p.exists():
             errors.append(f"Missing stock file: {p}")
@@ -89,6 +94,14 @@ def check_data_consistency(root: Path) -> list[str]:
             errors.append(
                 f"{code} price mismatch: meta.price={m.get('price')} vs last candle={candles[-1].get('close')}"
             )
+        if code in bellwethers and len(d.get("bands") or []) < 200:
+            errors.append(f"{code} PER bands unexpectedly sparse/empty: {len(d.get('bands') or [])} points")
+
+    if len(zero_disp_codes) >= 10:
+        errors.append(
+            f"Suspicious number of stocks ({len(zero_disp_codes)}) have exact 0.0% disparity "
+            f"(likely missing historical EPS / avgPer==forwardPer bug): {zero_disp_codes[:10]}"
+        )
 
     return errors
 
