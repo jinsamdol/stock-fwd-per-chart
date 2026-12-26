@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T14:27:00.593846+00:00",
+  "updatedAt": "2026-12-26T02:01:12.951713+00:00",
   "period": "3y",
   "counts": {
     "total": 196,
@@ -15,12 +15,12 @@
     "ALL": {
       "PER": {
         "overToUnder": {
-          "count": 216,
-          "avgDays": 288
+          "count": 215,
+          "avgDays": 289
         },
         "underToOver": {
-          "count": 197,
-          "avgDays": 284
+          "count": 196,
+          "avgDays": 285
         }
       },
       "PBR": {
@@ -30,7 +30,7 @@
         },
         "underToOver": {
           "count": 242,
-          "avgDays": 308
+          "avgDays": 307
         }
       }
     },
@@ -147,12 +147,12 @@
     "Financial Services": {
       "PER": {
         "overToUnder": {
-          "count": 15,
-          "avgDays": 357
+          "count": 12,
+          "avgDays": 406
         },
         "underToOver": {
-          "count": 19,
-          "avgDays": 395
+          "count": 17,
+          "avgDays": 420
         }
       },
       "PBR": {
@@ -161,8 +161,8 @@
           "avgDays": 345
         },
         "underToOver": {
-          "count": 18,
-          "avgDays": 516
+          "count": 17,
+          "avgDays": 515
         }
       }
     },
@@ -213,12 +213,12 @@
     "Technology": {
       "PER": {
         "overToUnder": {
-          "count": 73,
-          "avgDays": 220
+          "count": 75,
+          "avgDays": 222
         },
         "underToOver": {
-          "count": 67,
-          "avgDays": 253
+          "count": 68,
+          "avgDays": 255
         }
       },
       "PBR": {
@@ -227,8 +227,8 @@
           "avgDays": 262
         },
         "underToOver": {
-          "count": 72,
-          "avgDays": 294
+          "count": 73,
+          "avgDays": 296
         }
       }
     },
@@ -278,6 +278,82 @@
     }
   },
   "stocks": [
+    {
+      "code": "005930",
+      "ticker": "005930.KS",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "markets": [
+        "KOSPI"
+      ],
+      "currency": "KRW",
+      "rank": 1,
+      "sector": "Technology",
+      "price": 183700.0,
+      "changePct": 1.6,
+      "marketCap": 1196241002168320,
+      "trailingPer": 5.76,
+      "forwardPer": 2.44,
+      "trailingEps": 31908.0,
+      "forwardEps": 75226.19,
+      "pbr": 1.98,
+      "bps": 92956.34,
+      "roe": 41.58,
+      "opMargin": 13.07,
+      "opMarginChange": 2.19,
+      "roeChange": 1.84,
+      "guidanceDir": "up",
+      "guidanceChg90d": 6.85,
+      "avgPer": 13.41,
+      "lowPer": 10.25,
+      "highPer": 21.6,
+      "fairPrice": 427997.01,
+      "fwdFairPrice": 1009044.25,
+      "disparityPct": -57.08,
+      "fwdDisparityPct": -81.79,
+      "primaryDisparityPct": -81.79,
+      "metricBasis": "12M Forward PER",
+      "perPercentile": 0.0,
+      "status": "undervalued",
+      "avgPbr": 1.28,
+      "lowPbr": 0.89,
+      "highPbr": 2.41,
+      "pbrFairPrice": 118920.94,
+      "pbrDisparityPct": 54.47,
+      "pbrPercentile": 69.0,
+      "pbrStatus": "overvalued",
+      "lastDate": "2026-12-24",
+      "cycleStats": {
+        "PER": {
+          "overToUnder": {
+            "count": 2,
+            "avgDays": 296,
+            "minDays": 270,
+            "maxDays": 323
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 337,
+            "minDays": 337,
+            "maxDays": 337
+          }
+        },
+        "PBR": {
+          "overToUnder": {
+            "count": 0,
+            "avgDays": null,
+            "minDays": null,
+            "maxDays": null
+          },
+          "underToOver": {
+            "count": 1,
+            "avgDays": 417,
+            "minDays": 417,
+            "maxDays": 417
+          }
+        }
+      }
+    },
     {
       "code": "000660",
       "ticker": "000660.KS",
@@ -350,82 +426,6 @@
             "avgDays": 296,
             "minDays": 175,
             "maxDays": 417
-          }
-        }
-      }
-    },
-    {
-      "code": "402340",
-      "ticker": "402340.KS",
-      "name": "SK스퀘어",
-      "market": "KOSPI",
-      "markets": [
-        "KOSPI"
-      ],
-      "currency": "KRW",
-      "rank": 3,
-      "sector": "Financial Services",
-      "price": 714000.0,
-      "changePct": 2.88,
-      "marketCap": 94086702825472,
-      "trailingPer": 2.2,
-      "forwardPer": 1.48,
-      "trailingEps": 324477.0,
-      "forwardEps": 480866.98,
-      "pbr": 1.42,
-      "bps": 504421.6,
-      "roe": 93.71,
-      "opMargin": 84.14,
-      "opMarginChange": 17.48,
-      "roeChange": 12.42,
-      "guidanceDir": "up",
-      "guidanceChg90d": 13.56,
-      "avgPer": 3.91,
-      "lowPer": 2.79,
-      "highPer": 5.6,
-      "fairPrice": 1268151.73,
-      "fwdFairPrice": 1879369.86,
-      "disparityPct": -43.7,
-      "fwdDisparityPct": -62.01,
-      "primaryDisparityPct": -62.01,
-      "metricBasis": "12M Forward PER",
-      "perPercentile": 0.0,
-      "status": "undervalued",
-      "avgPbr": 0.81,
-      "lowPbr": 0.6,
-      "highPbr": 2.07,
-      "pbrFairPrice": 408265.64,
-      "pbrDisparityPct": 74.89,
-      "pbrPercentile": 64.2,
-      "pbrStatus": "overvalued",
-      "lastDate": "2026-12-24",
-      "cycleStats": {
-        "PER": {
-          "overToUnder": {
-            "count": 3,
-            "avgDays": 162,
-            "minDays": 90,
-            "maxDays": 240
-          },
-          "underToOver": {
-            "count": 2,
-            "avgDays": 181,
-            "minDays": 31,
-            "maxDays": 331
-          }
-        },
-        "PBR": {
-          "overToUnder": {
-            "count": 0,
-            "avgDays": null,
-            "minDays": null,
-            "maxDays": null
-          },
-          "underToOver": {
-            "count": 1,
-            "avgDays": 545,
-            "minDays": 545,
-            "maxDays": 545
           }
         }
       }
@@ -8729,10 +8729,10 @@
       "price": 292.91,
       "changePct": 1.21,
       "marketCap": 3601035427840,
-      "trailingPer": 15.15,
-      "forwardPer": 19.02,
-      "trailingEps": 19.33,
-      "forwardEps": 15.4,
+      "trailingPer": 15.3,
+      "forwardPer": 18.94,
+      "trailingEps": 19.15,
+      "forwardEps": 15.47,
       "pbr": 5.46,
       "bps": 53.65,
       "roe": 44.29,
@@ -8742,15 +8742,15 @@
       "guidanceDir": "down",
       "guidanceChg90d": -0.04,
       "avgPer": 21.95,
-      "lowPer": 18.16,
+      "lowPer": 18.17,
       "highPer": 24.74,
-      "fairPrice": 424.22,
-      "fwdFairPrice": 337.94,
-      "disparityPct": -30.95,
-      "fwdDisparityPct": -13.32,
-      "primaryDisparityPct": -13.32,
+      "fairPrice": 420.27,
+      "fwdFairPrice": 339.43,
+      "disparityPct": -30.3,
+      "fwdDisparityPct": -13.71,
+      "primaryDisparityPct": -13.71,
       "metricBasis": "12M Forward PER",
-      "perPercentile": 28.2,
+      "perPercentile": 27.0,
       "status": "fair",
       "avgPbr": 6.61,
       "lowPbr": 6.0,
@@ -8911,7 +8911,7 @@
       "highPbr": 44.27,
       "pbrFairPrice": 407.17,
       "pbrDisparityPct": -65.17,
-      "pbrPercentile": 1.7,
+      "pbrPercentile": 1.6,
       "pbrStatus": "undervalued",
       "lastDate": "2026-12-24",
       "cycleStats": {
@@ -9275,7 +9275,7 @@
       "opMarginChange": -0.74,
       "roeChange": -6.31,
       "guidanceDir": "down",
-      "guidanceChg90d": -0.43,
+      "guidanceChg90d": -0.91,
       "avgPer": 25.95,
       "lowPer": 23.62,
       "highPer": 29.26,
@@ -9441,10 +9441,10 @@
       "status": "undervalued",
       "avgPbr": 3.03,
       "lowPbr": 2.22,
-      "highPbr": 6.39,
+      "highPbr": 6.4,
       "pbrFairPrice": 491.43,
       "pbrDisparityPct": 54.69,
-      "pbrPercentile": 67.3,
+      "pbrPercentile": 67.1,
       "pbrStatus": "overvalued",
       "lastDate": "2026-12-24",
       "cycleStats": {
@@ -9854,7 +9854,7 @@
             "count": 2,
             "avgDays": 278,
             "minDays": 244,
-            "maxDays": 312
+            "maxDays": 313
           }
         }
       }
@@ -10194,7 +10194,7 @@
       "lowPer": 23.22,
       "highPer": 34.25,
       "fairPrice": 444.0,
-      "fwdFairPrice": 648.16,
+      "fwdFairPrice": 648.17,
       "disparityPct": 7.31,
       "fwdDisparityPct": -26.49,
       "primaryDisparityPct": -26.49,
@@ -10280,8 +10280,8 @@
       "avgPbr": 9.21,
       "lowPbr": 7.42,
       "highPbr": 12.51,
-      "pbrFairPrice": 304.29,
-      "pbrDisparityPct": -2.22,
+      "pbrFairPrice": 304.32,
+      "pbrDisparityPct": -2.23,
       "pbrPercentile": 46.7,
       "pbrStatus": "fair",
       "lastDate": "2026-12-24",
@@ -11104,7 +11104,7 @@
       "guidanceChg90d": 28.18,
       "avgPer": 61.33,
       "lowPer": 35.02,
-      "highPer": 95.43,
+      "highPer": 95.44,
       "fairPrice": 98.12,
       "fwdFairPrice": 530.69,
       "disparityPct": 63.69,
@@ -11257,9 +11257,9 @@
       "avgPer": 34.68,
       "lowPer": 29.7,
       "highPer": 64.72,
-      "fairPrice": 533.08,
-      "fwdFairPrice": 690.78,
-      "disparityPct": -1.44,
+      "fairPrice": 533.05,
+      "fwdFairPrice": 690.75,
+      "disparityPct": -1.43,
       "fwdDisparityPct": -23.94,
       "primaryDisparityPct": -23.94,
       "metricBasis": "12M Forward PER",
@@ -11333,13 +11333,13 @@
       "avgPer": 1.73,
       "lowPer": 1.49,
       "highPer": 2.45,
-      "fairPrice": 15.71,
+      "fairPrice": 15.7,
       "fwdFairPrice": 21.84,
-      "disparityPct": 473.71,
+      "disparityPct": 474.08,
       "fwdDisparityPct": 312.68,
       "primaryDisparityPct": 312.68,
       "metricBasis": "12M Forward PER",
-      "perPercentile": 98.9,
+      "perPercentile": 99.1,
       "status": "overvalued",
       "avgPbr": 1.79,
       "lowPbr": 1.32,
@@ -11359,7 +11359,7 @@
           },
           "underToOver": {
             "count": 3,
-            "avgDays": 183,
+            "avgDays": 184,
             "minDays": 30,
             "maxDays": 340
           }
@@ -11866,7 +11866,7 @@
       "lowPer": 9.64,
       "highPer": 17.26,
       "fairPrice": 204.84,
-      "fwdFairPrice": 483.91,
+      "fwdFairPrice": 483.9,
       "disparityPct": -57.3,
       "fwdDisparityPct": -81.93,
       "primaryDisparityPct": -81.93,
@@ -12017,11 +12017,11 @@
       "avgPer": 44.09,
       "lowPer": 40.31,
       "highPer": 49.02,
-      "fairPrice": 230.15,
-      "fwdFairPrice": 275.74,
+      "fairPrice": 230.17,
+      "fwdFairPrice": 275.77,
       "disparityPct": -0.8,
-      "fwdDisparityPct": -17.2,
-      "primaryDisparityPct": -17.2,
+      "fwdDisparityPct": -17.21,
+      "primaryDisparityPct": -17.21,
       "metricBasis": "12M Forward PER",
       "perPercentile": 8.0,
       "status": "undervalued",
@@ -12472,7 +12472,7 @@
       "guidanceDir": "up",
       "guidanceChg90d": -0.65,
       "avgPer": 11.93,
-      "lowPer": 10.33,
+      "lowPer": 10.32,
       "highPer": 13.55,
       "fairPrice": 247.59,
       "fwdFairPrice": 117.82,
@@ -13157,7 +13157,7 @@
       "guidanceChg90d": -1.75,
       "avgPer": 23.45,
       "lowPer": 18.32,
-      "highPer": 38.12,
+      "highPer": 38.11,
       "fairPrice": 16.18,
       "fwdFairPrice": 69.05,
       "disparityPct": 65.08,
@@ -13779,7 +13779,7 @@
       "highPbr": 1.98,
       "pbrFairPrice": 177.47,
       "pbrDisparityPct": 18.18,
-      "pbrPercentile": 90.6,
+      "pbrPercentile": 90.4,
       "pbrStatus": "overvalued",
       "lastDate": "2026-12-24",
       "cycleStats": {
@@ -14159,7 +14159,7 @@
       "highPbr": 5.33,
       "pbrFairPrice": 412.16,
       "pbrDisparityPct": -15.0,
-      "pbrPercentile": 25.8,
+      "pbrPercentile": 25.9,
       "pbrStatus": "undervalued",
       "lastDate": "2026-12-24",
       "cycleStats": {
@@ -14463,7 +14463,7 @@
       "highPbr": 1.96,
       "pbrFairPrice": 115.17,
       "pbrDisparityPct": 18.32,
-      "pbrPercentile": 98.0,
+      "pbrPercentile": 97.9,
       "pbrStatus": "overvalued",
       "lastDate": "2026-12-24",
       "cycleStats": {
@@ -14752,7 +14752,7 @@
       "guidanceDir": "down",
       "guidanceChg90d": -50.6,
       "avgPer": 84.85,
-      "lowPer": 20.46,
+      "lowPer": 20.47,
       "highPer": 96.09,
       "fairPrice": 822.16,
       "fwdFairPrice": 175.6,
@@ -14826,7 +14826,7 @@
       "opMarginChange": 1.24,
       "roeChange": 2.48,
       "guidanceDir": "up",
-      "guidanceChg90d": 0.61,
+      "guidanceChg90d": 0.6,
       "avgPer": 37.94,
       "lowPer": 20.97,
       "highPer": 53.61,
@@ -14968,9 +14968,9 @@
       "changePct": 0.74,
       "marketCap": 83789987840,
       "trailingPer": 31.91,
-      "forwardPer": 26.39,
+      "forwardPer": 26.41,
       "trailingEps": 10.87,
-      "forwardEps": 13.14,
+      "forwardEps": 13.13,
       "pbr": 20.95,
       "bps": 16.56,
       "roe": 63.7,
@@ -14983,17 +14983,17 @@
       "lowPer": 27.92,
       "highPer": 37.77,
       "fairPrice": 357.0,
-      "fwdFairPrice": 431.59,
+      "fwdFairPrice": 431.33,
       "disparityPct": -2.85,
-      "fwdDisparityPct": -19.64,
-      "primaryDisparityPct": -19.64,
+      "fwdDisparityPct": -19.59,
+      "primaryDisparityPct": -19.59,
       "metricBasis": "12M Forward PER",
       "perPercentile": 0.0,
       "status": "undervalued",
       "avgPbr": 20.57,
       "lowPbr": 19.23,
       "highPbr": 22.05,
-      "pbrFairPrice": 340.55,
+      "pbrFairPrice": 340.57,
       "pbrDisparityPct": 1.84,
       "pbrPercentile": 62.2,
       "pbrStatus": "fair",
